@@ -1,0 +1,258 @@
+<!--
+title: MOSFET Lab: Characteristic Curves and Operating Regions · SimvaTech
+description: Interactive n-channel MOSFET simulation: output and transfer characteristics, cut-off, ohmic and saturation regions, and the channel pinching off inside the transistor.
+nav: labs
+js: units
+-->
+<style>
+/* VOICE: a lab bench that explains itself: exact numbers, friendly words
+   IDEA: a curve tracer instrument screen next to a cut-open transistor
+   PICTURE: live I_D–V_DS family of curves with the operating point, plus a cross-section where the channel visibly pinches off
+   COLOUR and TYPE: white ground, ink, copper #c4622d for current/operating point, schematic blue for curves; Space Grotesk + Inter
+   LAYOUT: brand bar, title, big chart + readout, sliders, then cross-section and transfer curve side by side, theory */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#5b6168,#9aa1a9);
+--line:light-dark(#e2e5e9,#2a2e34);--panel:light-dark(#f3f5f7,#1b1e23);--cu:#c4622d;--sch:light-dark(#1f5fa8,#7fb0ec);
+--si:light-dark(#d9dde3,#3a3f47);--nplus:light-dark(#9cc0ea,#2f5a8c);--ox:light-dark(#f2e3a6,#8a7a3c);--metal:light-dark(#8b9098,#a9aeb5);
+--tri:light-dark(#eaf1fa,#1a2533);--sat:light-dark(#fbefe8,#2e211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;padding-bottom:8px}
+.brand{font:700 22px "Space Grotesk",sans-serif}.brand b{color:var(--cu)}
+header p{margin:0;color:var(--mute)}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:68ch}
+.stage{background:var(--panel);border-radius:18px;padding:clamp(14px,3vw,28px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.sm{min-height:260px}
+.read{display:grid;gap:12px}
+@media(max-width:820px){.read{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+.read div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.read span{display:block;font-size:13px;color:var(--mute)}
+.read strong{font:700 24px "Space Grotesk",sans-serif;white-space:nowrap}
+.region{font:700 26px "Space Grotesk",sans-serif}
+.r-cut{color:var(--mute)}.r-tri{color:var(--sch)}.r-sat{color:var(--cu)}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;margin-top:20px}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;margin-bottom:2px}
+.ctrl output{font-family:"Space Grotesk",sans-serif;color:var(--cu);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--cu)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px;margin-top:22px}
+.card{background:var(--panel);border-radius:16px;padding:18px}
+.card p{margin:6px 0 0;color:var(--mute);font-size:14.5px}
+.eq{font-family:"Space Grotesk",sans-serif;font-weight:600;background:var(--bg);border-radius:10px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-size:13px;font-weight:600}
+.task li{margin-bottom:6px}
+footer{color:var(--mute);font-size:13px}
+.note{color:var(--mute);font-size:14px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}}
+</style>
+<div class="wrap">
+
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="{{ROOT}}labs/index.html">Labs</a> / MOSFET</div>
+<h1>MOSFET lab: how V<sub>GS</sub> and V<sub>DS</sub> control the current</h1>
+<p class="lead">An n-channel enhancement MOSFET on a virtual curve tracer. Move the gate and drain voltages and watch the operating point travel across the characteristic curves, while the channel inside the transistor opens, narrows and pinches off.</p></div>
+
+<div class="stage">
+<div class="top">
+<div><div class="fig"><svg id="out" role="img" aria-label="Output characteristics: drain current versus drain-source voltage for several gate voltages, with the current operating point"></svg></div></div>
+<div class="read">
+<div><span>Operating region</span><div class="region" id="reg">Saturation</div></div>
+<div><span>Drain current I<sub>D</sub></span><strong id="id">—</strong></div>
+<div><span>Power in the MOSFET (V<sub>DS</sub> × I<sub>D</sub>)</span><strong id="pw">—</strong></div>
+<div><span id="xlab">Transconductance g<sub>m</sub></span><strong id="xv">—</strong></div>
+</div>
+</div>
+
+<div class="ctrl">
+<div><label for="vgs"><span>Gate–source voltage V<sub>GS</sub></span> <output id="vgso"></output></label><input type="range" id="vgs" min="0" max="10" step="0.1" value="6"></div>
+<div><label for="vds"><span>Drain–source voltage V<sub>DS</sub></span> <output id="vdso"></output></label><input type="range" id="vds" min="0" max="20" step="0.1" value="10"></div>
+</div>
+<details><summary>Device parameters</summary>
+<div class="ctrl" style="margin-top:6px">
+<div><label for="vth"><span>Threshold voltage V<sub>th</sub></span> <output id="vtho"></output></label><input type="range" id="vth" min="0.5" max="5" step="0.1" value="2"></div>
+<div><label for="k"><span>Transconductance parameter k = k′·W/L</span> <output id="ko"></output></label><input type="range" id="k" min="0.05" max="1" step="0.01" value="0.4"></div>
+<div><label for="lam"><span>Channel-length modulation λ</span> <output id="lamo"></output></label><input type="range" id="lam" min="0" max="0.05" step="0.001" value="0.01"></div>
+</div>
+<button class="btn" id="reset">Reset values</button>
+</details>
+</div>
+
+<div class="cols">
+<div class="card"><h2>Inside the transistor</h2><div class="fig sm"><svg id="xs" role="img" aria-label="Cross-section of the MOSFET showing the channel between source and drain"></svg></div>
+<p id="xsdesc"></p></div>
+<div class="card"><h2>Transfer characteristic</h2><div class="fig sm"><svg id="tr" role="img" aria-label="Transfer characteristic: drain current versus gate voltage at the chosen drain voltage"></svg></div>
+<p>I<sub>D</sub> versus V<sub>GS</sub> at the present V<sub>DS</sub>. Nothing flows until V<sub>GS</sub> passes the threshold, then the current rises roughly with the square of the overdrive.</p></div>
+</div>
+
+<div class="cols">
+<div class="card"><h2>The three regions</h2>
+<table class="stack"><thead><tr><th>Region</th><th>Condition</th><th>Drain current</th></tr></thead><tbody>
+<tr><td data-l="Region"><b class="r-cut">Cut-off</b></td><td data-l="Condition">V<sub>GS</sub> ≤ V<sub>th</sub></td><td data-l="Current">I<sub>D</sub> ≈ 0, switch is off</td></tr>
+<tr><td data-l="Region"><b class="r-tri">Ohmic (triode)</b></td><td data-l="Condition">V<sub>DS</sub> &lt; V<sub>GS</sub> − V<sub>th</sub></td><td data-l="Current">acts like a resistor, switch is on</td></tr>
+<tr><td data-l="Region"><b class="r-sat">Saturation</b></td><td data-l="Condition">V<sub>DS</sub> ≥ V<sub>GS</sub> − V<sub>th</sub></td><td data-l="Current">set by V<sub>GS</sub>, used in amplifiers</td></tr>
+</tbody></table>
+<div class="eq">Ohmic: I<sub>D</sub> = k [(V<sub>GS</sub>−V<sub>th</sub>)V<sub>DS</sub> − V<sub>DS</sub>²/2](1+λV<sub>DS</sub>)</div>
+<div class="eq">Saturation: I<sub>D</sub> = (k/2)(V<sub>GS</sub>−V<sub>th</sub>)²(1+λV<sub>DS</sub>)</div>
+<p>This is the classic square-law (Shichman–Hodges) model used in textbooks. Real power MOSFETs follow it only approximately.</p>
+</div>
+<div class="card"><h2>Try this</h2>
+<ol class="task">
+<li>Set V<sub>GS</sub> below V<sub>th</sub>. What happens to the channel and to I<sub>D</sub>?</li>
+<li>Keep V<sub>GS</sub> = 6 V and slide V<sub>DS</sub> from 0 up to 20 V. Where does the dot cross the dashed line, and what does the channel do at that moment?</li>
+<li>Power electronics uses the MOSFET as a switch: set V<sub>GS</sub> = 10 V and V<sub>DS</sub> small. Read R<sub>DS(on)</sub>. Why do designers want the switch to sit here and not in saturation?</li>
+<li>Set λ = 0 and compare the flat saturation curves with λ = 0.05.</li>
+</ol></div>
+</div>
+
+<section class="verify" aria-labelledby="vh"><h2 id="vh">Verification</h2><p class="mute">These checks run every time the page opens, using the default device (V<sub>th</sub> = 2 V, k = 0.4 A/V², λ = 0.01 V⁻¹). Expected values are worked by hand from the square-law equations above.</p><div id="vout"></div></section>
+<section class="refs" aria-labelledby="rh"><h2 id="rh">Sources</h2><ol>
+<li>H. Shichman and D. A. Hodges, "Modeling and simulation of insulated-gate field-effect transistor switching circuits," <i>IEEE Journal of Solid-State Circuits</i>, vol. 3, no. 3, pp. 285–289, Sept. 1968. <a href="https://doi.org/10.1109/JSSC.1968.1049902">doi:10.1109/JSSC.1968.1049902</a></li>
+<li>A. S. Sedra and K. C. Smith, <i>Microelectronic Circuits</i>. Oxford University Press, chapter on MOS field-effect transistors.</li>
+</ol>
+<p class="mute small" style="margin-top:10px">Model limits: the square-law model ignores subthreshold conduction, velocity saturation and temperature effects, so real power MOSFETs follow it only approximately. Use the datasheet for design.</p></section>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DEF={vgs:6,vds:10,vth:2,k:0.4,lam:0.01};
+const VDSMAX=20,VGSMAX=10;
+const P=()=>({vgs:+$("vgs").value,vds:+$("vds").value,vth:+$("vth").value,k:+$("k").value,lam:+$("lam").value});
+function idOf(vgs,vds,p){const vov=vgs-p.vth;if(vov<=0)return 0;
+ if(vds<vov)return p.k*(vov*vds-vds*vds/2)*(1+p.lam*vds);
+ return p.k/2*vov*vov*(1+p.lam*vds)}
+function region(p){const vov=p.vgs-p.vth;if(vov<=0)return "cut";return p.vds<vov?"tri":"sat"}
+function fA(x){const a=Math.abs(x);if(a===0)return "0 A";if(a<1e-3)return (x*1e6).toPrecision(3)+" µA";if(a<1)return (x*1e3).toPrecision(3)+" mA";return x.toPrecision(3)+" A"}
+function fW(x){const a=Math.abs(x);if(a===0)return "0 W";if(a<1)return (x*1e3).toPrecision(3)+" mW";return x.toPrecision(3)+" W"}
+function fO(x){if(!isFinite(x))return "∞";if(x<1)return (x*1e3).toPrecision(3)+" mΩ";return x.toPrecision(3)+" Ω"}
+const nice=m=>{const e=10**Math.floor(Math.log10(m));const f=m/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e};
+
+function axes(W,H,m,xmax,ymax,xl,yl,nar){
+ const x=v=>m.l+(v/xmax)*(W-m.l-m.r),y=v=>H-m.b-(v/ymax)*(H-m.t-m.b);
+ let g="";const xs=nice(xmax/(nar?4:8)),ys=nice(ymax/5);
+ for(let v=0;v<=ymax+1e-9;v+=ys){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${+v.toFixed(3)}</text>`}
+ for(let v=0;v<=xmax+1e-9;v+=xs){g+=`<text x="${x(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${+v.toFixed(2)}</text>`}
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--mute)"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)"/>`;
+ g+=`<text x="${W-m.r}" y="${H-6}" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">${xl}</text><text x="${m.l}" y="${m.t-10}" font-size="13" font-weight="600" fill="var(--ink)">${yl}</text>`;
+ return {g,x,y};
+}
+
+function drawOut(p){
+ const s=$("out"),W=s.clientWidth||700,H=s.clientHeight||380,nar=W<520;
+ const m={l:48,r:nar?14:64,t:30,b:38};
+ const vgsList=[];for(let v=Math.ceil(p.vth+0.5);v<=VGSMAX;v+=1)vgsList.push(v);
+ let ymax=idOf(VGSMAX,VDSMAX,p);ymax=nice(ymax/5)*Math.ceil(ymax/nice(ymax/5));if(ymax<=0)ymax=1;
+ const A=axes(W,H,m,VDSMAX,ymax,"V_DS (V)","I_D (A)",nar);let g=A.g;
+ // region shading: triode left of boundary
+ let tri=`M${A.x(0)} ${A.y(0)}`;for(let v=0;v<=VGSMAX-p.vth;v+=0.1){const vov=v;tri+=` L${A.x(Math.min(vov,VDSMAX))} ${A.y(Math.min(p.k/2*vov*vov*(1+p.lam*vov),ymax))}`}
+ {const vl=VGSMAX-p.vth;tri+=` L${A.x(Math.min(vl,VDSMAX))} ${A.y(ymax)} L${A.x(0)} ${A.y(ymax)} Z`;}
+ g=`<path d="${tri}" fill="var(--tri)"/>`+g;
+ // boundary
+ let bd="";for(let v=0;v<=VGSMAX-p.vth+1e-9;v+=0.1){const yv=p.k/2*v*v*(1+p.lam*v);if(yv>ymax)break;bd+=(bd?" L":"M")+A.x(v)+" "+A.y(yv)}
+ g+=`<path d="${bd}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+ // curves
+ vgsList.forEach(vg=>{let d="";for(let i=0;i<=200;i++){const vd=VDSMAX*i/200;d+=(i?" L":"M")+A.x(vd).toFixed(1)+" "+A.y(idOf(vg,vd,p)).toFixed(1)}
+  const sel=Math.abs(vg-p.vgs)<0.05;
+  g+=`<path d="${d}" fill="none" stroke="var(--sch)" stroke-width="${sel?3:1.6}" opacity="${sel?1:.75}"/>`;
+  if(!nar){const ye=A.y(idOf(vg,VDSMAX,p));if(ye>m.t-2)g+=`<text x="${W-m.r+6}" y="${ye+4}" font-size="12" fill="var(--mute)">${vg} V</text>`}});
+ // current VGS curve (if not integer)
+ if(!vgsList.some(v=>Math.abs(v-p.vgs)<0.05)&&p.vgs>p.vth){let d="";for(let i=0;i<=200;i++){const vd=VDSMAX*i/200;d+=(i?" L":"M")+A.x(vd).toFixed(1)+" "+A.y(idOf(p.vgs,vd,p)).toFixed(1)}g+=`<path d="${d}" fill="none" stroke="var(--cu)" stroke-width="2.5" stroke-dasharray="2 4"/>`}
+ // region labels
+ g+=`<text x="${A.x(VDSMAX*0.03)+6}" y="${m.t+16}" font-size="13" font-weight="600" fill="var(--sch)">Ohmic</text><text x="${A.x(VDSMAX*0.55)}" y="${m.t+16}" font-size="13" font-weight="600" fill="var(--cu)">Saturation</text>`;
+ // operating point
+ const idv=idOf(p.vgs,p.vds,p),cy=A.y(Math.min(idv,ymax));
+ g+=`<line x1="${A.x(p.vds)}" x2="${A.x(p.vds)}" y1="${H-m.b}" y2="${cy}" stroke="var(--cu)" stroke-dasharray="3 3"/><line x1="${m.l}" x2="${A.x(p.vds)}" y1="${cy}" y2="${cy}" stroke="var(--cu)" stroke-dasharray="3 3"/>`;
+ g+=`<circle cx="${A.x(p.vds)}" cy="${cy}" r="8" fill="var(--cu)" stroke="var(--bg)" stroke-width="3"/>`;
+ const lx=A.x(p.vds)>W*0.7?A.x(p.vds)-14:A.x(p.vds)+14,anc=A.x(p.vds)>W*0.7?"end":"start";
+ g+=`<text x="${lx}" y="${Math.max(cy-12,m.t+34)}" text-anchor="${anc}" font-size="14" font-weight="700" fill="var(--cu)" font-family="Space Grotesk, sans-serif">${fA(idv)}</text>`;
+ s.innerHTML=`<g font-family="Inter, sans-serif">${g}</g>`;
+}
+
+function drawTr(p){
+ const s=$("tr"),W=s.clientWidth||400,H=s.clientHeight||260,nar=W<420;
+ const m={l:48,r:14,t:28,b:36};
+ let ymax=idOf(VGSMAX,p.vds,p);ymax=ymax>0?nice(ymax/4)*Math.ceil(ymax/nice(ymax/4)):1;
+ const A=axes(W,H,m,VGSMAX,ymax,"V_GS (V)","I_D (A)",nar);let g=A.g;
+ let d="";for(let i=0;i<=200;i++){const vg=VGSMAX*i/200;d+=(i?" L":"M")+A.x(vg).toFixed(1)+" "+A.y(idOf(vg,p.vds,p)).toFixed(1)}
+ g+=`<path d="${d}" fill="none" stroke="var(--sch)" stroke-width="2.5"/>`;
+ g+=`<line x1="${A.x(p.vth)}" x2="${A.x(p.vth)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${A.x(p.vth)+5}" y="${m.t+14}" font-size="12" fill="var(--mute)">V_th = ${p.vth} V</text>`;
+ const idv=idOf(p.vgs,p.vds,p);g+=`<circle cx="${A.x(p.vgs)}" cy="${A.y(Math.min(idv,ymax))}" r="7" fill="var(--cu)" stroke="var(--bg)" stroke-width="3"/>`;
+ s.innerHTML=`<g font-family="Inter, sans-serif">${g}</g>`;
+}
+
+function drawXs(p){
+ const s=$("xs"),W=s.clientWidth||400,H=s.clientHeight||260;
+ const x0=W*0.06,x1=W*0.94,top=H*0.40,bot=H*0.92,wN=(x1-x0)*0.2;
+ const cs=x0+wN,ce=x1-wN; // channel start/end
+ const vov=p.vgs-p.vth,r=region(p);
+ const tmax=H*0.09;
+ let g=`<rect x="${x0}" y="${top}" width="${x1-x0}" height="${bot-top}" rx="6" fill="var(--si)"/>`;
+ g+=`<text x="${(x0+x1)/2}" y="${bot-10}" text-anchor="middle" font-size="12" fill="var(--mute)">p-type substrate (body)</text>`;
+ g+=`<path d="M${x0} ${top} H${cs+8} Q${cs+8} ${top+H*0.16} ${x0} ${top+H*0.16}Z" fill="var(--nplus)"/>`;
+ g+=`<path d="M${x1} ${top} H${ce-8} Q${ce-8} ${top+H*0.16} ${x1} ${top+H*0.16}Z" fill="var(--nplus)"/>`;
+ g+=`<text x="${x0+wN*0.45}" y="${top+H*0.10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">n+</text><text x="${x1-wN*0.45}" y="${top+H*0.10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">n+</text>`;
+ // channel: thickness ∝ local overdrive vov - V(x)
+ if(vov>0){
+  const vdsEff=Math.min(p.vds,vov);const N=60;let up="",dn=[];
+  for(let i=0;i<=N;i++){const f=i/N;
+   // potential along channel for triode-like profile: solve V(x) from (vov*V - V^2/2) = f*(vov*vdsEff - vdsEff^2/2)
+   const c=f*(vov*vdsEff-vdsEff*vdsEff/2);const V=vov-Math.sqrt(Math.max(vov*vov-2*c,0));
+   const th=Math.max((vov-V)/Math.max(VGSMAX-p.vth,1),0)*tmax*2.2;
+   const x=cs+(ce-cs)*f;dn.push([x,top+th])}
+  let d=`M${cs} ${top}`;dn.forEach(([x,y])=>d+=` L${x} ${y}`);d+=` L${ce} ${top} Z`;
+  g+=`<path d="${d}" fill="var(--sch)" opacity=".85"/>`;
+  if(r==="sat"){g+=`<text x="${ce-4}" y="${top+tmax*1.9+16}" text-anchor="end" font-size="12" font-weight="600" fill="var(--cu)">pinch-off</text>`}
+  // electrons flow
+  g+=`<text x="${(cs+ce)/2}" y="${top+tmax*2.6+22}" text-anchor="middle" font-size="12" fill="var(--sch)">electron channel →</text>`;
+ }
+ // oxide + gate
+ g+=`<rect x="${cs-4}" y="${top-H*0.05}" width="${ce-cs+8}" height="${H*0.05}" fill="var(--ox)"/>`;
+ g+=`<rect x="${cs-4}" y="${top-H*0.14}" width="${ce-cs+8}" height="${H*0.09}" rx="3" fill="var(--metal)"/>`;
+ g+=`<rect x="${x0+wN*0.15}" y="${top-H*0.07}" width="${wN*0.6}" height="${H*0.07}" rx="3" fill="var(--metal)"/><rect x="${x1-wN*0.75}" y="${top-H*0.07}" width="${wN*0.6}" height="${H*0.07}" rx="3" fill="var(--metal)"/>`;
+ const lbl=(x,y,t,v)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${t}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="12" fill="var(--cu)">${v}</text>`;
+ g+=lbl(x0+wN*0.45,top-H*0.07-26,"Source","0 V")+lbl((cs+ce)/2,top-H*0.14-24,"Gate",p.vgs.toFixed(1)+" V")+lbl(x1-wN*0.45,top-H*0.07-26,"Drain",p.vds.toFixed(1)+" V");
+ s.innerHTML=`<g font-family="Inter, sans-serif">${g}</g>`;
+ $("xsdesc").textContent=r==="cut"?"Below threshold there are not enough electrons under the gate to form a channel, so no current flows between source and drain.":
+  r==="tri"?"The gate voltage pulls electrons under the oxide and forms a conducting channel along the whole length. The MOSFET behaves like a voltage-controlled resistor.":
+  "The drain voltage is high enough that the channel narrows to nothing at the drain end (pinch-off). Electrons are swept across that small gap, and the current barely depends on V_DS any more.";
+}
+
+function run(){
+ const p=P();
+ $("vgso").textContent=p.vgs.toFixed(1)+" V";$("vdso").textContent=p.vds.toFixed(1)+" V";$("vtho").textContent=p.vth.toFixed(1)+" V";
+ $("ko").textContent=p.k.toFixed(2)+" A/V²";$("lamo").textContent=p.lam.toFixed(3)+" 1/V";
+ const r=region(p),idv=idOf(p.vgs,p.vds,p),vov=p.vgs-p.vth;
+ const R={cut:["Cut-off","r-cut"],tri:["Ohmic (triode)","r-tri"],sat:["Saturation","r-sat"]}[r];
+ $("reg").textContent=R[0];$("reg").className="region "+R[1];
+ $("id").textContent=fA(idv);$("pw").textContent=fW(idv*p.vds);
+ if(r==="sat"){$("xlab").innerHTML="Transconductance g<sub>m</sub>";$("xv").textContent=((p.k*vov*(1+p.lam*p.vds))>=1?(p.k*vov*(1+p.lam*p.vds)).toPrecision(3)+" S":((p.k*vov*(1+p.lam*p.vds))*1e3).toPrecision(3)+" mS")}
+ else if(r==="tri"){$("xlab").innerHTML="On-resistance R<sub>DS(on)</sub> ≈ 1/(k·V<sub>ov</sub>)";$("xv").textContent=fO(1/(p.k*vov))}
+ else{$("xlab").innerHTML="Overdrive V<sub>GS</sub> − V<sub>th</sub>";$("xv").textContent=vov.toFixed(1)+" V"}
+ drawOut(p);drawTr(p);drawXs(p);
+}
+["vgs","vds","vth","k","lam"].forEach(id=>$(id).addEventListener("input",run));
+$("reset").addEventListener("click",()=>{Object.entries(DEF).forEach(([k,v])=>$(k).value=v);run()});
+const ro=new ResizeObserver(()=>run());["out","tr","xs"].forEach(id=>ro.observe($(id)));
+run();
+
+/* self-test: hand-calculated square-law values */
+{const p={vth:2,k:0.4,lam:0.01};
+ ST.selfTest($("vout"),[
+ {name:"Saturation: VGS 6 V, VDS 10 V → ID = 0.2·4²·1.1",expected:3.52,got:idOf(6,10,p),unit:"A"},
+ {name:"Ohmic: VGS 6 V, VDS 1 V → ID = 0.4·(4·1 − 0.5)·1.01",expected:1.414,got:idOf(6,1,p),unit:"A"},
+ {name:"Cut-off: VGS 1.5 V → ID",expected:0,got:idOf(1.5,10,p),unit:"A",abs:1e-12,digits:2},
+ {name:"Continuity at the region boundary (VDS = 4 V)",expected:idOf(6,4,p),got:idOf(6,4-1e-9,p),unit:"A",tol:1e-6},
+ {name:"Region at VGS 6 V, VDS 10 V",expected:"sat",got:region({vgs:6,vds:10,vth:2})},
+ {name:"Region at VGS 6 V, VDS 1 V",expected:"tri",got:region({vgs:6,vds:1,vth:2})}
+ ]);}
+}</script>

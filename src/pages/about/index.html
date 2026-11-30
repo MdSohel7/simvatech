@@ -1,0 +1,54 @@
+<!--
+title: About · SimvaTech
+description: The electrical engineer behind SimvaTech, the SIMVA7 and TechTula YouTube channels: education, thesis, projects and skills.
+nav: about
+-->
+<style>
+.prof{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start;padding:clamp(28px,4vw,48px) 0 10px}
+@media(max-width:760px){.prof{grid-template-columns:minmax(0,1fr)}.prof img{max-width:260px}}
+.prof img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px;box-shadow:0 24px 50px -30px #0007}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.facts span{background:var(--panel);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl time{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px}
+</style>
+<div class="wrap">
+<section class="prof">
+<img src="{{ROOT}}assets/img/profile.jpg" alt="Portrait of the founder of SimvaTech in a navy blazer" width="640" height="800">
+<div>
+<div class="draft small"><b>Preview:</b> name, thesis and projects will be filled in from the CV.</div>
+<h1>Hi, I'm <span class="mute">[Your name]</span></h1>
+<p class="lead">An electrical and electronics engineer from Bangladesh, now studying Electrical Power Engineering in Germany. I make SimvaTech, and the SIMVA7 and TechTula YouTube channels, so that anyone can learn engineering by seeing it work.</p>
+<div class="facts"><span>Electrical &amp; Electronics Engineer</span><span>M.Sc. student, BTU Cottbus-Senftenberg</span><span>Based in Germany</span></div>
+<div class="btns"><a class="btn pri" href="https://www.youtube.com/channel/UC95KaglRwc856UvvkGc_cKQ">SIMVA7 on YouTube</a><a class="btn" href="https://www.youtube.com/@Tech-Tula">TechTula on YouTube</a></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="edu" style="padding-bottom:0">
+<h2 id="edu">Education</h2>
+<ul class="tl">
+<li><time>Ongoing</time><div><h3>M.Sc. Electrical Power Engineering (Elektrische Energietechnik)</h3><p class="mute">Brandenburg University of Technology Cottbus-Senftenberg (BTU), Germany</p></div></li>
+<li><time class="mute">From CV</time><div><h3 class="mute">B.Sc. degree</h3><p class="mute">University, subject and year will be added from the CV.</p></div></li>
+</ul>
+</section>
+
+<section class="band" aria-labelledby="th" style="padding-bottom:0">
+<h2 id="th">Thesis and projects</h2>
+<div class="draft">This section will hold the thesis and the projects listed in the CV: one card per project with the problem, the method and tools used, and the result, plus a diagram or photo where available.</div>
+</section>
+
+<section class="band" aria-labelledby="sk" style="padding-bottom:0">
+<h2 id="sk">Skills</h2>
+<div class="skills"><span>Power systems</span><span>Electrical machines and motors</span><span>Circuit analysis</span><span>AutoCAD Electrical (learning)</span><span>Technical video and animation</span></div>
+<p class="mute small" style="margin-top:10px">The full list will be completed from the CV.</p>
+</section>
+
+<section class="band" aria-labelledby="ct">
+<h2 id="ct">Contact</h2>
+<p class="mute">For questions about the lessons, collaboration or sponsorship, write to <span class="draft small" style="display:inline;padding:2px 8px">contact e-mail to be added</span>.</p>
+</section>
+</div>

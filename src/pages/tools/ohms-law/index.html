@@ -1,0 +1,79 @@
+<!--
+title: Ohm's Law and Power Calculator · SimvaTech
+description: Enter any two of voltage, current, resistance and power to calculate the other two, with a live circuit diagram and the formulas explained.
+nav: tools
+css: tools
+js: units
+-->
+<div class="wrap">
+<div class="page-head"><div class="crumbs"><a href="{{ROOT}}tools/index.html">Tools</a> / Ohm's law</div>
+<h1>Ohm's law and power calculator</h1>
+<p class="lead">Enter any two values and the other two are calculated. Prefixes work: m (milli), k (kilo), M (mega), u (micro).</p></div>
+
+<div class="stage">
+<div class="fig"><svg id="osvg" role="img" aria-label="Simple circuit: voltage source and resistor with the calculated values"></svg></div>
+<div class="fields">
+<div><label for="vV">Voltage V (volts)</label><input id="vV" inputmode="decimal" value="9"></div>
+<div><label for="vI">Current I (amps)</label><input id="vI" inputmode="decimal" placeholder="e.g. 20m"></div>
+<div><label for="vR">Resistance R (ohms)</label><input id="vR" inputmode="decimal" value="470"></div>
+<div><label for="vP">Power P (watts)</label><input id="vP" inputmode="decimal"></div>
+</div>
+<div class="row"><button class="btn" id="oclr">Clear all</button></div>
+<p class="msg" id="omsg" aria-live="polite"></p>
+<div class="res" id="ores"></div>
+</div>
+
+<div class="cols">
+<div class="box"><h2>The formulas</h2>
+<div class="eq">V = I × R</div><div class="eq">P = V × I = I² × R = V² / R</div>
+<p>Ohm's law says the current through a conductor is proportional to the voltage across it. The power turns into heat in the resistor, so choose a resistor rated for at least twice the power it will dissipate.</p></div>
+<div class="box"><h2>Try this</h2><ol class="task">
+<li>An LED needs about 20 mA. With a 9 V battery and about 2 V across the LED, what resistor do you need for the remaining 7 V?</li>
+<li>Is a common ¼ W resistor safe at that current?</li>
+<li>Double the voltage across a fixed resistor. What happens to the current, and to the power?</li></ol></div>
+</div>
+
+<section class="verify" aria-labelledby="vh"><h2 id="vh">Verification</h2><p class="mute">These checks run every time the page opens, with the same code as the calculator above. Expected values are worked by hand from V = IR and P = VI.</p><div id="vout"></div></section>
+
+<section class="refs" aria-labelledby="rh"><h2 id="rh">Sources</h2><ol>
+<li>G. S. Ohm, <i>Die galvanische Kette, mathematisch bearbeitet</i>. Berlin: T. H. Riemann, 1827. The original publication of Ohm's law.</li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>. McGraw-Hill, chapter 2 (basic laws).</li>
+</ol></section>
+</div>
+
+<script>
+{
+const {esc,fmt,parse}=ST;const $=id=>document.getElementById(id);
+const F=["vV","vI","vR","vP"],U={vV:"V",vI:"A",vR:"Ω",vP:"W"},N={vV:"Voltage",vI:"Current",vR:"Resistance",vP:"Power"};
+function calc(g){let {vV:V,vI:I,vR:R,vP:P}=g;const has=k=>k in g;
+ if(has("vV")&&has("vI")){R=V/I;P=V*I}else if(has("vV")&&has("vR")){I=V/R;P=V*V/R}else if(has("vV")&&has("vP")){I=P/V;R=V*V/P}
+ else if(has("vI")&&has("vR")){V=I*R;P=I*I*R}else if(has("vI")&&has("vP")){V=P/I;R=P/(I*I)}else if(has("vR")&&has("vP")){I=Math.sqrt(P/R);V=Math.sqrt(P*R)}
+ return {vV:V,vI:I,vR:R,vP:P}}
+let res=null;
+function fail(t){$("omsg").textContent=t;$("ores").innerHTML="";res=null;draw()}
+function solve(){const g={};$("omsg").textContent="";
+ for(const k of F){const p=parse($(k).value);if(p===null)continue;if(isNaN(p))return fail(N[k]+": couldn't read that number.");g[k]=p}
+ const n=Object.keys(g).length;if(n<2)return fail("Enter any two values to solve.");if(n>2)return fail("Use exactly two values: clear one of them.");
+ res=calc(g);if(Object.values(res).some(x=>!isFinite(x)||x<0))return fail("Those values don't give a real circuit (check for zero or negative numbers).");
+ $("ores").innerHTML=F.map(k=>`<div class="${k in g?"":"calc"}"><span>${N[k]}${k in g?" (given)":" (calculated)"}</span><strong>${esc(fmt(res[k],U[k]))}</strong></div>`).join("");draw()}
+function draw(){const s=$("osvg"),W=s.clientWidth||600,H=s.clientHeight||220,nar=W<520;
+ const L=Math.max(40,W*0.18),Rx=W-Math.max(40,W*0.18),T=36,B=H-36,mid=(T+B)/2;
+ const v=res?fmt(res.vV,"V"):"V",i=res?fmt(res.vI,"A"):"I",r=res?fmt(res.vR,"Ω"):"R",p=res?fmt(res.vP,"W"):"";
+ const rw=Math.min(120,(Rx-L)*0.4),rx0=(L+Rx)/2-rw/2;const d=`M${L} ${mid-14} V${T} H${rx0} M${rx0+rw} ${T} H${Rx} V${B} H${L} V${mid+14}`;
+ s.innerHTML=`<g fill="none" stroke="var(--sch)" stroke-width="3" stroke-linejoin="round"><path d="${d}"/><path class="flow" d="${d}" stroke="var(--cu)" stroke-dasharray="4 20" opacity="${res?1:0}"/>
+ <rect x="${rx0}" y="${T-12}" width="${rw}" height="24" rx="4" fill="var(--bg)"/><line x1="${L-22}" y1="${mid-14}" x2="${L+22}" y2="${mid-14}" stroke-width="4"/><line x1="${L-12}" y1="${mid+14}" x2="${L+12}" y2="${mid+14}" stroke-width="4"/></g>
+ <g font-family="Space Grotesk, sans-serif" font-weight="700" fill="var(--ink)"><text x="${L+30}" y="${mid+6}" font-size="${nar?16:20}">${esc(v)}</text>
+ <text x="${(L+Rx)/2}" y="${T+40}" text-anchor="middle" font-size="${nar?16:20}">${esc(r)}</text><text x="${Rx-14}" y="${mid+6}" text-anchor="end" font-size="${nar?15:18}" fill="var(--cu-ink)">${esc(i)} →</text>
+ ${p?`<text x="${(L+Rx)/2}" y="${B-12}" text-anchor="middle" font-size="${nar?14:16}" fill="var(--mute)">${esc(p)} in the resistor</text>`:""}</g>`}
+F.forEach(k=>$(k).addEventListener("input",solve));$("oclr").addEventListener("click",()=>{F.forEach(k=>$(k).value="");solve()});
+const ro=new ResizeObserver(()=>draw());ro.observe($("osvg"));solve();
+const t1=calc({vV:9,vR:470}),t2=calc({vV:12,vP:24}),t3=calc({vI:0.02,vR:350}),t4=calc({vR:100,vP:0.25});
+ST.selfTest($("vout"),[
+ {name:"9 V across 470 Ω → current",expected:0.019149,got:t1.vI,unit:"A"},
+ {name:"9 V across 470 Ω → power",expected:0.17234,got:t1.vP,unit:"W"},
+ {name:"12 V, 24 W → resistance",expected:6,got:t2.vR,unit:"Ω"},
+ {name:"20 mA through 350 Ω → voltage",expected:7,got:t3.vV,unit:"V"},
+ {name:"100 Ω at 0.25 W → max current",expected:0.05,got:t4.vI,unit:"A"}
+]);
+}
+</script>

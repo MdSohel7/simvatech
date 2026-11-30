@@ -1,0 +1,89 @@
+<!--
+title: SimvaTech · Learn electronics and power engineering by doing
+description: Free interactive labs, calculators and lessons for electronics and electrical power engineering, built by an electrical engineer and checked against textbooks and IEEE papers.
+nav: home
+-->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(28px,5vw,64px) 0 clamp(20px,3vw,40px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,58px)}
+.scope{position:relative;aspect-ratio:4/3;border-radius:22px;background:#14181d;overflow:hidden;box-shadow:0 24px 60px -30px #0008}
+.scope svg{position:absolute;inset:0;width:100%;height:100%}
+.trace{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;counter-reset:s}
+.step{background:var(--panel);border-radius:18px;padding:22px}
+.step .icon{margin-bottom:10px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:center;background:var(--panel);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.trust ul{margin:8px 0 0;padding-left:20px}
+.me{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center}
+.me img{width:150px;height:188px;object-fit:cover;border-radius:16px}
+@media(max-width:520px){.me{grid-template-columns:minmax(0,1fr)}.me img{width:130px;height:162px}}
+</style>
+
+<div class="wrap">
+<section class="hero">
+<div>
+<h1>Learn electronics and power engineering by doing</h1>
+<p class="lead">Watch the lesson on YouTube, then come here to try it yourself: live simulations, calculators and labs that show what the equations really do.</p>
+<div class="btns"><a class="btn pri" href="{{ROOT}}labs/index.html">Open the labs</a><a class="btn" href="{{ROOT}}tools/index.html">Try the tools</a></div>
+</div>
+<div class="scope" role="img" aria-label="Oscilloscope screen showing a voltage waveform over a small circuit schematic">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+<defs><pattern id="g" width="40" height="30" patternUnits="userSpaceOnUse"><path d="M40 0H0V30" fill="none" stroke="#2a323b" stroke-width="1"/></pattern>
+<radialGradient id="glow" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1f2a35"/><stop offset="1" stop-color="#14181d"/></radialGradient></defs>
+<rect width="400" height="300" fill="url(#glow)"/><rect width="400" height="300" fill="url(#g)"/>
+<line x1="0" y1="150" x2="400" y2="150" stroke="#3a4552"/><line x1="200" y1="0" x2="200" y2="300" stroke="#3a4552"/>
+<path class="trace" pathLength="1" d="M0 150 C25 80 50 80 75 150 S125 220 150 150 S200 80 225 150 S275 220 300 150 S350 80 375 150 S400 190 400 180" fill="none" stroke="#e88a55" stroke-width="4" stroke-linecap="round"/>
+<path d="M0 150 L50 150 L50 105 L100 105 L100 150 L150 150 L150 105 L200 105 L200 150 L250 150 L250 105 L300 105 L300 150 L350 150 L350 105 L400 105" fill="none" stroke="#7fb0ec" stroke-width="2.5" opacity=".75"/>
+<g transform="translate(36 214)" stroke="#cfd6de" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 30V0h40l6-10 10 20 10-20 10 20 10-20 6 10h40v30"/>
+<path d="M132 30v14M120 44h24M126 50h12"/><path d="M0 30v14M-10 44h20M-5 50h10"/>
+</g>
+<text x="390" y="22" text-anchor="end" fill="#9aa1a9" font-family="Inter,sans-serif" font-size="12">CH1 2 V/div · CH2 5 V/div</text>
+</svg>
+</div>
+</section>
+
+<section class="band" aria-labelledby="how">
+<h2 id="how">Watch, try, build</h2>
+<p class="lead">Every topic follows the same path, from the first idea to a working circuit.</p>
+<div class="steps">
+<div class="step"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cu)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="var(--cu)"/></svg></div><h3>1 · Watch</h3><p class="mute">A short, animated explanation on the SIMVA7 or TechTula YouTube channel.</p></div>
+<div class="step"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sch)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>2 · Try</h3><p class="mute">Move the sliders in a live simulation and see the voltages, currents and curves respond.</p></div>
+<div class="step"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>3 · Build</h3><p class="mute">Lab tasks and projects that turn the theory into something you can calculate, check and make.</p></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="feat" style="padding-top:0">
+<h2 id="feat">Start here</h2>
+<div class="grid">
+<a class="card" href="{{ROOT}}labs/load-flow/index.html"><span class="tag">Lab · Power systems</span><h3>Load flow: 3-bus Newton-Raphson</h3><p class="mute">Change loads and voltages, watch the power flow and losses update, and see the solver converge.</p><span class="go">Open lab →</span></a>
+<a class="card" href="{{ROOT}}labs/mosfet/index.html"><span class="tag">Lab · Power electronics</span><h3>MOSFET: curves and channel</h3><p class="mute">Output and transfer characteristics, operating regions, and the channel pinching off inside the transistor.</p><span class="go">Open lab →</span></a>
+<a class="card" href="{{ROOT}}tools/resistor-color-code/index.html"><span class="tag cu">Tool</span><h3>Resistor colour code</h3><p class="mute">Read a resistor from its bands, or type a value to get its colours. 4 and 5 bands.</p><span class="go">Open tool →</span></a>
+<a class="card" href="{{ROOT}}tools/ohms-law/index.html"><span class="tag cu">Tool</span><h3>Ohm's law and power</h3><p class="mute">Enter any two of V, I, R and P to get the other two, with a live circuit diagram.</p><span class="go">Open tool →</span></a>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="trust">
+<div><h2>Checked, not guessed</h2><p class="mute">Every tool and lab names the textbook or original paper it is based on, and checks its own results against a published worked example every time the page opens.</p></div>
+<ul class="mute"><li>Power flow: Tinney &amp; Hart, <i>IEEE Trans. PAS</i>, 1967; Saadat, <i>Power System Analysis</i></li><li>MOSFET model: Shichman &amp; Hodges, <i>IEEE J. Solid-State Circuits</i>, 1968</li><li>Ohm's law: G. S. Ohm, <i>Die galvanische Kette, mathematisch bearbeitet</i>, 1827</li></ul>
+</div>
+</section>
+
+<section class="band" aria-labelledby="ch" style="padding-top:0">
+<h2 id="ch">The YouTube channels</h2>
+<div class="grid">
+<a class="card" href="https://www.youtube.com/channel/UC95KaglRwc856UvvkGc_cKQ"><span class="tag cu">YouTube</span><h3>SIMVA7</h3><p class="mute">Electronics and electrical power from the ground up: the Basic Electronics series, plus short, funny explainers.</p><span class="go">Watch on YouTube →</span></a>
+<a class="card" href="https://www.youtube.com/@Tech-Tula"><span class="tag">YouTube</span><h3>TechTula</h3><p class="mute">Technology explained by an engineer: AI chips and the electricity that powers artificial intelligence.</p><span class="go">Watch on YouTube →</span></a>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="me card" style="display:grid">
+<img src="{{ROOT}}assets/img/profile.jpg" alt="Portrait of the founder of SimvaTech" width="150" height="188" loading="lazy">
+<div><h2>Made by an electrical engineer</h2><p class="mute">SimvaTech is built by an electrical and electronics engineer studying Electrical Power Engineering (M.Sc. Elektrische Energietechnik) at BTU Cottbus-Senftenberg in Germany.</p><a class="btn" href="{{ROOT}}about/index.html">About me</a></div>
+</div>
+</section>
+</div>

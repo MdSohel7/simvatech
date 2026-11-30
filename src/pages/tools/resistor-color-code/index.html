@@ -1,0 +1,93 @@
+<!--
+title: Resistor Colour Code Calculator (4 and 5 bands) · SimvaTech
+description: Read a resistor's value from its colour bands, or type a value to get its colours. 4-band and 5-band, with tolerance range, based on IEC 60062.
+nav: tools
+css: tools
+js: units
+-->
+<style>:root{--body:light-dark(#d9c7a3,#cbb68f)}</style>
+<div class="wrap">
+<div class="page-head"><div class="crumbs"><a href="{{ROOT}}tools/index.html">Tools</a> / Resistor colour code</div>
+<h1>Resistor colour code calculator</h1>
+<p class="lead">Pick the bands to read a resistor, or type a value to see which colours it carries.</p></div>
+
+<div class="stage">
+<div class="fig" style="min-height:200px"><svg id="rsvg" role="img" aria-label="Resistor with colour bands"></svg></div>
+<div class="readout"><span class="big" id="rval">4.7 kΩ</span><span class="mute" id="rtol">±5%</span><span class="mute" id="rrange"></span></div>
+<div class="row" style="margin-top:10px"><div><label for="nb" style="font-weight:600;font-size:14px;display:block;margin-bottom:6px">Number of bands</label><select id="nb"><option value="4">4 bands</option><option value="5">5 bands</option></select></div></div>
+<div class="fields" id="bandsel"></div>
+<div class="row">
+<div><label for="rin" style="font-weight:600;font-size:14px;display:block;margin-bottom:6px">Or type a value to get its colours (e.g. 220, 4.7k, 1M)</label><input id="rin" inputmode="decimal" placeholder="4.7k"></div>
+<button class="btn pri" id="rgo">Show colours</button>
+</div>
+<p class="msg" id="rmsg" aria-live="polite"></p>
+</div>
+
+<div class="cols">
+<div class="box"><h2>How to read it</h2><p>Hold the resistor so the tolerance band (often gold or silver, a little apart from the others) is on the right. The first bands are digits, the next is the multiplier (how many zeros), and the last is the tolerance: how far the real value may differ from the printed one.</p>
+<p>Example: yellow, violet, red, gold = 4, 7, ×100, ±5% = 4 700 Ω = 4.7 kΩ.</p></div>
+<div class="box"><h2>Colour table</h2><div class="scroll"><table><thead><tr><th>Colour</th><th class="num">Digit</th><th class="num">Multiplier</th><th class="num">Tolerance</th></tr></thead><tbody id="ctab"></tbody></table></div></div>
+</div>
+
+<section class="verify" aria-labelledby="vh"><h2 id="vh">Verification</h2><p class="mute">These checks run every time the page opens, using the same code as the calculator above. Expected values follow the IEC 60062 colour code.</p><div id="vout"></div></section>
+
+<section class="refs" aria-labelledby="rh"><h2 id="rh">Sources</h2><ol>
+<li>IEC 60062:2016, <i>Marking codes for resistors and capacitors</i>. International Electrotechnical Commission. Available from the <a href="https://webstore.iec.ch">IEC webstore</a>.</li>
+</ol></section>
+</div>
+
+<script>
+{
+const {esc,fmt,parse}=ST;const $=id=>document.getElementById(id);
+const C=[["Black","#1b1b1b"],["Brown","#7a4a25"],["Red","#d02a2a"],["Orange","#f08a1c"],["Yellow","#f4d01c"],["Green","#2f9a48"],["Blue","#2c63c9"],["Violet","#8a4fc3"],["Grey","#8d9196"],["White","#f7f7f7"]];
+const GOLD=["Gold","#c9a227"],SILV=["Silver","#b9bec4"];
+const MULT=[...C.map((c,i)=>({c,e:i})),{c:GOLD,e:-1},{c:SILV,e:-2}];
+const TOL=[{c:C[1],t:"±1%",p:1},{c:C[2],t:"±2%",p:2},{c:C[5],t:"±0.5%",p:.5},{c:C[6],t:"±0.25%",p:.25},{c:C[7],t:"±0.1%",p:.1},{c:C[8],t:"±0.05%",p:.05},{c:GOLD,t:"±5%",p:5},{c:SILV,t:"±10%",p:10}];
+let st={n:4,d:[4,7,0],m:2,t:6};
+const valueOf=(n,d,m)=>parseInt(d.slice(0,n-2).join(""),10)*10**MULT[m].e;
+function bandsFor(v,n){const nd=n-2;let e=Math.floor(Math.log10(v))-(nd-1);let sig=Math.round(v/10**e);if(sig>=10**nd){sig=Math.round(sig/10);e++}
+ if(e<-2||e>9)return null;const d=String(sig).padStart(nd,"0").split("").map(Number);return {d,m:MULT.findIndex(o=>o.e===e),exact:Math.abs(sig*10**e-v)/v<1e-9,sig,e}}
+const opts=(list,sel)=>list.map((o,i)=>`<option value="${i}"${i===sel?" selected":""}>${esc(o.c[0])}${o.lbl!==undefined?" ("+esc(o.lbl)+")":""}</option>`).join("");
+function buildSel(){const nd=st.n-2;let h="";
+ for(let i=0;i<nd;i++)h+=`<div><label for="b${i}"><span class="sw" id="sw${i}"></span>Band ${i+1}: digit</label><select id="b${i}" data-k="d" data-i="${i}">${opts(C.map((c,j)=>({c,lbl:j})),st.d[i])}</select></div>`;
+ h+=`<div><label for="bm"><span class="sw" id="swm"></span>Band ${nd+1}: multiplier</label><select id="bm" data-k="m">${opts(MULT.map(o=>({c:o.c,lbl:"×"+fmt(10**o.e,"").trim()})),st.m)}</select></div>`;
+ h+=`<div><label for="bt"><span class="sw" id="swt"></span>Band ${nd+2}: tolerance</label><select id="bt" data-k="t">${opts(TOL.map(o=>({c:o.c,lbl:o.t})),st.t)}</select></div>`;
+ $("bandsel").innerHTML=h;
+ $("bandsel").querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{const k=s.dataset.k,v=+s.value;if(k==="d")st.d[+s.dataset.i]=v;else st[k]=v;$("rmsg").textContent="";draw()}))}
+function draw(){const s=$("rsvg"),W=s.clientWidth||600,H=s.clientHeight||200,cy=H/2;
+ const bw=Math.min(W*0.62,460),bh=Math.min(H*0.5,96),x0=(W-bw)/2;
+ const cols=[...st.d.slice(0,st.n-2).map(i=>C[i]),MULT[st.m].c,TOL[st.t].c],n=cols.length;
+ const gapEnd=bw*0.12,stripe=bw*0.06,usable=bw-gapEnd*2-stripe*1.5;
+ const bands=cols.map((c,i)=>`<rect x="${x0+gapEnd+(i<n-1?i*(usable/(n-1)):usable+stripe*1.5)}" y="${cy-bh/2}" width="${stripe}" height="${bh}" fill="${c[1]}"/>`).join("");
+ s.innerHTML=`<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient><clipPath id="cp"><rect x="${x0}" y="${cy-bh/2}" width="${bw}" height="${bh}" rx="${bh*0.42}"/></clipPath></defs>
+ <line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="#9aa1a9" stroke-width="5" stroke-linecap="round"/><ellipse cx="${W/2}" cy="${cy+bh/2+14}" rx="${bw*0.46}" ry="7" fill="#000" opacity=".08"/>
+ <g clip-path="url(#cp)"><rect x="${x0}" y="${cy-bh/2}" width="${bw}" height="${bh}" fill="var(--body)"/>${bands}<rect x="${x0}" y="${cy-bh/2}" width="${bw}" height="${bh}" fill="url(#gl)"/></g>`;
+ const v=valueOf(st.n,st.d,st.m),tp=TOL[st.t].p;
+ $("rval").textContent=fmt(v,"Ω");$("rtol").textContent=TOL[st.t].t;$("rrange").textContent="Real value: "+fmt(v*(1-tp/100),"Ω")+" to "+fmt(v*(1+tp/100),"Ω");
+ [...Array(st.n-2).keys()].map(i=>"sw"+i).concat(["swm","swt"]).forEach((id,i)=>{const e=$(id);if(e)e.style.background=cols[i][1]})}
+$("nb").addEventListener("change",e=>{st.n=+e.target.value;if(st.d.length<3)st.d.push(0);buildSel();draw()});
+function fromValue(){const v=parse($("rin").value),msg=$("rmsg");
+ if(v===null||isNaN(v)||v<=0){msg.textContent="Type a positive value like 220, 4.7k or 1M.";return}
+ const b=bandsFor(v,st.n);if(!b){msg.textContent="That value is outside the standard colour-code range.";return}
+ st.d=b.d.slice();if(st.n===4)st.d.push(0);st.m=b.m;buildSel();draw();
+ msg.textContent=b.exact?"":"Rounded to "+fmt(b.sig*10**b.e,"Ω")+", the nearest value "+(st.n-2)+" digits can show."}
+$("rgo").addEventListener("click",fromValue);$("rin").addEventListener("keydown",e=>{if(e.key==="Enter")fromValue()});
+$("ctab").innerHTML=[...C.map((c,i)=>[c,String(i),"×"+fmt(10**i,"").trim(),(TOL.find(t=>t.c===c)||{}).t||""]),[GOLD,"","×0.1","±5%"],[SILV,"","×0.01","±10%"]]
+ .map(([c,d,m,t])=>`<tr><td><span class="sw" style="background:${c[1]}"></span>${esc(c[0])}</td><td class="num">${d}</td><td class="num">${esc(m)}</td><td class="num">${esc(t)}</td></tr>`).join("");
+const ro=new ResizeObserver(()=>draw());ro.observe($("rsvg"));
+buildSel();draw();
+/* self-test: IEC 60062 examples */
+const nm=i=>C[i][0];
+const b1=bandsFor(4700,4),b2=bandsFor(220,4),b3=bandsFor(1e6,4),b4=bandsFor(10e3,5);
+ST.selfTest($("vout"),[
+ {name:"Brown, black, red (4-band)",expected:1000,got:valueOf(4,[1,0,0],2),unit:"Ω"},
+ {name:"Yellow, violet, orange (4-band)",expected:47000,got:valueOf(4,[4,7,0],3),unit:"Ω"},
+ {name:"Brown, black, black, brown (5-band)",expected:1000,got:valueOf(5,[1,0,0],1),unit:"Ω"},
+ {name:"Green, blue, gold (4-band)",expected:5.6,got:valueOf(4,[5,6,0],10),unit:"Ω"},
+ {name:"4.7 kΩ → colours",expected:"Yellow Violet Red",got:b1.d.map(nm).join(" ")+" "+MULT[b1.m].c[0]},
+ {name:"220 Ω → colours",expected:"Red Red Brown",got:b2.d.map(nm).join(" ")+" "+MULT[b2.m].c[0]},
+ {name:"1 MΩ → colours",expected:"Brown Black Green",got:b3.d.map(nm).join(" ")+" "+MULT[b3.m].c[0]},
+ {name:"10 kΩ → colours (5-band)",expected:"Brown Black Black Red",got:b4.d.map(nm).join(" ")+" "+MULT[b4.m].c[0]}
+]);
+}
+</script>
