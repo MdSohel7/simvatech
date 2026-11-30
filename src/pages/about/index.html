@@ -1,54 +1,83 @@
 <!--
-title: About · SimvaTech
-description: The electrical engineer behind SimvaTech, the SIMVA7 and TechTula YouTube channels: education, thesis, projects and skills.
+title: About Md. Sohel · SimvaTech
+description: Md. Sohel, electrical engineer and M.Sc. student in Electrical Power Engineering at BTU Cottbus-Senftenberg: education, thesis, projects and skills.
 nav: about
 -->
 <style>
 .prof{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start;padding:clamp(28px,4vw,48px) 0 10px}
 @media(max-width:760px){.prof{grid-template-columns:minmax(0,1fr)}.prof img{max-width:260px}}
 .prof img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px;box-shadow:0 24px 50px -30px #0007}
+.role{font:600 18px "Space Grotesk",sans-serif;color:var(--cu-ink);margin:-2px 0 12px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .facts span{background:var(--panel);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
 .tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.tl time{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
-.skills{display:flex;flex-wrap:wrap;gap:8px}
-.skills span{border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl time{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px;padding-top:2px}
+.tl p{margin:4px 0 0;color:var(--mute)}
+.tl .mods{font-size:15px}
+@media(max-width:560px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.proj .card h3{font-size:18px}
+.proj time{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px}
+.lang{display:grid;gap:10px}
+.lang div{display:grid;grid-template-columns:90px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:15px}
+.bar{height:8px;border-radius:99px;background:var(--panel);overflow:hidden}.bar i{display:block;height:100%;background:var(--sch);border-radius:99px}
+.lang em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
 </style>
 <div class="wrap">
 <section class="prof">
-<img src="{{ROOT}}assets/img/profile.jpg" alt="Portrait of the founder of SimvaTech in a navy blazer" width="640" height="800">
+<img src="{{ROOT}}assets/img/profile.jpg" alt="Portrait of Md. Sohel in a navy blazer" width="640" height="800">
 <div>
-<div class="draft small"><b>Preview:</b> name, thesis and projects will be filled in from the CV.</div>
-<h1>Hi, I'm <span class="mute">[Your name]</span></h1>
-<p class="lead">An electrical and electronics engineer from Bangladesh, now studying Electrical Power Engineering in Germany. I make SimvaTech, and the SIMVA7 and TechTula YouTube channels, so that anyone can learn engineering by seeing it work.</p>
-<div class="facts"><span>Electrical &amp; Electronics Engineer</span><span>M.Sc. student, BTU Cottbus-Senftenberg</span><span>Based in Germany</span></div>
-<div class="btns"><a class="btn pri" href="https://www.youtube.com/channel/UC95KaglRwc856UvvkGc_cKQ">SIMVA7 on YouTube</a><a class="btn" href="https://www.youtube.com/@Tech-Tula">TechTula on YouTube</a></div>
+<h1>Hi, I'm Md. Sohel</h1>
+<p class="role">Electrical engineer · Electrical power engineering</p>
+<p class="lead">I'm a master's student in Electrical Power Engineering at BTU Cottbus-Senftenberg, focusing on power supply, high-voltage grids, power electronics and the grid integration of renewable energy. I build SimvaTech and make the SIMVA7 and TechTula YouTube channels so that anyone can learn engineering by seeing it work.</p>
+<div class="facts"><span>M.Sc. student, BTU Cottbus-Senftenberg</span><span>B.Sc. Electrical &amp; Electronic Engineering</span><span>From Bangladesh, based in Cottbus</span></div>
+<div class="btns"><a class="btn pri" href="https://www.linkedin.com/in/md-sohel7/">LinkedIn</a><a class="btn" href="https://www.youtube.com/channel/UC95KaglRwc856UvvkGc_cKQ">SIMVA7</a><a class="btn" href="https://www.youtube.com/@Tech-Tula">TechTula</a></div>
 </div>
 </section>
 
 <section class="band" aria-labelledby="edu" style="padding-bottom:0">
 <h2 id="edu">Education</h2>
 <ul class="tl">
-<li><time>Ongoing</time><div><h3>M.Sc. Electrical Power Engineering (Elektrische Energietechnik)</h3><p class="mute">Brandenburg University of Technology Cottbus-Senftenberg (BTU), Germany</p></div></li>
-<li><time class="mute">From CV</time><div><h3 class="mute">B.Sc. degree</h3><p class="mute">University, subject and year will be added from the CV.</p></div></li>
+<li><time>10/2024 – present</time><div><h3>M.Sc. Electrical Power Engineering (Elektrische Energietechnik)</h3><p>Brandenburg University of Technology Cottbus-Senftenberg (BTU), Germany</p><p class="mods">Key modules: power electronics in high-voltage grids, auxiliary power systems, power system calculation with renewable energy, load flow calculation, reactive power compensation, protection technology and selectivity.</p></div></li>
+<li><time>01/2020 – 11/2023</time><div><h3>B.Sc. Electrical and Electronic Engineering</h3><p>Northern University Bangladesh, Dhaka</p><p class="mods">Key modules: electrical power systems, power system operation, energy infrastructure, short-circuit analysis, energy transition.</p></div></li>
 </ul>
 </section>
 
 <section class="band" aria-labelledby="th" style="padding-bottom:0">
 <h2 id="th">Thesis and projects</h2>
-<div class="draft">This section will hold the thesis and the projects listed in the CV: one card per project with the problem, the method and tools used, and the result, plus a diagram or photo where available.</div>
+<div class="proj">
+<div class="card"><span class="tag">M.Sc. project</span><time>04/2025 – 09/2025</time><h3>HVDC transmission with MMC voltage-source converter stations</h3><p class="mute">Complete planning of a ±525 kV HVDC transmission system: converter technology, overhead lines and underground cables, and an estimate of investment and operating costs.</p></div>
+<div class="card"><span class="tag">B.Sc. thesis</span><time>01/2022 – 01/2023</time><h3>Fast charging of solid-state lithium-ion batteries</h3><p class="mute">Enabling fast-charging capability for solid-state lithium-ion batteries based on the C-rate.</p></div>
+<div class="card"><span class="tag cu">Industrial training</span><time>02/2019 – 04/2019 · Rainbow Automation, Dhaka</time><h3>Motor control, switchgear and PLC</h3><p class="mute">Motor starters (direct-on-line, star-delta, reversing), switchgear and low-voltage systems, PLC programming with Siemens LOGO!, sensors and actuators, transformers, power supply systems, circuit development and troubleshooting.</p></div>
+<div class="card"><span class="tag">Projects</span><time>07/2018 – 12/2018</time><h3>Automation and renewable energy</h3><p class="mute">Automatic street-light control, a home security system, and a renewable energy supply system.</p></div>
+</div>
 </section>
 
 <section class="band" aria-labelledby="sk" style="padding-bottom:0">
-<h2 id="sk">Skills</h2>
-<div class="skills"><span>Power systems</span><span>Electrical machines and motors</span><span>Circuit analysis</span><span>AutoCAD Electrical (learning)</span><span>Technical video and animation</span></div>
-<p class="mute small" style="margin-top:10px">The full list will be completed from the CV.</p>
+<div class="two">
+<div><h2 id="sk">Skills</h2>
+<h3 style="margin-top:14px">Engineering</h3>
+<div class="chips"><span>Electrical power systems</span><span>High-voltage engineering (HVDC)</span><span>Power electronics</span><span>Power system analysis</span><span>Renewable energy integration</span><span>Automation technology</span><span>Switchgear</span><span>PLC programming (Siemens LOGO!)</span><span>Power supply systems</span></div>
+<h3 style="margin-top:18px">Software</h3>
+<div class="chips"><span>MATLAB / Simulink</span><span>GNU Octave</span><span>Microsoft Office</span><span>Python (basic)</span><span>C (basic)</span><span>AutoCAD Electrical (learning)</span></div></div>
+<div><h2>Languages</h2>
+<div class="lang" style="margin-top:14px">
+<div><span>Bengali</span><span class="bar"><i style="width:100%"></i></span><em>Native (C2)</em></div>
+<div><span>English</span><span class="bar"><i style="width:83%"></i></span><em>Very good (C1)</em></div>
+<div><span>German</span><span class="bar"><i style="width:33%"></i></span><em>Basic (A2)</em></div>
+</div>
+<h2 style="margin-top:28px">Outside engineering</h2>
+<p class="mute">Football, cricket, badminton, fitness, travel and cooking.</p></div>
+</div>
 </section>
 
 <section class="band" aria-labelledby="ct">
 <h2 id="ct">Contact</h2>
-<p class="mute">For questions about the lessons, collaboration or sponsorship, write to <span class="draft small" style="display:inline;padding:2px 8px">contact e-mail to be added</span>.</p>
+<p class="mute">For questions about the lessons, collaboration or sponsorship, write to <a id="mail" href="https://www.linkedin.com/in/md-sohel7/">e-mail</a> or connect on <a href="https://www.linkedin.com/in/md-sohel7/">LinkedIn</a>.</p>
 </section>
 </div>
+<script>{const u="mdsohel236226",d="gmail.com",a=document.getElementById("mail");a.href="mailto:"+u+"@"+d;a.textContent=u+"@"+d}</script>

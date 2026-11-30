@@ -49,7 +49,7 @@ TEMPLATE = """<!DOCTYPE html>
 </main>
 <footer class="site-foot"><div class="wrap">
 <div>© {year} SimvaTech · Learn electronics and power engineering by doing</div>
-<nav aria-label="Footer"><a href="{root}about/index.html">About</a><a href="{root}impressum/index.html">Impressum</a><a href="{root}datenschutz/index.html">Datenschutz</a></nav>
+<nav aria-label="Footer"><a href="{root}about/index.html">About</a><a href="{root}terms/index.html">Terms of use</a><a href="{root}datenschutz/index.html">Privacy policy (Datenschutz)</a><a href="{root}impressum/index.html">Legal notice (Impressum)</a></nav>
 </div></footer>
 {extra_js}<script>{{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}}</script>
 {script}
