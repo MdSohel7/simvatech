@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load Flow Lab: 3-Bus Newton-Raphson Power Flow · SimvaTech</title>
+<meta name="description" content="Interactive Newton-Raphson power flow on a 3-bus system. Change loads and voltages and watch bus voltages, line flows, losses and iterations update. Verified against Saadat's textbook example.">
+<link rel="canonical" href="https://simvatech.com/labs/load-flow/">
+<meta property="og:title" content="Load Flow Lab: 3-Bus Newton-Raphson Power Flow · SimvaTech">
+<meta property="og:description" content="Interactive Newton-Raphson power flow on a 3-bus system. Change loads and voltages and watch bus voltages, line flows, losses and iterations update. Verified against Saadat's textbook example.">
+<meta property="og:url" content="https://simvatech.com/labs/load-flow/">
+<meta property="og:site_name" content="SimvaTech">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+/* VOICE: a precise but friendly lab bench for power-system students
+   IDEA: a control-room one-line diagram that answers back as you turn the knobs
+   PICTURE: a live 3-bus single-line diagram with voltages on the buses and flow arrows on the lines
+   COLOUR and TYPE: white ground, ink, copper accent #c4622d for power, schematic blue for network; Space Grotesk + Inter
+   LAYOUT: brand bar, title, diagram big on top, controls beneath, then iterations + results tables */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#5b6168,#9aa1a9);
+--line:light-dark(#e2e5e9,#2a2e34);--panel:light-dark(#f3f5f7,#1b1e23);--cu:#c4622d;--sch:light-dark(#1f5fa8,#7fb0ec);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;padding-bottom:8px}
+.brand{font:700 22px "Space Grotesk",sans-serif}.brand b{color:var(--cu)}
+header p{margin:0;color:var(--mute)}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 10px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:68ch}
+.stage{background:var(--panel);border-radius:18px;padding:clamp(14px,3vw,28px)}
+.fig{position:relative;min-height:400px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:6px}
+.big{font-size:clamp(24px,3.6vw,34px);font-weight:700;white-space:nowrap}
+.sub{color:var(--mute)}
+.ok{color:var(--sch)}.bad{color:var(--bad)}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 22px;margin-top:20px}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;margin-bottom:4px}
+.ctrl output{font-family:"Space Grotesk",sans-serif;color:var(--cu);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--cu)}
+input[type=number]{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--cu);border-color:var(--cu);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px;margin-top:22px}
+.card{background:var(--panel);border-radius:16px;padding:18px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.theory p{margin:0 0 8px;max-width:75ch}
+.eq{font-family:"Space Grotesk",sans-serif;font-weight:600;background:var(--bg);border-radius:10px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.task li{margin-bottom:6px}
+footer{color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:no-preference){.flow{animation:dash 1.1s linear infinite}}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@media(max-width:600px){.fig{min-height:340px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c4622d"/><path d="M5 16h5l2-5 3 10 3-10 3 10 2-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simva<b>Tech</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../tools/index.html">Tools</a><a href="../../labs/index.html" aria-current="page">Labs</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="../../labs/index.html">Labs</a> / Load flow</div>
+<h1>Load flow lab: 3-bus Newton-Raphson</h1>
+<p class="lead">Move the sliders and the power flow is solved again instantly. Watch bus voltages, line flows and losses respond, and see how many Newton-Raphson iterations it takes.</p></div>
+
+<div class="stage">
+<div class="fig"><svg id="sld" role="img" aria-label="Single-line diagram of a 3-bus power system with live results"></svg></div>
+<div class="status"><span class="big" id="st">Converged</span><span class="sub" id="stsub"></span></div>
+
+<div class="ctrl">
+<div><label for="p2">Bus 2 load P <output id="p2o"></output></label><input type="range" id="p2" min="0" max="2500" step="10" value="400"></div>
+<div><label for="q2">Bus 2 load Q <output id="q2o"></output></label><input type="range" id="q2" min="0" max="1000" step="10" value="250"></div>
+<div><label for="pg3">Bus 3 generation P <output id="pg3o"></output></label><input type="range" id="pg3" min="0" max="500" step="10" value="200"></div>
+<div><label for="v3">Bus 3 voltage setpoint <output id="v3o"></output></label><input type="range" id="v3" min="0.95" max="1.10" step="0.005" value="1.04"></div>
+<div><label for="v1">Bus 1 (slack) voltage <output id="v1o"></output></label><input type="range" id="v1" min="0.95" max="1.10" step="0.005" value="1.05"></div>
+</div>
+
+<h2 style="margin-top:22px;font-size:18px">Line impedances (per unit, 100 MVA base)</h2>
+<div class="scroll"><table id="ztab"><thead><tr><th>Line</th><th>R (pu)</th><th>X (pu)</th></tr></thead><tbody></tbody></table></div>
+<div class="row"><button class="btn pri" id="reset">Reset to textbook example</button></div>
+</div>
+
+<div class="cols">
+<div class="card"><h2>Bus results</h2><div class="scroll"><table id="bres"></table></div><p class="note">Generation is positive, load is negative in the injection columns.</p></div>
+<div class="card"><h2>Line flows and losses</h2><div class="scroll"><table id="lres"></table></div></div>
+</div>
+
+<div class="cols">
+<div class="card"><h2>Newton-Raphson iterations</h2><div class="scroll"><table id="itab"></table></div><p class="note">Stops when the largest power mismatch is below 1×10⁻⁸ pu.</p></div>
+<div class="card theory"><h2>What the solver does</h2>
+<p>For every bus it compares the power that should be injected with the power the current voltages produce:</p>
+<div class="eq">Pᵢ = |Vᵢ| Σ |Vⱼ| (Gᵢⱼ cos θᵢⱼ + Bᵢⱼ sin θᵢⱼ)</div>
+<div class="eq">Qᵢ = |Vᵢ| Σ |Vⱼ| (Gᵢⱼ sin θᵢⱼ − Bᵢⱼ cos θᵢⱼ)</div>
+<p>The mismatches ΔP and ΔQ are linearised with the Jacobian and solved for corrections to the angles δ and magnitudes |V|:</p>
+<div class="eq">[ΔP; ΔQ] = J · [Δδ; Δ|V|]</div>
+<p>Bus 1 is the slack (|V| and δ fixed), bus 2 is a PQ load bus (P and Q known), bus 3 is a PV generator bus (P and |V| known, Q found by the solver).</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:22px"><h2>Try this</h2>
+<ol class="task">
+<li>Raise the bus 2 load P step by step. When does |V₂| fall below 0.95 pu? Keep going until the solver stops converging: that is the edge of voltage collapse.</li>
+<li>With the original load, lower the bus 3 voltage setpoint. What happens to the reactive power Q₃ that the generator must supply, and to |V₂|?</li>
+<li>Set bus 3 generation to 0. How do the line losses and the slack generator output change?</li>
+</ol></div>
+<p class="note">Starting values are the 3-bus Newton-Raphson example from H. Saadat, <i>Power System Analysis</i>, chapter 6; see the verification below.</p>
+
+<section class="verify" aria-labelledby="vh"><h2 id="vh">Verification</h2><p class="mute">Every time this page opens, the solver runs the textbook case (the starting values of this lab) and compares its answer with the solution published in H. Saadat, <i>Power System Analysis</i>, chapter 6 (Power Flow Analysis), Newton-Raphson example. It also checks that power is conserved.</p><div id="vout"></div></section>
+<section class="refs" aria-labelledby="rh"><h2 id="rh">Sources</h2><ol>
+<li>W. F. Tinney and C. E. Hart, "Power Flow Solution by Newton's Method," <i>IEEE Transactions on Power Apparatus and Systems</i>, vol. PAS-86, no. 11, pp. 1449–1460, Nov. 1967. <a href="https://doi.org/10.1109/TPAS.1967.291823">doi:10.1109/TPAS.1967.291823</a></li>
+<li>H. Saadat, <i>Power System Analysis</i>, 3rd ed. PSA Publishing, 2011, chapter 6: Power Flow Analysis.</li>
+<li>J. J. Grainger and W. D. Stevenson, <i>Power System Analysis</i>. McGraw-Hill, 1994, chapter 9: Power-Flow Solutions.</li>
+</ol></section>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div>© 2026 SimvaTech · Learn electronics and power engineering by doing</div>
+<nav aria-label="Footer"><a href="../../about/index.html">About</a><a href="../../impressum/index.html">Impressum</a><a href="../../datenschutz/index.html">Datenschutz</a></nav>
+</div></footer>
+<script src="../../assets/js/units.js"></script>
+<script>{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DEF={p2:400,q2:250,pg3:200,v3:1.04,v1:1.05,Z:[[0.02,0.04],[0.01,0.03],[0.0125,0.025]]};
+const LINES=[[0,1],[0,2],[1,2]]; // 1-2, 1-3, 2-3
+const LN=["1–2","1–3","2–3"];
+let Z=DEF.Z.map(r=>r.slice());
+const BASE=100;
+
+function buildZ(){
+ $("ztab").querySelector("tbody").innerHTML=LN.map((n,k)=>`<tr><td>${n}</td><td><input type="number" step="0.001" min="0" id="r${k}" value="${Z[k][0]}" aria-label="R of line ${n}"></td><td><input type="number" step="0.001" min="0.001" id="x${k}" value="${Z[k][1]}" aria-label="X of line ${n}"></td></tr>`).join("");
+ LN.forEach((n,k)=>{["r","x"].forEach((c,j)=>$(c+k).addEventListener("input",e=>{const v=parseFloat(e.target.value);if(isFinite(v)&&v>=0){Z[k][j]=v;run()}}))});
+}
+
+function ybus(){
+ const G=[[0,0,0],[0,0,0],[0,0,0]],B=[[0,0,0],[0,0,0],[0,0,0]];
+ LINES.forEach(([i,j],k)=>{const [r,x]=Z[k];const d=r*r+x*x;if(d===0)return;const g=r/d,b=-x/d;
+  G[i][i]+=g;B[i][i]+=b;G[j][j]+=g;B[j][j]+=b;G[i][j]-=g;B[i][j]-=b;G[j][i]-=g;B[j][i]-=b});
+ return {G,B};
+}
+function calcPQ(V,d,G,B){const n=3,P=[0,0,0],Q=[0,0,0];
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const t=d[i]-d[j];P[i]+=V[i]*V[j]*(G[i][j]*Math.cos(t)+B[i][j]*Math.sin(t));Q[i]+=V[i]*V[j]*(G[i][j]*Math.sin(t)-B[i][j]*Math.cos(t))}
+ return {P,Q}}
+function solveLin(A,b){const n=b.length;A=A.map(r=>r.slice());b=b.slice();
+ for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;
+  if(Math.abs(A[p][c])<1e-14)return null;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+  for(let r=c+1;r<n;r++){const f=A[r][c]/A[c][c];for(let k=c;k<n;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+ const x=Array(n).fill(0);for(let r=n-1;r>=0;r--){let s=b[r];for(let k=r+1;k<n;k++)s-=A[r][k]*x[k];x[r]=s/A[r][r]}return x}
+
+function nr(inp){
+ const {G,B}=ybus();
+ // bus 0 slack, bus 1 PQ, bus 2 PV
+ const V=[inp.v1,1,inp.v3],d=[0,0,0];
+ const Psp=[0,-inp.p2/BASE,inp.pg3/BASE],Qsp=[0,-inp.q2/BASE,0];
+ const ang=[1,2],mag=[1]; // unknowns: d1,d2,V1
+ const it=[];
+ for(let k=0;k<=30;k++){
+  const {P,Q}=calcPQ(V,d,G,B);
+  const mis=[Psp[1]-P[1],Psp[2]-P[2],Qsp[1]-Q[1]];
+  const mx=Math.max(...mis.map(Math.abs));
+  it.push({k,mx,V2:V[1],d2:d[1],d3:d[2]});
+  if(!isFinite(mx)||V[1]<0.05||V[1]>3)return {ok:false,it};
+  if(mx<1e-8)return {ok:true,it,V,d,G,B};
+  const J=[];
+  const rows=[["P",1],["P",2],["Q",1]];
+  for(const [typ,i] of rows){const row=[];
+   for(const j of ang){let v;
+    if(typ==="P"){v=i===j?-Q[i]-B[i][i]*V[i]*V[i]:V[i]*V[j]*(G[i][j]*Math.sin(d[i]-d[j])-B[i][j]*Math.cos(d[i]-d[j]))}
+    else{v=i===j?P[i]-G[i][i]*V[i]*V[i]:-V[i]*V[j]*(G[i][j]*Math.cos(d[i]-d[j])+B[i][j]*Math.sin(d[i]-d[j]))}
+    row.push(v)}
+   for(const j of mag){let v;
+    if(typ==="P"){v=i===j?P[i]/V[i]+G[i][i]*V[i]:V[i]*(G[i][j]*Math.cos(d[i]-d[j])+B[i][j]*Math.sin(d[i]-d[j]))}
+    else{v=i===j?Q[i]/V[i]-B[i][i]*V[i]:V[i]*(G[i][j]*Math.sin(d[i]-d[j])-B[i][j]*Math.cos(d[i]-d[j]))}
+    row.push(v)}
+   J.push(row)}
+  const dx=solveLin(J,mis);if(!dx)return {ok:false,it};
+  d[1]+=dx[0];d[2]+=dx[1];V[1]+=dx[2];
+ }
+ return {ok:false,it};
+}
+function flows(V,d){
+ const out=[];
+ LINES.forEach(([i,j],k)=>{const [r,x]=Z[k];const dd=r*r+x*x;const g=r/dd,b=-x/dd;
+  const vi=[V[i]*Math.cos(d[i]),V[i]*Math.sin(d[i])],vj=[V[j]*Math.cos(d[j]),V[j]*Math.sin(d[j])];
+  const S=(a,c)=>{const dv=[a[0]-c[0],a[1]-c[1]];const I=[dv[0]*g-dv[1]*b,dv[0]*b+dv[1]*g];return [a[0]*I[0]+a[1]*I[1],a[1]*I[0]-a[0]*I[1]]};
+  const sij=S(vi,vj),sji=S(vj,vi);out.push({i,j,Pij:sij[0]*BASE,Qij:sij[1]*BASE,Pji:sji[0]*BASE,Qji:sji[1]*BASE,PL:(sij[0]+sji[0])*BASE,QL:(sij[1]+sji[1])*BASE})});
+ return out;
+}
+const f1=(x,n=1)=>(Math.abs(x)<5*10**-(n+1)?0:x).toFixed(n),deg=r=>r*180/Math.PI;
+
+let last=null;
+function run(){
+ const inp={p2:+$("p2").value,q2:+$("q2").value,pg3:+$("pg3").value,v3:+$("v3").value,v1:+$("v1").value};
+ $("p2o").textContent=inp.p2+" MW";$("q2o").textContent=inp.q2+" Mvar";$("pg3o").textContent=inp.pg3+" MW";
+ $("v3o").textContent=inp.v3.toFixed(3)+" pu";$("v1o").textContent=inp.v1.toFixed(3)+" pu";
+ const r=nr(inp);last={r,inp};
+ $("itab").innerHTML=`<thead><tr><th>Iter.</th><th>Max mismatch (pu)</th><th>|V₂| (pu)</th><th>δ₂ (°)</th><th>δ₃ (°)</th></tr></thead><tbody>`+
+  r.it.slice(0,12).map(o=>`<tr><td>${o.k}</td><td>${isFinite(o.mx)?o.mx.toExponential(2):"—"}</td><td>${o.V2.toFixed(5)}</td><td>${deg(o.d2).toFixed(4)}</td><td>${deg(o.d3).toFixed(4)}</td></tr>`).join("")+`</tbody>`;
+ if(!r.ok){
+  $("st").textContent="No solution";$("st").className="big bad";
+  $("stsub").textContent="The solver did not converge: the network cannot deliver this load at these settings (beyond the voltage-collapse point). Reduce the load or raise the voltages.";
+  $("bres").innerHTML="";$("lres").innerHTML="";draw(null);return}
+ const {V,d,G,B}=r;const {P,Q}=calcPQ(V,d,G,B);const F=flows(V,d);
+ const loss=F.reduce((s,f)=>s+f.PL,0),qloss=F.reduce((s,f)=>s+f.QL,0);
+ $("st").textContent="Converged in "+(r.it.length-1)+" iterations";$("st").className="big ok";
+ const low=V[1]<0.95;
+ $("stsub").textContent="Total losses "+f1(loss)+" MW, "+f1(qloss)+" Mvar"+(low?" · |V₂| is below 0.95 pu":"");
+ const names=["1 (slack)","2 (PQ load)","3 (PV gen)"];
+ $("bres").innerHTML=`<thead><tr><th>Bus</th><th>|V| (pu)</th><th>δ (°)</th><th>P inj. (MW)</th><th>Q inj. (Mvar)</th></tr></thead><tbody>`+
+  [0,1,2].map(i=>`<tr><td>${names[i]}</td><td class="${i===1&&low?"bad":""}">${V[i].toFixed(4)}</td><td>${f1(deg(d[i]),3)}</td><td>${f1(P[i]*BASE)}</td><td>${f1(Q[i]*BASE)}</td></tr>`).join("")+`</tbody>`;
+ $("lres").innerHTML=`<thead><tr><th>Line</th><th>From→to (MW)</th><th>(Mvar)</th><th>Loss (MW)</th><th>(Mvar)</th></tr></thead><tbody>`+
+  F.map((f,k)=>`<tr><td>${f.i+1}→${f.j+1}</td><td>${f1(f.Pij)}</td><td>${f1(f.Qij)}</td><td>${f1(f.PL,2)}</td><td>${f1(f.QL,2)}</td></tr>`).join("")+`</tbody>`;
+ draw({V,d,P,Q,F});
+}
+
+function draw(s){
+ const svg=$("sld"),W=svg.clientWidth||800,H=svg.clientHeight||400,nar=W<560;
+ const bl=Math.min(150,W*0.2);
+ const pos=nar?[[W*0.25,H*0.27],[W*0.5,H*0.78],[W*0.75,H*0.27]]:[[W*0.2,H*0.22],[W*0.5,H*0.8],[W*0.8,H*0.22]];
+ const fs=nar?11:14,fb=nar?13:17;
+ let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--cu)"/></marker></defs>`;
+ // lines between bus bars
+ const att=(i,j)=>{const [xi,yi]=pos[i],[xj,yj]=pos[j];const o=bl*(nar?0.5:0.28);return [[xi+(xj>xi?o:xj<xi?-o:0),yi],[xj+(xi>xj?o:xi<xj?-o:0),yj]]};
+ LINES.forEach(([i,j],k)=>{const [a,b]=att(i,j);
+  g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--sch)" stroke-width="3"/>`;
+  if(s){const f=s.F[k];const fwd=f.Pij>=0;const [p0,p1]=fwd?[a,b]:[b,a];
+   g+=`<line class="flow" x1="${p0[0]}" y1="${p0[1]}" x2="${p1[0]}" y2="${p1[1]}" stroke="var(--cu)" stroke-width="3" stroke-dasharray="4 20"/>`;
+   const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const ux=(p1[0]-p0[0]),uy=(p1[1]-p0[1]);const L=Math.hypot(ux,uy)||1;
+   const ax=mx-ux/L*14,ay=my-uy/L*14,bx=mx+ux/L*14,by=my+uy/L*14;
+   g+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--cu)" stroke-width="3" marker-end="url(#ah)"/>`;
+   const P=Math.abs(fwd?f.Pij:f.Pji),Q=fwd?f.Qij:f.Qji;
+   const nx=-uy/L,ny=ux/L;const cx=(pos[0][0]+pos[1][0]+pos[2][0])/3,cy=(pos[0][1]+pos[1][1]+pos[2][1])/3;const side=((mx-cx)*nx+(my-cy)*ny)>=0?1:-1;
+   const tx=mx+nx*side*(nar?40:50),ty=my+ny*side*(nar?40:50);
+   g+=`<text x="${tx}" y="${ty-2}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--cu)">${P.toFixed(1)} MW</text><text x="${tx}" y="${ty+fs+1}" text-anchor="middle" font-size="${fs-1}" fill="var(--mute)">${Q.toFixed(1)} Mvar</text>`}
+ });
+ // buses
+ pos.forEach(([x,y],i)=>{
+  g+=`<line x1="${x-bl/2}" y1="${y}" x2="${x+bl/2}" y2="${y}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>`;
+  const up=i!==1;
+  const vtxt=s?(nar?`${s.V[i].toFixed(3)}∠${deg(s.d[i]).toFixed(1)}°`:`${s.V[i].toFixed(4)} ∠ ${deg(s.d[i]).toFixed(2)}°`):"—";
+  const bad=s&&i===1&&s.V[1]<0.95;
+  const o=bl*(nar?0.5:0.28);
+  let tx,anc,ty;
+  if(i===0){tx=x+o-14;anc="end";ty=y+26}else if(i===2){tx=x-o+14;anc="start";ty=y+26}else{tx=x-14;anc="end";ty=y+28}
+  g+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="${fb}" font-weight="700" fill="${bad?"var(--bad)":"var(--ink)"}" font-family="Space Grotesk, sans-serif">${vtxt}</text>`;
+  g+=`<text x="${tx}" y="${ty+fs+4}" text-anchor="${anc}" font-size="${fs}" fill="var(--mute)">Bus ${i+1}${i===0?" · slack":i===1?" · load":" · PV gen"}</text>`;
+  if(up){ // generator above
+   const gy=y-46;g+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${gy+16}" stroke="var(--ink)" stroke-width="2"/><circle cx="${x}" cy="${gy}" r="16" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M${x-9} ${gy} q4.5 -8 9 0 t9 0" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+   if(s){const gx=nar?x:x+(i===0?-24:24),an=nar?"middle":(i===0?"end":"start"),gy1=nar?gy-34:gy+5;
+    g+=`<text x="${gx}" y="${gy1}" text-anchor="${an}" font-size="${fs}" font-weight="600" fill="var(--ink)">${f1(s.P[i]*BASE)} MW${nar?", "+f1(s.Q[i]*BASE)+" Mvar":""}</text>`;
+    if(!nar)g+=`<text x="${gx}" y="${gy+fs+7}" text-anchor="${an}" font-size="${fs-1}" fill="var(--mute)">${f1(s.Q[i]*BASE)} Mvar</text>`}
+  }else{ // load arrow below
+   const ly2=y+44;g+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${ly2}" stroke="var(--ink)" stroke-width="2"/><path d="M${x-8} ${ly2-4} L${x} ${ly2+8} L${x+8} ${ly2-4}z" fill="var(--ink)"/>`;
+   g+=`<text x="${x+14}" y="${y+28}" font-size="${fs}" font-weight="600" fill="var(--ink)">${last.inp.p2} MW, ${last.inp.q2} Mvar</text>`;
+  }
+ });
+ svg.innerHTML=`<g font-family="Inter, sans-serif">${g}</g>`;
+}
+
+["p2","q2","pg3","v3","v1"].forEach(id=>$(id).addEventListener("input",run));
+$("reset").addEventListener("click",()=>{$("p2").value=DEF.p2;$("q2").value=DEF.q2;$("pg3").value=DEF.pg3;$("v3").value=DEF.v3;$("v1").value=DEF.v1;Z=DEF.Z.map(r=>r.slice());buildZ();run()});
+const ro=new ResizeObserver(()=>{if(last)draw(last.r.ok?(()=>{const {V,d,G,B}=last.r;const {P,Q}=calcPQ(V,d,G,B);return {V,d,P,Q,F:flows(V,d)}})():null)});ro.observe($("sld"));
+buildZ();run();
+
+/* self-test against Saadat's published Newton-Raphson example */
+{const saveZ=Z;Z=DEF.Z.map(r=>r.slice());const r=nr({p2:400,q2:250,pg3:200,v3:1.04,v1:1.05});
+ const {P,Q}=calcPQ(r.V,r.d,r.G,r.B);const Fl=flows(r.V,r.d);const loss=Fl.reduce((s,f)=>s+f.PL,0);Z=saveZ;
+ ST.selfTest($("vout"),[
+ {name:"Converged",expected:"yes",got:r.ok?"yes":"no"},
+ {name:"|V2| at bus 2",expected:0.9717,got:r.V[1],unit:"pu",tol:5e-4},
+ {name:"Angle δ2 at bus 2",expected:-2.696,got:deg(r.d[1]),unit:"°",tol:1e-3},
+ {name:"Angle δ3 at bus 3",expected:-0.4988,got:deg(r.d[2]),unit:"°",tol:2e-3},
+ {name:"Slack real power P1",expected:218.423,got:P[0]*BASE,unit:"MW",tol:1e-3},
+ {name:"Slack reactive power Q1",expected:140.852,got:Q[0]*BASE,unit:"Mvar",tol:1e-3},
+ {name:"Bus 3 reactive power Q3",expected:146.177,got:Q[2]*BASE,unit:"Mvar",tol:1e-3},
+ {name:"Total line losses",expected:18.423,got:loss,unit:"MW",tol:2e-3},
+ {name:"Power balance (generation − load − losses)",expected:0,got:P[0]*BASE+200-400-loss,unit:"MW",abs:1e-6,digits:2}
+ ]);}
+}</script>
+</body>
+</html>

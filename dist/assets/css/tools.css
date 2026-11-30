@@ -1,0 +1,27 @@
+/* Shared styles for interactive tools and labs */
+.stage{background:var(--panel);border-radius:20px;padding:clamp(14px,3vw,28px)}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:8px}
+.big{font:700 clamp(32px,5.6vw,54px)/1.05 "Space Grotesk",sans-serif;white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:20px}
+.fields label,.ctrl label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px;margin-top:20px}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;margin-bottom:2px}
+.ctrl output{font-family:"Space Grotesk",sans-serif;color:var(--cu-ink);white-space:nowrap}
+select,input[type=text],input[type=number],input:not([type]){width:100%;font:16px Inter,sans-serif;min-height:46px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;height:44px;accent-color:var(--cu)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:18px}.row>div{flex:1 1 220px}
+.msg{min-height:1.4em;color:var(--cu-ink);font-weight:500;margin:8px 0 0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid #0003}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:14px}
+.res div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.res span{display:block;font-size:13px;color:var(--mute)}
+.res strong{font:700 24px "Space Grotesk",sans-serif;white-space:nowrap}
+.res .calc strong{color:var(--cu-ink)}
+.eq{font-family:"Space Grotesk",sans-serif;font-weight:600;background:var(--bg);border-radius:10px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px;margin-top:22px}
+.box{background:var(--panel);border-radius:18px;padding:20px}
+.box p{color:var(--mute)}
+.task li{margin-bottom:6px}
+@media(prefers-reduced-motion:no-preference){.flow{animation:dash 1.1s linear infinite}}
+@keyframes dash{to{stroke-dashoffset:-24}}

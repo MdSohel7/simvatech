@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Engineering Labs · SimvaTech</title>
+<meta name="description" content="Virtual labs for power systems and power electronics: Newton-Raphson load flow and MOSFET characteristics, each verified against textbook examples.">
+<link rel="canonical" href="https://simvatech.com/labs/">
+<meta property="og:title" content="Interactive Engineering Labs · SimvaTech">
+<meta property="og:description" content="Virtual labs for power systems and power electronics: Newton-Raphson load flow and MOSFET characteristics, each verified against textbook examples.">
+<meta property="og:url" content="https://simvatech.com/labs/">
+<meta property="og:site_name" content="SimvaTech">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c4622d"/><path d="M5 16h5l2-5 3 10 3-10 3 10 2-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simva<b>Tech</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../tools/index.html">Tools</a><a href="../labs/index.html" aria-current="page">Labs</a><a href="../about/index.html">About</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<div class="page-head"><h1>Labs</h1><p class="lead">Live simulations you can experiment with, each with tasks to try, the theory behind it, and a check against a published textbook example.</p></div>
+<div class="grid" style="margin-top:18px">
+<a class="card" href="../labs/load-flow/index.html"><span class="tag">Power systems</span><h3>Load flow: 3-bus Newton-Raphson</h3><p class="mute">Change loads and generator settings and watch voltages, line flows, losses and solver iterations update. Find the point of voltage collapse.</p><span class="go">Open lab →</span></a>
+<a class="card" href="../labs/mosfet/index.html"><span class="tag">Power electronics</span><h3>MOSFET: curves and channel</h3><p class="mute">Move the operating point across the output curves and see the channel open, narrow and pinch off inside the transistor.</p><span class="go">Open lab →</span></a>
+</div>
+<p class="mute" style="margin-top:22px">Planned next: fault analysis, a buck converter, and a BJT lab.</p>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div>© 2026 SimvaTech · Learn electronics and power engineering by doing</div>
+<nav aria-label="Footer"><a href="../about/index.html">About</a><a href="../impressum/index.html">Impressum</a><a href="../datenschutz/index.html">Datenschutz</a></nav>
+</div></footer>
+<script>{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}</script>
+
+</body>
+</html>
