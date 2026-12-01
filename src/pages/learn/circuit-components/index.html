@@ -1,0 +1,151 @@
+<!--
+title: Components of an Electric Circuit: Source, Wires, Switch, Load and More · SimvaTech
+description: A clear chapter on the ten basic parts of an electric circuit: power source, conductors, switch, load, resistor, capacitor, inductor, diode, transistor and fuse, with symbols, formulas and worked examples.
+nav: learn
+css: article
+-->
+<style>
+.sym{width:64px;height:32px;display:block}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.cmp div{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.cmp b{display:block;color:var(--ink);font-size:15px}
+</style>
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="{{ROOT}}learn/index.html">Learn</a> / Basic Electronics / Chapter 1</div>
+<h1>Components of an electric circuit</h1>
+<p class="lead">From the smartphone in your hand to the ceiling fan above you, every electrical device hides a network of parts that work together. This chapter introduces the ten parts you will meet again and again.</p>
+<div class="meta"><span>Basic Electronics · Chapter 1</span><span>About 15 minutes to read</span><span>By Md. Sohel</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>This chapter goes with <b>Episode 1 of the Basic Electronics series</b> on the SIMVA7 channel. <a href="https://www.youtube.com/channel/UC95KaglRwc856UvvkGc_cKQ">Watch on YouTube</a></div></div>
+
+<div class="goals"><h2>In this chapter you will learn</h2><ul>
+<li>what an electric circuit is and the four parts every circuit needs</li>
+<li>what resistors, capacitors and inductors do, and how they differ</li>
+<li>how diodes, transistors and fuses make a circuit smart and safe</li>
+<li>the circuit symbol of each part and its most important formula</li></ul></div>
+
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol>
+<li><a href="#circuit">What is an electric circuit?</a></li><li><a href="#basic">The four basic parts</a></li><li><a href="#passive">Resistor, capacitor and inductor</a></li>
+<li><a href="#active">Diode, transistor and fuse</a></li><li><a href="#symbols">Symbols at a glance</a></li><li><a href="#summary">Summary and practice</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+
+<h2 id="circuit">1. What is an electric circuit?</h2>
+<p>An <b>electric circuit</b> is a closed path through which electric current can flow. A source pushes charge around the path, the charge passes through a device that does useful work, and it returns to the source. If the path is broken anywhere, the current stops everywhere.</p>
+<p>A phone, a fan, a lamp and a computer board look very different, yet each is built from the same small set of parts. Once you know what each part does, any circuit diagram starts to make sense.</p>
+
+<h2 id="basic">2. The four basic parts</h2>
+<figure><svg viewBox="0 0 760 260" role="img" aria-label="Simple circuit: battery, wires, switch and lamp">
+<g fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 110V50H330M390 50H600V110M600 170V220H150V170"/>
+<path d="M128 125H172M138 140H162M128 155H172M138 170H162" />
+<path d="M330 50L384 28"/><circle cx="330" cy="50" r="4" fill="var(--ink)"/><circle cx="390" cy="50" r="4" fill="var(--ink)"/>
+<circle cx="600" cy="140" r="30"/><path d="M579 119L621 161M621 119L579 161"/></g>
+<g fill="none" stroke="var(--cu)" stroke-width="2"><path d="M250 205h40M282 199l8 6-8 6"/></g>
+<g font-family="Inter,sans-serif" font-size="15" class="ink">
+<text x="60" y="145" font-weight="700">① Source</text><text x="186" y="128" font-size="16" font-weight="700">+</text>
+<text x="230" y="40" font-weight="700">② Wires</text><text x="360" y="88" text-anchor="middle" font-weight="700">③ Switch</text>
+<text x="650" y="146" font-weight="700">④ Load</text><text x="270" y="242" text-anchor="middle" class="mut" font-size="13">conventional current: from + through the load back to −</text></g>
+</svg><figcaption>Every working circuit has a source, conductors, a way to control it and a load.</figcaption></figure>
+
+<h3>① Power source</h3>
+<p>The source is the heart of the circuit. A battery, a generator or the mains socket creates a <b>voltage</b>, an electrical pressure that pushes charge carriers (electrons in a metal) around the circuit. Voltage is measured in volts (V). A battery gives a steady direct voltage (DC); a generator and the mains supply give an alternating voltage (AC) that changes direction many times per second, 50 times in Europe and Bangladesh.</p>
+
+<h3>② Conductors (wires)</h3>
+<p>Wires are the road the current travels on. They are made of metals with many free electrons, mostly <b>copper (Cu)</b> and, in power lines, <b>aluminium (Al)</b>. A good conductor wastes very little energy; how little is described by its resistivity, which you will meet in <a href="{{ROOT}}learn/resistor/index.html#physics">Chapter 2</a>.</p>
+
+<h3>③ Switch</h3>
+<p>A switch opens or closes the path. When it is <b>closed</b> (ON), the path is complete and current flows. When it is <b>open</b> (OFF), there is a gap and the current stops everywhere in that loop.</p>
+
+<h3>④ Load</h3>
+<p>The load is the part that uses the electrical energy and does the work we want: a lamp gives light, a fan or motor turns, a heater gets warm. Without a load, a circuit has no purpose; and a source connected without any load is a short circuit (see the fuse in section 4).</p>
+<div class="note"><span class="lbl">Current, voltage and resistance</span>The three quantities are linked by Ohm's law, <i>V</i> = <i>I R</i>: voltage (V) = current (A) × resistance (Ω). Chapter 2 explains it in detail.</div>
+
+<h2 id="passive">3. Resistor, capacitor and inductor</h2>
+<p>A source and a load alone are not enough for a real circuit. Three parts control how current and voltage behave. They are called <b>passive components</b> because they cannot amplify a signal or add energy to the circuit: a resistor turns energy into heat, while a capacitor and an inductor only store energy for a short time and give it back [1].</p>
+
+<h3>Resistor: the speed breaker</h3>
+<p>A resistor opposes current, much like a speed breaker slows down traffic on a road. Its value is given in ohms (Ω).</p>
+<div class="ex"><span class="lbl">Worked example</span>You have a 9 V battery and a small red LED that needs about 2 V and 20 mA. Connected directly, the LED would get far too much current and burn out. A resistor in series takes the extra 9 − 2 = 7 V:
+<div class="eq" style="font-size:18px"><i>R</i> = <span class="fr"><span>7 V</span><span>0.020 A</span></span> = 350 Ω</div>
+350 Ω is not a standard value. Choose the next <b>higher</b> standard value, 390 Ω, so the current stays below the LED's limit: <i>I</i> = 7 V / 390 Ω ≈ 17.9 mA. The full calculation, including the power rating, is in <a href="{{ROOT}}learn/resistor/index.html#formulas">Chapter 2</a>.</div>
+
+<h3>Capacitor: a small, fast tank of charge</h3>
+<p>A capacitor stores electric charge, a bit like a small water tank stores water. It is made of two conducting plates separated by an insulator. The amount of charge it holds for each volt is its <b>capacitance</b> <i>C</i>, measured in farads (F) [2]:</p>
+<div class="eq"><i>C</i> = <span class="fr"><span><i>Q</i></span><span><i>V</i></span></span><small>C capacitance (F) · Q stored charge (C, coulomb) · V voltage between the plates (V)</small></div>
+<p>A capacitor does not fill up instantly. Charged from a source <i>V</i> through a resistor <i>R</i>, its voltage rises as</p>
+<div class="eq"><i>v</i>(<i>t</i>) = <i>V</i> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)<small>the product RC is the time constant τ; after one τ the capacitor reaches 63.2 % of V</small></div>
+<p>Because it can release its stored energy in a very short time, a capacitor powers a camera flash, and a capacitor helps a single-phase ceiling fan motor start and run.</p>
+<div class="ex"><span class="lbl">Worked example</span>A 470 µF capacitor is charged to 9 V. It holds <i>Q</i> = <i>C V</i> = 470 × 10<sup>−6</sup> × 9 ≈ <b>4.23 mC</b> of charge and <i>E</i> = ½ <i>C V</i><sup>2</sup> ≈ <b>0.019 J</b> of energy. Charged through a 10 kΩ resistor, its time constant is τ = 10 000 × 470 × 10<sup>−6</sup> = <b>4.7 s</b>.</div>
+<div class="try"><a class="btn pri" href="{{ROOT}}tools/circuit-simulator/index.html">Try it: charge a capacitor in the Circuit simulator</a></div>
+
+<h3>Inductor: the current smoother</h3>
+<p>An inductor is a coil of wire, usually copper. When current flows through it, it builds up a <b>magnetic field</b> around the coil and stores energy in it. If the current tries to change suddenly, the changing magnetic field induces a voltage that opposes the change, as described by Faraday's law of induction and Lenz's rule [3][4]:</p>
+<div class="eq"><i>v</i> = <i>L</i> <span class="fr"><span>d<i>i</i></span><span>d<i>t</i></span></span><small>v induced voltage (V) · L inductance (H, henry) · di/dt rate of change of current (A/s)</small></div>
+<p>The faster the current changes, the larger the opposing voltage. That is why an inductor smooths out sudden jumps in current, for example in power supplies and motor drives.</p>
+<div class="ex"><span class="lbl">Worked example</span>The current in a 10 mH inductor rises by 1 A in 1 ms. The induced voltage is <i>v</i> = 0.010 H × (1 A / 0.001 s) = <b>10 V</b>, opposing the rise.</div>
+
+<h2 id="active">4. Diode, transistor and fuse</h2>
+<p>The next three parts make a circuit smart and safe. The diode and the transistor are made from semiconductors such as silicon. The transistor is an <b>active component</b>: with a small control signal it can switch or amplify a much larger current [1]. The fuse protects everything else.</p>
+
+<h3>Diode: a one-way street</h3>
+<p>A diode lets current pass in one direction only. In the <b>forward</b> direction (from the anode to the cathode, the side with the bar) it conducts, with a small voltage drop of about 0.6–0.7 V for a silicon diode. In the <b>reverse</b> direction it blocks almost completely.</p>
+<figure><svg viewBox="0 0 760 170" role="img" aria-label="Half-wave rectifier: AC sine wave in, diode, only positive half-waves out">
+<g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 85C70 25 100 25 130 85S190 145 220 85 280 25 310 85" stroke="var(--sch)"/>
+<path d="M340 85H390M430 85H480" stroke="var(--ink)"/><path d="M390 65L430 85 390 105Z" fill="var(--ink)" stroke="var(--ink)"/><path d="M430 65V105" stroke="var(--ink)"/>
+<path d="M510 85C540 25 570 25 600 85H690" stroke="var(--cu)"/><path d="M510 85H510" stroke="var(--cu)"/></g>
+<line x1="40" y1="85" x2="310" y2="85" stroke="var(--line)"/><line x1="510" y1="85" x2="720" y2="85" stroke="var(--line)"/>
+<path d="M600 85C630 25 660 25 690 85" fill="none" stroke="var(--cu)" stroke-width="2.6"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink" text-anchor="middle"><text x="175" y="160">AC in: + and − half-waves</text><text x="410" y="140">diode</text><text x="615" y="160">pulsating DC: only + half-waves pass</text></g>
+</svg><figcaption>A diode as a half-wave rectifier. A capacitor after the diode smooths the pulses into a steadier DC voltage.</figcaption></figure>
+<p>This is how chargers and power supplies turn AC from the socket into DC. Real chargers usually use four diodes in a bridge so that both half-waves are used. The first practical diode, the thermionic "valve", was invented by John Ambrose Fleming in 1904, who applied for a patent on it that November [5]; today's diodes are small silicon devices.</p>
+
+<h3>Transistor: the brain of modern electronics</h3>
+<p>A transistor has three terminals. In the common NPN bipolar transistor they are the base (B), collector (C) and emitter (E); the 2N2222 is a well-known example. A small current into the base controls a much larger current from collector to emitter. The first transistor was demonstrated at Bell Laboratories in December 1947 by John Bardeen and Walter Brattain, in William Shockley's group; the three received the Nobel Prize in Physics in 1956 [6]. A modern processor contains billions of transistors on a single chip.</p>
+<p>A transistor has two main jobs:</p>
+<ul><li><b>Switch.</b> A small signal at the base turns the transistor fully on or fully off, and it can do this millions of times per second. Digital electronics is built on this.</li>
+<li><b>Amplifier.</b> A weak signal at the input controls a stronger copy at the output. The ratio of output to input is the <b>gain</b>.</li></ul>
+<div class="ex"><span class="lbl">Worked example</span>An amplifier turns a 0.1 V peak input signal into a 1 V peak output signal. Its voltage gain is <i>A</i><sub>v</sub> = <i>V</i><sub>out</sub> / <i>V</i><sub>in</sub> = 1 V / 0.1 V = <b>10</b>.</div>
+<div class="try"><a class="btn" href="{{ROOT}}labs/mosfet/index.html">Explore a MOSFET in the Labs</a></div>
+
+<h3>Fuse and circuit breaker: the bodyguards</h3>
+<p>If the two sides of a source are connected through almost zero resistance, a <b>short circuit</b>, Ohm's law <i>I</i> = <i>V</i> / <i>R</i> gives a huge current. Wires overheat and can start a fire. A <b>fuse</b> contains a thin wire that melts when the current is too high, opening the circuit before damage is done. It must then be replaced. A <b>circuit breaker</b> does the same job with a mechanism that trips off and can simply be switched back on.</p>
+<div class="ex"><span class="lbl">Worked example</span>A 9 V battery is shorted by a wire of 0.1 Ω. Ideal Ohm's law gives <i>I</i> = 9 / 0.1 = <b>90 A</b>. In practice the battery's own internal resistance limits the current, but it is still far more than the wiring can carry safely, which is exactly what a fuse is there for.</div>
+
+<h2 id="symbols">5. Symbols at a glance</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>Part</th><th>Symbol</th><th>Job</th><th>Unit / key formula</th></tr></thead><tbody>
+<tr><td><b>Battery (DC source)</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H28M36 16H62M28 4V28M36 10V22" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></td><td>gives energy</td><td>volt (V)</td></tr>
+<tr><td><b>Switch</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 20H18L44 6M46 20H62" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="18" cy="20" r="2.5"/><circle cx="46" cy="20" r="2.5"/></svg></td><td>opens or closes the path</td><td>on / off</td></tr>
+<tr><td><b>Lamp (load)</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H20M44 16H62" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="32" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M24 8L40 24M40 8L24 24" stroke="currentColor" stroke-width="2"/></svg></td><td>uses the energy</td><td>watt (W), <i>P</i> = <i>V I</i></td></tr>
+<tr><td><b>Resistor</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H14L18 8 24 24 30 8 36 24 42 8 48 24 50 16H62" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></td><td>limits current</td><td>ohm (Ω), <i>V</i> = <i>I R</i></td></tr>
+<tr><td><b>Capacitor</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H28M36 16H62M28 4V28M36 4V28" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></td><td>stores charge</td><td>farad (F), <i>C</i> = <i>Q</i>/<i>V</i></td></tr>
+<tr><td><b>Inductor</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 20H12C12 8 22 8 22 20C22 8 32 8 32 20C32 8 42 8 42 20C42 8 52 8 52 20H62" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></td><td>opposes changes in current</td><td>henry (H), <i>v</i> = <i>L</i> d<i>i</i>/d<i>t</i></td></tr>
+<tr><td><b>Diode</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H24M40 16H62M40 6V26" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M24 6L40 16 24 26Z"/></svg></td><td>one-way path</td><td>≈ 0.7 V forward drop (silicon)</td></tr>
+<tr><td><b>NPN transistor</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M4 16H22M22 6V26M22 11L38 2M22 21L38 30" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 30L30 29 34 23Z"/></svg></td><td>switches and amplifies</td><td>gain = output / input</td></tr>
+<tr><td><b>Fuse</b></td><td><svg class="sym" viewBox="0 0 64 32"><rect x="16" y="9" width="32" height="14" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2 16H62" stroke="currentColor" stroke-width="2"/></svg></td><td>protects against overcurrent</td><td>rated current (A)</td></tr>
+</tbody></table></div>
+<p class="mute small">The resistor and inductor are drawn here in the zigzag and loop style used in American (ANSI/IEEE) drawings and many textbooks. The international standard IEC 60617, common in Europe, draws the resistor as a plain rectangle and the inductor as a row of half-loops or a filled rectangle [7].</p>
+
+<h2 id="summary">6. Summary and practice</h2>
+<div class="cmp">
+<div><b>Power source</b>gives energy</div><div><b>Wires</b>carry current</div><div><b>Switch</b>controls the path</div><div><b>Load</b>does the work</div><div><b>Resistor</b>controls current</div>
+<div><b>Capacitor</b>stores charge</div><div><b>Inductor</b>smooths current</div><div><b>Diode</b>one-way path</div><div><b>Transistor</b>switches and amplifies</div><div><b>Fuse</b>protects</div></div>
+<p>A working circuit is not one clever part but all of them doing their job together: the source supplies energy, the resistor controls current, the capacitor stores charge, the diode keeps current flowing one way, the transistor controls signals and the fuse keeps everything safe.</p>
+<h3>Practice questions</h3>
+<details><summary>1. A lamp does not light although the battery is good. The switch is closed. Name two possible reasons.</summary><p>The path is not complete: a broken wire or a loose connection, or the lamp itself is burnt out (its filament is open). Any break anywhere in the loop stops the current everywhere.</p></details>
+<details><summary>2. Which part would you use to turn the AC from a socket into DC?</summary><p>A <b>diode</b> (in practice four diodes in a bridge rectifier), followed by a capacitor to smooth the pulsating DC.</p></details>
+<details><summary>3. A 100 µF capacitor is charged to 12 V. How much charge does it store?</summary><p><i>Q</i> = <i>C V</i> = 100 × 10<sup>−6</sup> × 12 = <b>1.2 mC</b>.</p></details>
+<details><summary>4. Why is an inductor said to "oppose changes in current"?</summary><p>A changing current changes the magnetic field in the coil, and this induces a voltage <i>v</i> = <i>L</i> d<i>i</i>/d<i>t</i> that pushes against the change (Lenz's rule). A steady current produces no such voltage.</p></details>
+<details><summary>5. An amplifier has a gain of 20. The input signal is 50 mV. What is the output?</summary><p>20 × 50 mV = <b>1 V</b>.</p></details>
+<p>Next chapter: <a href="{{ROOT}}learn/resistor/index.html"><b>the resistor</b></a>, its history, what is inside it and every formula you need.</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">7. Sources</h2><ol>
+<li>P. Horowitz and W. Hill, <i>The Art of Electronics</i>, 3rd ed. Cambridge University Press, 2015, ch. 1 (passive components) and ch. 2 (transistors).</li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>. McGraw-Hill, ch. 6 "Capacitors and Inductors" and ch. 7 "First-Order Circuits" (RC charging, time constant).</li>
+<li>M. Faraday, "Experimental Researches in Electricity," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 122, pp. 125–162, 1832. <a href="https://doi.org/10.1098/rstl.1832.0006">doi:10.1098/rstl.1832.0006</a></li>
+<li>H. F. E. Lenz, "Ueber die Bestimmung der Richtung der durch elektrodynamische Vertheilung erregten galvanischen Ströme," <i>Annalen der Physik</i>, vol. 31 (107), pp. 483–494, 1834. <a href="http://gallica.bnf.fr/ark:/12148/bpt6k151161/f499.image">Gallica (BnF) scan</a></li>
+<li>J. A. Fleming, "Improvements in instruments for detecting and measuring alternating electric currents," British Patent No. 24,850, applied for 16 November 1904, granted 21 September 1905; IEEE Milestone "Fleming Valve, 1904." <a href="https://ethw.org/Milestones:Fleming_Valve,_1904">ethw.org</a></li>
+<li>The Nobel Prize in Physics 1956: W. B. Shockley, J. Bardeen and W. H. Brattain, "for their researches on semiconductors and their discovery of the transistor effect." <a href="https://www.nobelprize.org/prizes/physics/1956/summary/">nobelprize.org</a></li>
+<li>IEC 60617, <i>Graphical symbols for diagrams</i>. International Electrotechnical Commission. <a href="https://std.iec.ch/iec60617">std.iec.ch/iec60617</a></li>
+<li>A. S. Sedra and K. C. Smith, <i>Microelectronic Circuits</i>. Oxford University Press, ch. 4 "Diodes" (forward voltage, rectifiers).</li>
+</ol></section>
+</article></div>
