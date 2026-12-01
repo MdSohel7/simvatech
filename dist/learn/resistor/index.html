@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Resistor: History, Inside Structure, Formulas and Colour Code · SimvaTech</title>
+<meta name="description" content="A complete chapter on the resistor: from Ohm and Wheatstone to SMD chips, how a film resistor is built, why materials resist current, power rating, Ohm's law, worked examples, colour bands and SMD codes.">
+<link rel="canonical" href="https://simvatech.com/learn/resistor/">
+<meta property="og:title" content="The Resistor: History, Inside Structure, Formulas and Colour Code · SimvaTech">
+<meta property="og:description" content="A complete chapter on the resistor: from Ohm and Wheatstone to SMD chips, how a film resistor is built, why materials resist current, power rating, Ohm's law, worked examples, colour bands and SMD codes.">
+<meta property="og:url" content="https://simvatech.com/learn/resistor/">
+<meta property="og:site_name" content="SimvaTech">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+.art{max-width:760px;margin:0 auto}
+.art p,.art li{font-size:18px;line-height:1.7}
+.art h2{margin:48px 0 10px;font-size:clamp(24px,3vw,30px)}
+.art h3{margin:28px 0 6px;font-size:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:15px;margin:4px 0 18px}
+.goals,.note,.ex,.toc{border-radius:16px;padding:16px 20px;margin:20px 0}
+.goals{background:var(--panel)}.goals h2,.toc h2{margin:0 0 6px;font-size:18px}
+.goals ul,.toc ol{margin:0;padding-left:22px}.goals li,.toc li{font-size:16px;line-height:1.6}
+.toc{border:1.5px solid var(--line)}.toc a{color:var(--ink)}
+.note{border-left:4px solid var(--cu);background:var(--panel)}
+.ex{border:1.5px solid var(--line)}
+.ex .lbl,.note .lbl{display:block;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--cu-ink);margin-bottom:4px}
+.eq{font:500 21px/1.5 "Cambria Math","Times New Roman",serif;text-align:center;margin:18px 0;padding:12px;background:var(--panel);border-radius:12px;overflow-x:auto}
+.eq i{font-style:italic}.eq .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.eq .fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.eq small{display:block;font:14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+figure{margin:24px 0}figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px;text-align:center}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{font-weight:700;background:var(--panel)}
+.tw{overflow-x:auto}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid #0002}
+details{border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;font-size:17px}
+details p{margin:8px 0 2px}
+.try{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.refs li{font-size:15px;line-height:1.55;margin-bottom:8px}
+.watch{display:flex;gap:14px;align-items:center;background:#14181d;color:#dfe5ec;border-radius:16px;padding:14px 18px;margin:18px 0}
+.watch b{color:#fff}.watch a{color:#f2a273}
+.ink{fill:var(--ink)}.mut{fill:var(--mute)}.lineS{stroke:var(--ink)}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c4622d"/><path d="M5 16h5l2-5 3 10 3-10 3 10 2-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simva<b>Tech</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../learn/index.html" aria-current="page">Learn</a><a href="../../tools/index.html">Tools</a><a href="../../labs/index.html">Labs</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main>
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="../../learn/index.html">Learn</a> / Basic Electronics / Chapter 2</div>
+<h1>The resistor</h1>
+<p class="lead">The resistor is the simplest part in electronics and also the most used. Its only job is to oppose current, and that is exactly what makes it useful.</p>
+<div class="meta"><span>Basic Electronics · Chapter 2</span><span>About 20 minutes to read</span><span>By Md. Sohel</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>This chapter goes with <b>Episode 2 of the Basic Electronics series</b> on the SIMVA7 channel. <a href="https://www.youtube.com/channel/UC95KaglRwc856UvvkGc_cKQ">Watch on YouTube</a></div></div>
+
+<div class="goals"><h2>In this chapter you will learn</h2><ul>
+<li>who developed the resistor, from Ohm's law in 1827 to today's chip resistors</li>
+<li>how a film resistor is built and why a material resists current</li>
+<li>the difference between resistance and power rating</li>
+<li>the formulas for Ohm's law, power, heat, series and parallel circuits and temperature</li>
+<li>how to read colour bands and SMD codes</li></ul></div>
+
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol>
+<li><a href="#why">Why block current on purpose?</a></li><li><a href="#history">History</a></li><li><a href="#inside">Inside a film resistor</a></li>
+<li><a href="#physics">Why materials resist current</a></li><li><a href="#types">Types of resistors through time</a></li><li><a href="#power">Power rating</a></li>
+<li><a href="#formulas">Formulas and worked examples</a></li><li><a href="#codes">Reading colour bands and SMD codes</a></li><li><a href="#summary">Summary and practice</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+
+<h2 id="why">1. Why block current on purpose?</h2>
+<p>We use copper in wires because it lets current flow with very little loss. So why would engineers add a part whose job is to oppose current? Because almost every circuit needs control over how much current flows and how voltage is shared. A resistor limits the current through an LED so it does not burn out, divides a voltage so a sensor can be read, sets the operating point of a transistor and turns electrical energy into heat in a toaster or a heater. Without that control, most circuits would either not work or destroy themselves.</p>
+
+<h2 id="history">2. History</h2>
+<figure><svg viewBox="0 0 760 170" role="img" aria-label="Timeline from 1800 to 1961">
+<line x1="30" y1="80" x2="740" y2="80" stroke="var(--line)" stroke-width="4"/>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<g><circle cx="50" cy="80" r="8" fill="var(--cu)"/><text x="50" y="58" font-weight="700" font-size="15" class="ink">1800</text><text x="50" y="108" font-size="13" class="mut">Volta:</text><text x="50" y="124" font-size="13" class="mut">first battery</text></g>
+<g><circle cx="170" cy="80" r="8" fill="var(--cu)"/><text x="170" y="58" font-weight="700" font-size="15" class="ink">1827</text><text x="170" y="108" font-size="13" class="mut">Ohm:</text><text x="170" y="124" font-size="13" class="mut">Ohm's law</text></g>
+<g><circle cx="290" cy="80" r="8" fill="var(--cu)"/><text x="290" y="58" font-weight="700" font-size="15" class="ink">1843</text><text x="290" y="108" font-size="13" class="mut">Wheatstone:</text><text x="290" y="124" font-size="13" class="mut">rheostat</text></g>
+<g><circle cx="410" cy="80" r="8" fill="var(--cu)"/><text x="410" y="58" font-weight="700" font-size="15" class="ink">1887</text><text x="410" y="108" font-size="13" class="mut">Weston:</text><text x="410" y="124" font-size="13" class="mut">constantan</text></g>
+<g><circle cx="530" cy="80" r="8" fill="var(--cu)"/><text x="530" y="58" font-weight="700" font-size="15" class="ink">1906</text><text x="530" y="108" font-size="13" class="mut">Marsh:</text><text x="530" y="124" font-size="13" class="mut">nichrome patent</text></g>
+<g><circle cx="650" cy="80" r="8" fill="var(--cu)"/><text x="650" y="58" font-weight="700" font-size="15" class="ink">1959–61</text><text x="650" y="108" font-size="13" class="mut">Boykin:</text><text x="650" y="124" font-size="13" class="mut">precision resistors</text></g>
+</g></svg><figcaption>Key steps from the first battery to mass-produced precision resistors.</figcaption></figure>
+
+<h3>A steady current, but no rules (1800)</h3>
+<p>In 1800 the Italian physicist Alessandro Volta described his "pile", the first electric battery [1]. For the first time scientists had a steady current to experiment with. But nobody yet knew the rule that decides how much current flows through a given wire, or why some wires let much less current through than others.</p>
+
+<h3>Georg Simon Ohm finds the law (1826–1827)</h3>
+<p>The German physicist Georg Simon Ohm first tried batteries, but their output was not stable enough for exact measurements. In 1826 he switched to a thermocouple, which gives a much steadier voltage, and measured the current through wires of different lengths and thicknesses [2]. In 1827 he published the full theory in his book <i>Die galvanische Kette, mathematisch bearbeitet</i> (The Galvanic Circuit Investigated Mathematically) [3]. Its central result, the current in a circuit is proportional to the voltage and inversely proportional to the resistance, is what we now call Ohm's law. His work was received coldly at first; the Royal Society recognised it with the Copley Medal in 1841 [2]. In 1872 a committee of the British Association named the unit of resistance the <b>ohm (Ω)</b> in his honour [4].</p>
+
+<h3>From theory to components</h3>
+<ul>
+<li><b>1843, Charles Wheatstone (UK).</b> In his Bakerian Lecture to the Royal Society he described new instruments for measuring resistance and current, including the <b>rheostat</b>, a wire wound on a cylinder whose effective length can be changed to adjust the resistance [5]. The same paper made the bridge circuit for measuring an unknown resistance widely known; it had been first described by Samuel Christie in 1833 and is now called the Wheatstone bridge.</li>
+<li><b>1887, Edward Weston (USA).</b> Weston developed a copper-nickel alloy whose resistance hardly changes with temperature. It was later produced in Germany under the name <b>constantan</b> and is still used in precision resistors and strain gauges [6].</li>
+<li><b>1905–1906, Albert L. Marsh (USA).</b> Marsh found that an alloy of nickel and chromium makes a durable, high-resistance wire that survives being red hot. He filed his patent in March 1905 and it was granted in February 1906 [7]. The alloy, later sold as <b>nichrome</b>, is the heating wire in toasters, hair dryers and many power resistors.</li>
+</ul>
+
+<h3>Otis Boykin and reliable, low-cost resistors (1959–1961)</h3>
+<p>After the Second World War, military electronics, computers and television needed large numbers of resistors that were cheap, accurate and stable. The African-American inventor Otis Frank Boykin received a patent in 1959 for a <b>wire precision resistor</b> whose resistance could be set precisely for a given purpose [8]. In 1961 he patented an improved electrical resistor that was inexpensive and simple to manufacture and could withstand high temperatures, pressure and strong acceleration [9][10]. Working at CTS Corporation, his resistor designs were used in IBM computers, guided missiles and, through CTS's work with Wilson Greatbatch, in early implantable pacemakers [8][11].</p>
+
+<h2 id="inside">3. Inside a film resistor</h2>
+<p>The common leaded resistor on a breadboard is a <b>film resistor</b>. If you could cut one open, you would find five parts.</p>
+<figure><svg viewBox="0 0 760 250" role="img" aria-label="Cutaway of a film resistor showing ceramic core, resistive film with a spiral cut, end caps, leads and coating">
+<defs><clipPath id="half"><rect x="0" y="0" width="760" height="125"/></clipPath></defs>
+<line x1="20" y1="125" x2="190" y2="125" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/><line x1="570" y1="125" x2="740" y2="125" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/>
+<rect x="190" y="72" width="380" height="106" rx="40" fill="#d9c7a3" stroke="var(--ink)" stroke-width="2"/>
+<g clip-path="url(#half)"><rect x="190" y="72" width="380" height="106" rx="40" fill="var(--bg)"/>
+<rect x="215" y="88" width="330" height="74" rx="10" fill="#4a4f57"/>
+<rect x="230" y="98" width="300" height="54" rx="6" fill="#efe9dd"/>
+<path d="M240 98l16 54M268 98l16 54M296 98l16 54M324 98l16 54M352 98l16 54M380 98l16 54M408 98l16 54M436 98l16 54M464 98l16 54M492 98l16 54" stroke="#efe9dd" stroke-width="7"/>
+<rect x="190" y="84" width="40" height="82" rx="8" fill="#b8bec6" stroke="var(--ink)" stroke-width="1.5"/><rect x="530" y="84" width="40" height="82" rx="8" fill="#b8bec6" stroke="var(--ink)" stroke-width="1.5"/></g>
+<rect x="190" y="72" width="380" height="106" rx="40" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<g clip-path="url(#half)" transform="translate(0 0)"></g>
+<rect x="300" y="128" width="12" height="50" fill="#8a4b2a"/><rect x="330" y="128" width="12" height="50" fill="#1b1b1b"/><rect x="360" y="128" width="12" height="50" fill="#e27b1f"/><rect x="430" y="128" width="12" height="50" fill="#c9a23a"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink">
+<line x1="380" y1="125" x2="380" y2="215" stroke="var(--cu)" stroke-width="1.5"/><text x="380" y="232" text-anchor="middle">① ceramic core</text>
+<line x1="300" y1="100" x2="250" y2="30" stroke="var(--cu)" stroke-width="1.5"/><text x="250" y="22" text-anchor="middle">② resistive film</text>
+<line x1="470" y1="125" x2="520" y2="30" stroke="var(--cu)" stroke-width="1.5"/><text x="540" y="22" text-anchor="middle">③ spiral cut</text>
+<line x1="210" y1="110" x2="110" y2="40" stroke="var(--cu)" stroke-width="1.5"/><text x="90" y="32" text-anchor="middle">④ end cap + lead</text>
+<line x1="560" y1="170" x2="650" y2="215" stroke="var(--cu)" stroke-width="1.5"/><text x="670" y="232" text-anchor="middle">⑤ coating + bands</text>
+</g></svg><figcaption>Top half cut away: the spiral cut turns the film into a long, narrow path.</figcaption></figure>
+<ol>
+<li><b>Ceramic core.</b> An insulating ceramic rod in the centre. It carries the film and conducts heat away.</li>
+<li><b>Resistive film.</b> A thin layer of carbon, metal alloy or metal oxide coated on the rod. This is the part that actually resists the current.</li>
+<li><b>Spiral cut.</b> A helical groove, cut into the film with a laser or a cutting wheel, turns the film tube into a long, narrow, winding strip. A longer and narrower path gives a higher resistance, so the cut is used to bring the resistor to its exact value.</li>
+<li><b>End caps and leads.</b> Metal caps are pressed onto both ends and connected to tinned wire leads.</li>
+<li><b>Protective coating.</b> The body is sealed in an insulating lacquer or epoxy and printed with colour bands that show its value.</li>
+</ol>
+
+<h2 id="physics">4. Why materials resist current</h2>
+<p>A metal contains a very large number of free electrons that are not tied to any single atom. In copper there are about 8.5 × 10<sup>28</sup> of them in every cubic metre [12]. When a voltage is applied, these electrons drift along the wire. On their way they are repeatedly scattered by the vibrating atoms of the crystal lattice and by impurities and defects. Each scattering event takes away some of the energy the electric field gave the electron. This simple picture was first worked out by Paul Drude in 1900 and is still the starting point in textbooks [12][13].</p>
+<p>Two things follow from this:</p>
+<ul><li><b>The current is limited.</b> The more often electrons are scattered, the smaller the current for a given voltage, and part of the source voltage appears across the resistor as a <b>voltage drop</b>.</li>
+<li><b>Heat is produced.</b> The energy lost in collisions makes the lattice vibrate more strongly, which means the material gets warmer. This is <b>Joule heating</b>.</li></ul>
+<p>Materials such as carbon, nichrome or metal oxide scatter electrons far more than copper, which is why they are used for resistors. How strongly a material resists current is given by its <b>resistivity ρ</b> (rho), in ohm-metres (Ω·m). The resistance of a piece of material also depends on its shape:</p>
+<div class="eq"><i>R</i> = <i>ρ</i> <span class="fr"><span><i>L</i></span><span><i>A</i></span></span><small>R resistance (Ω) · ρ resistivity (Ω·m) · L length of the path (m) · A cross-sectional area (m²)</small></div>
+<p>A longer path gives more resistance; a wider path gives less. This is exactly why the spiral cut works: it makes <i>L</i> much longer and <i>A</i> much smaller.</p>
+<div class="ex"><span class="lbl">Worked example</span>A copper wire is 10 m long with a cross-section of 0.5 mm². Copper has ρ ≈ 1.68 × 10<sup>−8</sup> Ω·m [13]. What is its resistance?
+<div class="eq" style="font-size:18px"><i>R</i> = 1.68 × 10<sup>−8</sup> × <span class="fr"><span>10</span><span>0.5 × 10<sup>−6</sup></span></span> = 0.336 Ω</div>
+Only a third of an ohm for 10 m of wire. That is why copper is good for wiring and a poor choice for a resistor.</div>
+
+<h2 id="types">5. Types of resistors through time</h2>
+<p>As electronics moved from large radios to pocket-sized devices, resistors changed with them. The dates below are when each type was most widely used; most of them are still made today.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Type</th><th>Main period</th><th>How it is made</th><th>Typical use today</th></tr></thead><tbody>
+<tr><td><b>Wirewound</b></td><td>1840s onwards</td><td>Resistance wire (for example constantan or nichrome) wound on a ceramic former, often in cement or an aluminium housing</td><td>High power, from a few watts up to kilowatts; precision shunts</td></tr>
+<tr><td><b>Carbon composition</b></td><td>1920s–1960s</td><td>Carbon powder mixed with a resin binder and pressed into a solid rod</td><td>Rare; pulse loads, vintage radio repair. Tolerance usually 5–20 %, absorbs moisture, noisy</td></tr>
+<tr><td><b>Carbon film</b></td><td>widespread 1960s–1970s</td><td>Carbon film deposited on a ceramic rod by cracking a hydrocarbon gas, then spiral cut [14]</td><td>Cheap general use, typically 5 % tolerance</td></tr>
+<tr><td><b>Metal film / metal oxide</b></td><td>1970s onwards</td><td>Thin metal alloy or metal oxide film on ceramic, laser spiral cut</td><td>Standard leaded resistor today, typically 1 % tolerance, low noise</td></tr>
+<tr><td><b>Thick-film SMD chip</b></td><td>mainstream from the 1980s</td><td>Resistive paste printed on a small ceramic chip and laser trimmed; no leads, soldered on the board surface by machines</td><td>Almost all modern electronics</td></tr>
+<tr><td><b>Thin-film SMD and foil</b></td><td>precision types</td><td>Very thin sputtered metal film, or a metal foil etched into a pattern (Bulk Metal Foil, introduced in 1962 [15])</td><td>Measurement and aerospace; foil types reach a tolerance of ±0.001 % [16]</td></tr>
+<tr><td><b>Integrated resistors</b></td><td>inside chips</td><td>Doped silicon or polysilicon areas made as part of an integrated circuit</td><td>Inside processors and analogue ICs</td></tr>
+</tbody></table></div>
+<p>Chip resistors have become extremely small. A common 0402 chip measures 1.0 × 0.5 mm, an 01005 chip 0.4 × 0.2 mm, and the smallest standard size, 008004, only 0.25 × 0.125 mm [17].</p>
+
+<h2 id="power">6. Power rating</h2>
+<p>Two resistors can both be 100 Ω and yet one is tiny and the other as thick as a finger. The difference is the <b>power rating</b>, in watts (W). The resistance tells you how strongly the part opposes current. The power rating tells you how much heat it can get rid of continuously without overheating. Leaded resistors are commonly made for 1/8 W, 1/4 W, 1/2 W and 1 W; a 1/4 W metal-film resistor is about 6.5 mm long, a 1/8 W one about 3 mm [18]. Power resistors go much higher.</p>
+<div class="note"><span class="lbl">Rule of thumb</span>Choose a resistor whose power rating is at least twice the power it actually dissipates. It then runs cooler, its value drifts less and it lasts longer.</div>
+
+<h2 id="formulas">7. Formulas and worked examples</h2>
+<h3>7.1 Ohm's law</h3>
+<div class="eq"><i>V</i> = <i>I R</i> &nbsp;&nbsp;⇔&nbsp;&nbsp; <i>R</i> = <span class="fr"><span><i>V</i></span><span><i>I</i></span></span><small>V voltage across the resistor (V) · I current through it (A) · R resistance (Ω)</small></div>
+
+<h3>7.2 Choosing a current-limiting resistor</h3>
+<figure><svg viewBox="0 0 760 200" role="img" aria-label="9 V battery, resistor R and a red LED in series">
+<g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M130 60H260M340 60H460V80M460 120V140H130V115M130 105V60"/>
+<path d="M260 60L268 45 284 75 300 45 316 75 332 45 340 60"/>
+<path d="M112 105H148M120 115H140"/>
+<path d="M440 80H480L460 120Z" fill="#e0533d"/><path d="M440 120H480"/>
+<path d="M490 88l14-10M498 100l14-10"/></g>
+<g font-family="Inter,sans-serif" font-size="15" class="ink"><text x="60" y="114">9 V</text><text x="300" y="34" text-anchor="middle" font-weight="700">R = ?</text><text x="520" y="105">red LED: 2 V, 20 mA</text><text x="300" y="168" text-anchor="middle" class="mut" font-size="14">the resistor takes the remaining 9 − 2 = 7 V</text></g>
+</svg><figcaption>The resistor drops the extra voltage and sets the current.</figcaption></figure>
+<div class="ex"><span class="lbl">Worked example</span>A red LED needs about 2 V and 20 mA. It is powered from a 9 V battery. Which resistor is needed?
+<div class="eq" style="font-size:18px"><i>R</i> = <span class="fr"><span><i>V</i><sub>source</sub> − <i>V</i><sub>LED</sub></span><span><i>I</i></span></span> = <span class="fr"><span>9 V − 2 V</span><span>0.020 A</span></span> = 350 Ω</div>
+350 Ω is not a value you can buy. Resistors come in standard series of preferred values (IEC 60063) [19]. Taking the next higher value from the common E12 series, <b>390 Ω</b>, keeps the current safely below 20 mA:
+<div class="eq" style="font-size:18px"><i>I</i> = <span class="fr"><span>7 V</span><span>390 Ω</span></span> ≈ 17.9 mA</div></div>
+
+<h3>7.3 Power</h3>
+<div class="eq"><i>P</i> = <i>V I</i> = <i>I</i><sup>2</sup><i>R</i> = <span class="fr"><span><i>V</i><sup>2</sup></span><span><i>R</i></span></span><small>P power turned into heat (W)</small></div>
+<div class="ex"><span class="lbl">Worked example, continued</span>Power in the 390 Ω resistor:
+<div class="eq" style="font-size:18px"><i>P</i> = <span class="fr"><span>(7 V)<sup>2</sup></span><span>390 Ω</span></span> ≈ 0.126 W</div>
+A 1/4 W (0.25 W) resistor gives about twice this power, so it meets the rule of thumb. If you had used exactly 350 Ω, the power would be 0.14 W; twice that is 0.28 W, more than 1/4 W, so you would need a 1/2 W part.</div>
+
+<h3>7.4 Heat energy: Joule's law</h3>
+<p>James Prescott Joule showed in 1841 that the heat produced in a conductor is proportional to the square of the current, the resistance and the time [20]:</p>
+<div class="eq"><i>H</i> = <i>I</i><sup>2</sup><i>R t</i><small>H heat energy (J) · t time (s)</small></div>
+<div class="ex"><span class="lbl">Worked example</span>The LED circuit above runs for one hour (3600 s). The resistor produces <i>H</i> = 0.126 W × 3600 s ≈ <b>452 J</b> of heat.</div>
+
+<h3>7.5 Series and parallel</h3>
+<figure><svg viewBox="0 0 760 150" role="img" aria-label="Three resistors in series and two resistors in parallel">
+<g fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 70H40L46 58 58 82 70 58 82 82 88 70H110L116 58 128 82 140 58 152 82 158 70H180L186 58 198 82 210 58 222 82 228 70H250"/>
+<path d="M440 75H480V40H520L526 28 538 52 550 28 562 52 568 40H610V110H568L562 98 550 122 538 98 526 122 520 110H480V75M610 75H650"/></g>
+<g font-family="Inter,sans-serif" font-size="14" class="ink" text-anchor="middle"><text x="64" y="104">R₁</text><text x="134" y="104">R₂</text><text x="204" y="104">R₃</text><text x="135" y="140" class="mut">series: same current</text><text x="544" y="18">R₁</text><text x="544" y="142">R₂</text><text x="300" y="75" class="mut" text-anchor="start">parallel: same voltage →</text></g></svg></figure>
+<p>In <b>series</b>, the same current flows through every resistor and the resistances add:</p>
+<div class="eq"><i>R</i><sub>eq</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub> + <i>R</i><sub>3</sub> + …</div>
+<p>In <b>parallel</b>, every resistor has the same voltage and the reciprocals add. The total is always smaller than the smallest single resistor:</p>
+<div class="eq"><span class="fr"><span>1</span><span><i>R</i><sub>eq</sub></span></span> = <span class="fr"><span>1</span><span><i>R</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>R</i><sub>2</sub></span></span> + … &nbsp;&nbsp; two resistors: <i>R</i><sub>eq</sub> = <span class="fr"><span><i>R</i><sub>1</sub><i>R</i><sub>2</sub></span><span><i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></span></span></div>
+<div class="ex"><span class="lbl">Worked example</span>100 Ω, 220 Ω and 330 Ω in series give 650 Ω. 100 Ω and 220 Ω in parallel give (100 × 220) / (100 + 220) = <b>68.75 Ω</b>, less than 100 Ω.</div>
+
+<h3>7.6 Temperature</h3>
+<p>Resistance changes slightly with temperature. Over a moderate range this is described by the temperature coefficient <i>α</i>:</p>
+<div class="eq"><i>R</i><sub>T</sub> = <i>R</i><sub>0</sub> [1 + <i>α</i> (<i>T</i> − <i>T</i><sub>0</sub>)]<small>R₀ resistance at the reference temperature T₀ · α temperature coefficient (1/K)</small></div>
+<div class="ex"><span class="lbl">Worked example</span>A 10 kΩ metal-film resistor has α = 50 ppm/K (50 × 10<sup>−6</sup> per kelvin). It warms from 25 °C to 75 °C: <i>R</i> = 10 000 × (1 + 50 × 10<sup>−6</sup> × 50) = <b>10 025 Ω</b>, a change of only 0.25 %.</div>
+<div class="try"><a class="btn pri" href="../../tools/ohms-law/index.html">Try it: Ohm's law calculator</a><a class="btn" href="../../tools/circuit-simulator/index.html">Try it: Circuit simulator</a></div>
+
+<h2 id="codes">8. Reading colour bands and SMD codes</h2>
+<p>Printing numbers on small round parts was difficult, so in the 1920s the Radio Manufacturers Association in the USA introduced a colour code; the first radios with colour-coded resistors appeared around 1930 [21]. The code was later made an international standard and is defined today in IEC 60062 [22].</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Colour</th><th>Digit</th><th>Multiplier</th><th>Tolerance</th></tr></thead><tbody>
+<tr><td><span class="sw" style="background:#111"></span>Black</td><td>0</td><td>× 1</td><td></td></tr>
+<tr><td><span class="sw" style="background:#7b3f1d"></span>Brown</td><td>1</td><td>× 10</td><td>± 1 %</td></tr>
+<tr><td><span class="sw" style="background:#d22"></span>Red</td><td>2</td><td>× 100</td><td>± 2 %</td></tr>
+<tr><td><span class="sw" style="background:#e8801c"></span>Orange</td><td>3</td><td>× 1 k</td><td></td></tr>
+<tr><td><span class="sw" style="background:#f2d21b"></span>Yellow</td><td>4</td><td>× 10 k</td><td></td></tr>
+<tr><td><span class="sw" style="background:#2a9a3c"></span>Green</td><td>5</td><td>× 100 k</td><td>± 0.5 %</td></tr>
+<tr><td><span class="sw" style="background:#2856c9"></span>Blue</td><td>6</td><td>× 1 M</td><td>± 0.25 %</td></tr>
+<tr><td><span class="sw" style="background:#7d3fc0"></span>Violet</td><td>7</td><td>× 10 M</td><td>± 0.1 %</td></tr>
+<tr><td><span class="sw" style="background:#888"></span>Grey</td><td>8</td><td></td><td>± 0.05 %</td></tr>
+<tr><td><span class="sw" style="background:#fff"></span>White</td><td>9</td><td></td><td></td></tr>
+<tr><td><span class="sw" style="background:#c9a23a"></span>Gold</td><td></td><td>× 0.1</td><td>± 5 %</td></tr>
+<tr><td><span class="sw" style="background:#b8bec6"></span>Silver</td><td></td><td>× 0.01</td><td>± 10 %</td></tr>
+</tbody></table></div>
+<p>On a <b>4-band</b> resistor, bands 1 and 2 are the first two digits, band 3 is the multiplier and band 4 is the tolerance. A 5-band resistor has three digits before the multiplier.</p>
+<div class="ex"><span class="lbl">Worked example</span>Brown, black, orange, gold → 1, 0, × 1000, ± 5 % → <b>10 kΩ ± 5 %</b>. The real value can be anywhere from 9.5 kΩ to 10.5 kΩ.</div>
+<p><b>SMD chips</b> are too small for bands and use printed numbers instead. With three digits, the first two are the value and the third is the number of zeros: <b>103</b> = 10 followed by 000 = 10 kΩ. With four digits, the first three are the value: <b>1002</b> = 100 followed by 00 = 10 kΩ. The letter <b>R</b> marks the decimal point: <b>4R7</b> = 4.7 Ω [22].</p>
+<div class="try"><a class="btn pri" href="../../tools/resistor-color-code/index.html">Try it: Resistor colour code tool</a></div>
+
+<h2 id="summary">9. Summary and practice</h2>
+<ul>
+<li>A resistor limits current, divides voltage and turns electrical energy into heat.</li>
+<li>Ohm published the law V = IR in 1827; Wheatstone, Weston, Marsh and Boykin turned resistance into practical, reliable components.</li>
+<li>Resistance comes from electrons scattering in the material; it grows with the length of the path and falls with its cross-section, R = ρL/A.</li>
+<li>Resistance and power rating are different things; choose a power rating at least twice the actual power.</li>
+<li>Series resistances add; parallel resistances combine to less than the smallest one.</li>
+<li>Colour bands and SMD codes show the value as digits plus a multiplier.</li></ul>
+<h3>Practice questions</h3>
+<details><summary>1. A blue LED needs 3.0 V and 10 mA from a 5 V supply. Which resistor, and how much power does it dissipate?</summary><p>R = (5 − 3) / 0.010 = <b>200 Ω</b> (a standard E24 value). P = 2 V × 0.010 A = <b>0.02 W</b>, so even a 1/8 W resistor is more than enough.</p></details>
+<details><summary>2. A resistor has the bands yellow, violet, red, gold. What is its value?</summary><p>4, 7, × 100, ± 5 % → <b>4.7 kΩ ± 5 %</b>.</p></details>
+<details><summary>3. What is the highest voltage you can put across a 1 kΩ, 1/4 W resistor?</summary><p>From P = V²/R: V = √(P × R) = √(0.25 × 1000) ≈ <b>15.8 V</b>. With the factor-two rule, stay below about 11 V.</p></details>
+<details><summary>4. Three 1 kΩ resistors are connected in parallel. What is the total resistance?</summary><p>1/R = 3 × 1/1000, so R = <b>333 Ω</b>.</p></details>
+<details><summary>5. What does the SMD code 472 mean?</summary><p>47 followed by two zeros = <b>4.7 kΩ</b>.</p></details>
+<p>Next chapter: <b>the capacitor</b>, how it stores energy in an electric field and why an electrolytic capacitor must never be connected the wrong way round.</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">10. Sources</h2><ol>
+<li>A. Volta, "On the electricity excited by the mere contact of conducting substances of different kinds," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 90, pp. 403–431, 1800. <a href="https://doi.org/10.1098/rstl.1800.0018">doi:10.1098/rstl.1800.0018</a></li>
+<li>"Ohm, Georg Simon," <i>Neue Deutsche Biographie</i>, vol. 19, 1999. <a href="https://www.deutsche-biographie.de/pnd118736116.html">deutsche-biographie.de</a></li>
+<li>G. S. Ohm, <i>Die galvanische Kette, mathematisch bearbeitet</i>. Berlin: T. H. Riemann, 1827. Digitised copy: <a href="https://library.si.edu/digital-library/book/diegalvanischeke00ohmg">Smithsonian Libraries</a></li>
+<li>IEEE Milestone, "Standardisation of the Ohm, 1861–1867," Engineering and Technology History Wiki. <a href="https://ethw.org/Milestones:Standardisation_of_the_Ohm,_1861-1867">ethw.org</a>; P. Grant and J. Thompson, "Standardization of the Ohm as a Unit of Electrical Resistance, 1861–1867," University of Edinburgh. <a href="https://www.research.ed.ac.uk/en/publications/standardization-of-the-ohm-as-a-unit-of-electrical-resistance-186/">research.ed.ac.uk</a></li>
+<li>C. Wheatstone, "The Bakerian Lecture: An account of several new instruments and processes for determining the constants of a voltaic circuit," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 133, pp. 303–327, 1843. <a href="https://doi.org/10.1098/rstl.1843.0014">doi:10.1098/rstl.1843.0014</a></li>
+<li>Constantan: E. Weston, "Alloy No. 2" (1887). See the history notes on constantan and manganin, <a href="https://en.wikipedia.org/wiki/Constantan">Wikipedia: Constantan</a>.</li>
+<li>A. L. Marsh, "Electric resistance element," US Patent 811,859, filed 15 March 1905, granted 6 February 1906. <a href="https://patents.google.com/patent/US811859A">Google Patents</a></li>
+<li>National Inventors Hall of Fame, "Otis Boykin." <a href="https://www.invent.org/inductees/otis-boykin">invent.org</a></li>
+<li>O. F. Boykin, "Electrical resistor," US Patent 2,972,726, granted 21 February 1961. <a href="https://patents.google.com/patent/US2972726A">Google Patents</a></li>
+<li>"Otis Boykin," <i>Encyclopaedia Britannica</i>. <a href="https://www.britannica.com/biography/Otis-Boykin">britannica.com</a></li>
+<li>S. Chen, "Black History Month: Otis Boykin and the Cold War-Era Resistor," <i>APS News</i>, American Physical Society, February 2022. <a href="https://www.aps.org/apsnews/2022/02/this-month-in-physics-history">aps.org</a></li>
+<li>P. Drude, "Zur Elektronentheorie der Metalle," <i>Annalen der Physik</i>, vol. 306, no. 3, pp. 566–613, 1900. <a href="https://doi.org/10.1002/andp.19003060312">doi:10.1002/andp.19003060312</a>; N. W. Ashcroft and N. D. Mermin, <i>Solid State Physics</i>, ch. 1 (free electron density of copper).</li>
+<li>R. A. Serway and J. W. Jewett, <i>Physics for Scientists and Engineers</i>, chapter "Current and Resistance" (resistivity of copper, Drude model). Cengage.</li>
+<li>Electronics Notes, "Carbon film resistor." <a href="https://www.electronics-notes.com/articles/electronic_components/resistors/carbon-film-resistor.php">electronics-notes.com</a></li>
+<li>Vishay Foil Resistors, <i>Bulk Metal Foil Resistors: Design and Selector Guide</i> (Bulk Metal Foil introduced 1962). <a href="https://www.foilresistors.com/">foilresistors.com</a></li>
+<li>Vishay Foil Resistors, HZ Series datasheet: tolerance ± 0.001 %, TCR ± 0.2 ppm/°C. Document 63120.</li>
+<li>DigiKey, "Standard package sizing for two-terminal SMDs" (JEDEC sizes). <a href="https://forum.digikey.com/t/standard-package-sizing-for-two-terminal-smds/5104">forum.digikey.com</a></li>
+<li>EEPower Resistor Guide, "Resistor sizes and packages." <a href="https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-sizes-and-packages/">eepower.com</a></li>
+<li>IEC 60063:2015, <i>Preferred number series for resistors and capacitors</i>. International Electrotechnical Commission.</li>
+<li>J. P. Joule, "On the heat evolved by metallic conductors of electricity, and in the cells of a battery during electrolysis," <i>Philosophical Magazine</i>, series 3, vol. 19, pp. 260–277, 1841. <a href="https://doi.org/10.1080/14786444108650416">doi:10.1080/14786444108650416</a></li>
+<li>"Why do resistors have a color code?" <i>Hackaday</i>, January 2020. <a href="https://hackaday.com/2020/01/13/why-do-resistors-have-a-color-code">hackaday.com</a></li>
+<li>IEC 60062:2016, <i>Marking codes for resistors and capacitors</i>. International Electrotechnical Commission.</li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>, ch. 2 "Basic Laws" (Ohm's law, power, series and parallel resistors). McGraw-Hill.</li>
+</ol></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div>© 2026 SimvaTech · Learn electronics and power engineering by doing</div>
+<nav aria-label="Footer"><a href="../../about/index.html">About</a><a href="../../terms/index.html">Terms of use</a><a href="../../datenschutz/index.html">Privacy policy (Datenschutz)</a><a href="../../impressum/index.html">Legal notice (Impressum)</a></nav>
+</div></footer>
+<script>{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}</script>
+
+</body>
+</html>

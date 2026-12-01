@@ -6,7 +6,7 @@ front-matter comment:
 <!--
 title: Page title
 description: One-line description for search engines
-nav: home | tools | labs | about | none
+nav: home | learn | tools | labs | about | none
 -->
 Inside fragments, {{ROOT}} is replaced with the relative path to the site root.
 """
@@ -20,7 +20,7 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="
         '<path d="M5 16h5l2-5 3 10 3-10 3 10 2-5h4" fill="none" stroke="#fff" stroke-width="2.4" '
         'stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
-NAV = [("home", "Home", ""), ("tools", "Tools", "tools/"), ("labs", "Labs", "labs/"), ("about", "About", "about/")]
+NAV = [("home", "Home", ""), ("learn", "Learn", "learn/"), ("tools", "Tools", "tools/"), ("labs", "Labs", "labs/"), ("about", "About", "about/")]
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="{lang}">
