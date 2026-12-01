@@ -29,3 +29,4 @@ details p{margin:8px 0 2px}
 .watch{display:flex;gap:14px;align-items:center;background:#14181d;color:#dfe5ec;border-radius:16px;padding:14px 18px;margin:18px 0}
 .watch b{color:#fff}.watch a{color:#f2a273}
 .ink{fill:var(--ink)}.mut{fill:var(--mute)}.lineS{stroke:var(--ink)}
+.watch svg{flex:none}

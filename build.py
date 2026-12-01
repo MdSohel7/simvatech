@@ -22,6 +22,20 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="
 
 NAV = [("home", "Home", ""), ("learn", "Learn", "learn/"), ("tools", "Tools", "tools/"), ("labs", "Labs", "labs/"), ("about", "About", "about/")]
 
+# Languages: English pages live at the root, translations under /de/ and /bn/.
+LANGS = [("en", "EN", "English"), ("de", "DE", "Deutsch"), ("bn", "বাংলা", "বাংলা")]
+T = {
+    "en": {"home": "Home", "learn": "Learn", "tools": "Tools", "labs": "Labs", "about": "About", "menu": "Menu",
+           "tag": "Learn electronics and power engineering by doing", "terms": "Terms of use",
+           "privacy": "Privacy policy (Datenschutz)", "imprint": "Legal notice (Impressum)", "lang": "Language"},
+    "de": {"home": "Start", "learn": "Lernen", "tools": "Tools", "labs": "Labs", "about": "Über mich", "menu": "Menü",
+           "tag": "Elektronik und Energietechnik lernen durch Ausprobieren", "terms": "Nutzungsbedingungen",
+           "privacy": "Datenschutz", "imprint": "Impressum", "lang": "Sprache"},
+    "bn": {"home": "হোম", "learn": "শিখুন", "tools": "টুলস", "labs": "ল্যাব", "about": "পরিচিতি", "menu": "মেনু",
+           "tag": "হাতে-কলমে ইলেকট্রনিক্স ও পাওয়ার ইঞ্জিনিয়ারিং শিখুন", "terms": "ব্যবহারের শর্তাবলি",
+           "privacy": "গোপনীয়তা নীতি (Datenschutz)", "imprint": "আইনি তথ্য (Impressum)", "lang": "ভাষা"},
+}
+
 TEMPLATE = """<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -30,6 +44,7 @@ TEMPLATE = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{canonical}">
+{alternates}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{canonical}">
@@ -40,16 +55,17 @@ TEMPLATE = """<!DOCTYPE html>
 </head>
 <body>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="{root}index.html">{logo}<span>Simva<b>Tech</b></span></a>
-<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<a class="logo" href="{root}{home_href}">{logo}<span>Simva<b>Tech</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">{t_menu}</button>
 <nav class="nav" id="nav" aria-label="Main">{nav}</nav>
+<nav class="langs" aria-label="{t_lang}">{langs}</nav>
 </div></header>
 <main>
 {body}
 </main>
 <footer class="site-foot"><div class="wrap">
-<div>© {year} SimvaTech · Learn electronics and power engineering by doing</div>
-<nav aria-label="Footer"><a href="{root}about/index.html">About</a><a href="{root}terms/index.html">Terms of use</a><a href="{root}datenschutz/index.html">Privacy policy (Datenschutz)</a><a href="{root}impressum/index.html">Legal notice (Impressum)</a></nav>
+<div>© {year} SimvaTech · {t_tag}</div>
+<nav aria-label="Footer"><a href="{root}{about_href}">{t_about}</a><a href="{root}terms/index.html">{t_terms}</a><a href="{root}datenschutz/index.html">{t_privacy}</a><a href="{root}impressum/index.html">{t_imprint}</a></nav>
 </div></footer>
 {extra_js}<script>{{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}}</script>
 {script}
@@ -80,21 +96,53 @@ def build():
     shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"))
     pages_dir = os.path.join(SRC, "pages")
     urls = []
+    allrel = set()
     for dirpath, _, files in os.walk(pages_dir):
         for f in files:
-            if not f.endswith(".html"):
-                continue
-            src = os.path.join(dirpath, f)
-            rel = os.path.relpath(src, pages_dir).replace(os.sep, "/")
+            if f.endswith(".html"):
+                allrel.add(os.path.relpath(os.path.join(dirpath, f), pages_dir).replace(os.sep, "/"))
+
+    def split_lang(rel):
+        for code, _, _ in LANGS[1:]:
+            if rel.startswith(code + "/"):
+                return code, rel[len(code) + 1:]
+        return "en", rel
+
+    def localized(code, base):
+        rel = base if code == "en" else f"{code}/{base}"
+        return rel if rel in allrel else None
+
+    for rel in sorted(allrel):
+            src = os.path.join(pages_dir, rel)
             depth = rel.count("/")
             root = "/" if rel == "404.html" else "../" * depth
             meta, style, body, script = parse(src)
             url_path = "" if rel == "index.html" else (rel[:-len("index.html")] if rel.endswith("/index.html") else rel)
+            code, base = split_lang(rel)
+            t = T[code]
+            def link(b):
+                return localized(code, b) or b
             nav = "".join(
-                f'<a href="{root}{href}index.html"{" aria-current=\"page\"" if meta.get("nav") == key else ""}>{label}</a>'
+                f'<a href="{root}{link(href + "index.html")}"{" aria-current=\"page\"" if meta.get("nav") == key else ""}>{t[key]}</a>'
                 for key, label, href in NAV)
-            html = TEMPLATE.format(lang=meta.get("lang", "en"), title=meta["title"], description=meta["description"],
+            alts, langs = [], []
+            for lc, short, name in LANGS:
+                target = localized(lc, base)
+                if target and rel != "404.html":
+                    tp = "" if target == "index.html" else target[:-len("index.html")]
+                    alts.append(f'<link rel="alternate" hreflang="{lc}" href="{SITE}/{tp}">')
+                href = target or localized(lc, "index.html") or rel
+                cur = ' aria-current="true"' if lc == code else ""
+                langs.append(f'<a href="{root}{href}" hreflang="{lc}" lang="{lc}" title="{name}"{cur}>{short}</a>')
+            if len(alts) > 1:
+                alts.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}/{"" if base == "index.html" else base[:-len("index.html")]}">')
+            else:
+                alts = []
+            html = TEMPLATE.format(lang=meta.get("lang", code), title=meta["title"], description=meta["description"],
                                    canonical=f"{SITE}/{url_path}", root=root, logo=LOGO, nav=nav, style=style,
+                                   alternates="\n".join(alts), langs="".join(langs), t_menu=t["menu"], t_lang=t["lang"],
+                                   t_tag=t["tag"], t_about=t["about"], t_terms=t["terms"], t_privacy=t["privacy"],
+                                   t_imprint=t["imprint"], about_href=link("about/index.html"), home_href=link("index.html"),
                                    body=body, script=script,
                                    extra_css="".join(f'<link rel="stylesheet" href="{root}assets/css/{c.strip()}.css">\n' for c in meta.get("css","").split(",") if c.strip()),
                                    extra_js="".join(f'<script src="{root}assets/js/{j.strip()}.js"></script>\n' for j in meta.get("js","").split(",") if j.strip()), year=datetime.date.today().year)

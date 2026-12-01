@@ -1,0 +1,152 @@
+<!--
+title: Bauteile eines Stromkreises: Quelle, Leitung, Schalter, Verbraucher und mehr · SimvaTech
+description: Ein verständliches Kapitel über die zehn Grundbauteile eines Stromkreises: Spannungsquelle, Leiter, Schalter, Verbraucher, Widerstand, Kondensator, Spule, Diode, Transistor und Sicherung, mit Schaltzeichen, Formeln und Rechenbeispielen.
+nav: learn
+lang: de
+css: article
+-->
+<style>
+.sym{width:64px;height:32px;display:block}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.cmp div{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.cmp b{display:block;color:var(--ink);font-size:15px}
+</style>
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="{{ROOT}}de/learn/index.html">Lernen</a> / Basic Electronics / Kapitel 1</div>
+<h1>Bauteile eines Stromkreises</h1>
+<p class="lead">Vom Smartphone in deiner Hand bis zum Deckenventilator über dir: In jedem elektrischen Gerät steckt ein Netz aus Bauteilen, die zusammenarbeiten. Dieses Kapitel stellt die zehn Bauteile vor, denen du immer wieder begegnen wirst.</p>
+<div class="meta"><span>Basic Electronics · Kapitel 1</span><span>Lesezeit etwa 15 Minuten</span><span>Von Md. Sohel</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>Dieses Kapitel gehört zu <b>Folge 1 der Serie Basic Electronics</b> auf dem Kanal SIMVA7 (Video auf Bengalisch). <a href="https://www.youtube.com/watch?v=FDo4HmrLrPM">„Every Electrical Circuit Component Explained in 5 Minutes“ auf YouTube ansehen</a></div></div>
+
+<div class="goals"><h2>In diesem Kapitel lernst du</h2><ul>
+<li>was ein Stromkreis ist und welche vier Teile jeder Stromkreis braucht</li>
+<li>was Widerstände, Kondensatoren und Spulen tun und worin sie sich unterscheiden</li>
+<li>wie Dioden, Transistoren und Sicherungen eine Schaltung klug und sicher machen</li>
+<li>das Schaltzeichen jedes Bauteils und seine wichtigste Formel</li></ul></div>
+
+<nav class="toc" aria-label="Inhalt"><h2>Inhalt</h2><ol>
+<li><a href="#circuit">Was ist ein Stromkreis?</a></li><li><a href="#basic">Die vier Grundbestandteile</a></li><li><a href="#passive">Widerstand, Kondensator und Spule</a></li>
+<li><a href="#active">Diode, Transistor und Sicherung</a></li><li><a href="#symbols">Schaltzeichen auf einen Blick</a></li><li><a href="#summary">Zusammenfassung und Übungen</a></li><li><a href="#sources">Quellen</a></li></ol></nav>
+
+<h2 id="circuit">1. Was ist ein Stromkreis?</h2>
+<p>Ein <b>Stromkreis</b> ist ein geschlossener Weg, durch den elektrischer Strom fließen kann. Eine Quelle treibt Ladung um diesen Weg, die Ladung fließt durch ein Gerät, das nützliche Arbeit verrichtet, und kehrt zur Quelle zurück. Ist der Weg irgendwo unterbrochen, hört der Strom überall auf zu fließen.</p>
+<p>Ein Handy, ein Ventilator, eine Lampe und eine Computerplatine sehen sehr verschieden aus, doch alle bestehen aus denselben wenigen Bauteilen. Wenn du weißt, was jedes Bauteil tut, ergibt jeder Schaltplan plötzlich Sinn.</p>
+
+<h2 id="basic">2. Die vier Grundbestandteile</h2>
+<figure><svg viewBox="0 0 760 260" role="img" aria-label="Einfacher Stromkreis: Batterie, Leitungen, Schalter und Lampe">
+<g fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 110V50H330M390 50H600V110M600 170V220H150V170"/>
+<path d="M128 125H172M138 140H162M128 155H172M138 170H162" />
+<path d="M330 50L384 28"/><circle cx="330" cy="50" r="4" fill="var(--ink)"/><circle cx="390" cy="50" r="4" fill="var(--ink)"/>
+<circle cx="600" cy="140" r="30"/><path d="M579 119L621 161M621 119L579 161"/></g>
+<g fill="none" stroke="var(--cu)" stroke-width="2"><path d="M250 205h40M282 199l8 6-8 6"/></g>
+<g font-family="Inter,sans-serif" font-size="15" class="ink">
+<text x="60" y="145" font-weight="700">① Quelle</text><text x="186" y="128" font-size="16" font-weight="700">+</text>
+<text x="230" y="40" font-weight="700">② Leitungen</text><text x="360" y="88" text-anchor="middle" font-weight="700">③ Schalter</text>
+<text x="650" y="146" font-weight="700">④ Verbraucher</text><text x="270" y="242" text-anchor="middle" class="mut" font-size="13">technische Stromrichtung: von + über den Verbraucher zurück nach −</text></g>
+</svg><figcaption>Jeder funktionierende Stromkreis hat eine Quelle, Leiter, eine Möglichkeit zum Steuern und einen Verbraucher.</figcaption></figure>
+
+<h3>① Spannungsquelle</h3>
+<p>Die Quelle ist das Herz des Stromkreises. Eine Batterie, ein Generator oder die Steckdose erzeugt eine <b>Spannung</b>, eine Art elektrischer Druck, der Ladungsträger (in Metallen Elektronen) durch den Kreis treibt. Spannung wird in Volt (V) gemessen. Eine Batterie liefert eine konstante Gleichspannung (DC); ein Generator und das Stromnetz liefern eine Wechselspannung (AC), die viele Male pro Sekunde die Richtung wechselt, in Europa und Bangladesch mit 50 Hz.</p>
+
+<h3>② Leiter (Leitungen)</h3>
+<p>Leitungen sind die Straße, auf der der Strom fließt. Sie bestehen aus Metallen mit vielen freien Elektronen, meist <b>Kupfer (Cu)</b> und bei Freileitungen <b>Aluminium (Al)</b>. Ein guter Leiter verschwendet kaum Energie; wie wenig, beschreibt sein spezifischer Widerstand, den du in <a href="{{ROOT}}learn/resistor/index.html#physics">Kapitel 2</a> kennenlernst.</p>
+
+<h3>③ Schalter</h3>
+<p>Ein Schalter öffnet oder schließt den Weg. Ist er <b>geschlossen</b> (EIN), ist der Kreis vollständig und Strom fließt. Ist er <b>offen</b> (AUS), entsteht eine Lücke, und der Strom hört im ganzen Kreis auf zu fließen.</p>
+
+<h3>④ Verbraucher</h3>
+<p>Der Verbraucher ist das Bauteil, das die elektrische Energie nutzt und die gewünschte Arbeit verrichtet: Eine Lampe leuchtet, ein Ventilator oder Motor dreht sich, eine Heizung wird warm. Ohne Verbraucher hat ein Stromkreis keinen Zweck, und eine Quelle ganz ohne Verbraucher ist ein Kurzschluss (siehe Sicherung in Abschnitt 4).</p>
+<div class="note"><span class="lbl">Strom, Spannung und Widerstand</span>Die drei Größen sind durch das ohmsche Gesetz verbunden, <i>U</i> = <i>R I</i> (international oft <i>V</i> = <i>I R</i>): Spannung (V) = Strom (A) × Widerstand (Ω). Kapitel 2 erklärt es ausführlich.</div>
+
+<h2 id="passive">3. Widerstand, Kondensator und Spule</h2>
+<p>Eine Quelle und ein Verbraucher allein reichen für eine echte Schaltung nicht aus. Drei Bauteile steuern, wie sich Strom und Spannung verhalten. Man nennt sie <b>passive Bauelemente</b>, weil sie kein Signal verstärken und dem Kreis keine Energie hinzufügen können: Ein Widerstand wandelt Energie in Wärme um, Kondensator und Spule speichern Energie nur kurz und geben sie wieder ab [1].</p>
+
+<h3>Widerstand: die Bremsschwelle</h3>
+<p>Ein Widerstand hemmt den Strom, ähnlich wie eine Bremsschwelle den Verkehr auf einer Straße bremst. Sein Wert wird in Ohm (Ω) angegeben.</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Du hast eine 9-V-Batterie und eine kleine rote LED, die etwa 2 V und 20 mA braucht. Direkt angeschlossen bekäme die LED viel zu viel Strom und würde durchbrennen. Ein Widerstand in Reihe übernimmt die überschüssigen 9 − 2 = 7 V:
+<div class="eq" style="font-size:18px"><i>R</i> = <span class="fr"><span>7 V</span><span>0.020 A</span></span> = 350 Ω</div>
+350 Ω ist kein Normwert. Wähle den nächst <b>höheren</b> Normwert, 390 Ω, damit der Strom unter der Grenze der LED bleibt: <i>I</i> = 7 V / 390 Ω ≈ 17,9 mA. Die vollständige Rechnung mit Belastbarkeit steht in <a href="{{ROOT}}learn/resistor/index.html#formulas">Kapitel 2</a>.</div>
+
+<h3>Kondensator: ein kleiner, schneller Ladungsspeicher</h3>
+<p>Ein Kondensator speichert elektrische Ladung, ein bisschen wie ein kleiner Wassertank Wasser speichert. Er besteht aus zwei leitenden Platten, die durch einen Isolator getrennt sind. Die Ladungsmenge pro Volt ist seine <b>Kapazität</b> <i>C</i>, gemessen in Farad (F) [2]:</p>
+<div class="eq"><i>C</i> = <span class="fr"><span><i>Q</i></span><span><i>V</i></span></span><small>C Kapazität (F) · Q gespeicherte Ladung (C, Coulomb) · V Spannung zwischen den Platten (V)</small></div>
+<p>Ein Kondensator lädt sich nicht sofort auf. Wird er von einer Quelle <i>V</i> über einen Widerstand <i>R</i> geladen, steigt seine Spannung wie folgt:</p>
+<div class="eq"><i>v</i>(<i>t</i>) = <i>V</i> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)<small>das Produkt RC ist die Zeitkonstante τ; nach einem τ erreicht der Kondensator 63,2 % von V</small></div>
+<p>Weil er seine gespeicherte Energie in sehr kurzer Zeit abgeben kann, versorgt ein Kondensator den Blitz einer Kamera, und ein Kondensator hilft dem Einphasenmotor eines Deckenventilators beim Anlaufen und Laufen.</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Ein 470-µF-Kondensator wird auf 9 V geladen. Er speichert <i>Q</i> = <i>C V</i> = 470 × 10<sup>−6</sup> × 9 ≈ <b>4,23 mC</b> Ladung und <i>E</i> = ½ <i>C V</i><sup>2</sup> ≈ <b>0,019 J</b> Energie. Über einen 10-kΩ-Widerstand geladen, beträgt seine Zeitkonstante τ = 10 000 × 470 × 10<sup>−6</sup> = <b>4,7 s</b>.</div>
+<div class="try"><a class="btn pri" href="{{ROOT}}tools/circuit-simulator/index.html">Ausprobieren: Kondensator im Schaltungssimulator laden</a></div>
+
+<h3>Spule: der Stromglätter</h3>
+<p>Eine Spule (Induktivität) ist eine Drahtwicklung, meist aus Kupfer. Fließt Strom hindurch, baut sie um sich ein <b>Magnetfeld</b> auf und speichert darin Energie. Will sich der Strom plötzlich ändern, induziert das sich ändernde Magnetfeld eine Spannung, die der Änderung entgegenwirkt, beschrieben durch Faradays Induktionsgesetz und die lenzsche Regel [3][4]:</p>
+<div class="eq"><i>v</i> = <i>L</i> <span class="fr"><span>d<i>i</i></span><span>d<i>t</i></span></span><small>v induzierte Spannung (V) · L Induktivität (H, Henry) · di/dt Änderungsgeschwindigkeit des Stroms (A/s)</small></div>
+<p>Je schneller sich der Strom ändert, desto größer die Gegenspannung. Deshalb glättet eine Spule plötzliche Stromsprünge, zum Beispiel in Netzteilen und Motorantrieben.</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Der Strom in einer 10-mH-Spule steigt in 1 ms um 1 A. Die induzierte Spannung beträgt <i>v</i> = 0,010 H × (1 A / 0,001 s) = <b>10 V</b> und wirkt dem Anstieg entgegen.</div>
+
+<h2 id="active">4. Diode, Transistor und Sicherung</h2>
+<p>Die nächsten drei Bauteile machen eine Schaltung klug und sicher. Diode und Transistor bestehen aus Halbleitern wie Silizium. Der Transistor ist ein <b>aktives Bauelement</b>: Mit einem kleinen Steuersignal kann er einen viel größeren Strom schalten oder verstärken [1]. Die Sicherung schützt alles andere.</p>
+
+<h3>Diode: eine Einbahnstraße</h3>
+<p>Eine Diode lässt Strom nur in eine Richtung durch. In <b>Durchlassrichtung</b> (von der Anode zur Kathode, der Seite mit dem Strich) leitet sie, mit einem kleinen Spannungsabfall von etwa 0,6–0,7 V bei einer Siliziumdiode. In <b>Sperrrichtung</b> sperrt sie fast vollständig.</p>
+<figure><svg viewBox="0 0 760 170" role="img" aria-label="Einweggleichrichter: Wechselspannung rein, Diode, nur positive Halbwellen raus">
+<g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 85C70 25 100 25 130 85S190 145 220 85 280 25 310 85" stroke="var(--sch)"/>
+<path d="M340 85H390M430 85H480" stroke="var(--ink)"/><path d="M390 65L430 85 390 105Z" fill="var(--ink)" stroke="var(--ink)"/><path d="M430 65V105" stroke="var(--ink)"/>
+<path d="M510 85C540 25 570 25 600 85H690" stroke="var(--cu)"/><path d="M510 85H510" stroke="var(--cu)"/></g>
+<line x1="40" y1="85" x2="310" y2="85" stroke="var(--line)"/><line x1="510" y1="85" x2="720" y2="85" stroke="var(--line)"/>
+<path d="M600 85C630 25 660 25 690 85" fill="none" stroke="var(--cu)" stroke-width="2.6"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink" text-anchor="middle"><text x="175" y="160">AC rein: + und − Halbwellen</text><text x="410" y="140">Diode</text><text x="615" y="160">pulsierende DC: nur + Halbwellen</text></g>
+</svg><figcaption>Eine Diode als Einweggleichrichter. Ein Kondensator hinter der Diode glättet die Pulse zu einer gleichmäßigeren Gleichspannung.</figcaption></figure>
+<p>So wandeln Ladegeräte und Netzteile die Wechselspannung aus der Steckdose in Gleichspannung um. Echte Ladegeräte nutzen meist vier Dioden in einer Brückenschaltung, damit beide Halbwellen genutzt werden. Die erste praktisch nutzbare Diode, die Elektronenröhre („Fleming valve“), erfand John Ambrose Fleming 1904 und meldete sie im November zum Patent an [5]; heutige Dioden sind kleine Siliziumbauteile.</p>
+
+<h3>Transistor: das Gehirn der modernen Elektronik</h3>
+<p>Ein Transistor hat drei Anschlüsse. Beim verbreiteten NPN-Bipolartransistor heißen sie Basis (B), Kollektor (C) und Emitter (E); der 2N2222 ist ein bekanntes Beispiel. Ein kleiner Strom in die Basis steuert einen viel größeren Strom vom Kollektor zum Emitter. Der erste Transistor wurde im Dezember 1947 in den Bell Laboratories von John Bardeen und Walter Brattain in der Gruppe von William Shockley vorgeführt; die drei erhielten 1956 den Nobelpreis für Physik [6]. Ein moderner Prozessor enthält Milliarden Transistoren auf einem einzigen Chip.</p>
+<p>Ein Transistor hat zwei Hauptaufgaben:</p>
+<ul><li><b>Schalter.</b> Ein kleines Signal an der Basis schaltet den Transistor ganz ein oder ganz aus, und das millionenfach pro Sekunde. Darauf beruht die gesamte Digitaltechnik.</li>
+<li><b>Verstärker.</b> Ein schwaches Eingangssignal steuert eine stärkere Kopie am Ausgang. Das Verhältnis von Ausgang zu Eingang ist die <b>Verstärkung</b>.</li></ul>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Ein Verstärker macht aus einem Eingangssignal mit 0,1 V Scheitelwert ein Ausgangssignal mit 1 V Scheitelwert. Seine Spannungsverstärkung ist <i>A</i><sub>v</sub> = <i>V</i><sub>out</sub> / <i>V</i><sub>in</sub> = 1 V / 0,1 V = <b>10</b>.</div>
+<div class="try"><a class="btn" href="{{ROOT}}labs/mosfet/index.html">Einen MOSFET in den Labs erkunden</a></div>
+
+<h3>Sicherung und Leitungsschutzschalter: die Leibwächter</h3>
+<p>Werden die beiden Pole einer Quelle über einen fast widerstandslosen Weg verbunden, ein <b>Kurzschluss</b>, ergibt das ohmsche Gesetz <i>I</i> = <i>V</i> / <i>R</i> einen riesigen Strom. Leitungen überhitzen und können einen Brand auslösen. Eine <b>Schmelzsicherung</b> enthält einen dünnen Draht, der bei zu hohem Strom schmilzt und den Kreis unterbricht, bevor Schaden entsteht. Danach muss sie ersetzt werden. Ein <b>Leitungsschutzschalter</b> erledigt dieselbe Aufgabe mit einem Mechanismus, der auslöst und einfach wieder eingeschaltet werden kann.</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Eine 9-V-Batterie wird über einen Draht mit 0,1 Ω kurzgeschlossen. Das ideale ohmsche Gesetz ergibt <i>I</i> = 9 / 0,1 = <b>90 A</b>. In der Praxis begrenzt der Innenwiderstand der Batterie den Strom, doch er ist immer noch weit größer, als die Leitungen sicher tragen können, und genau dafür gibt es die Sicherung.</div>
+
+<h2 id="symbols">5. Schaltzeichen auf einen Blick</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>Bauteil</th><th>Zeichen</th><th>Aufgabe</th><th>Einheit / Kernformel</th></tr></thead><tbody>
+<tr><td><b>Batterie (Gleichspannungsquelle)</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H28M36 16H62M28 4V28M36 10V22" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></td><td>liefert Energie</td><td>Volt (V)</td></tr>
+<tr><td><b>Schalter</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 20H18L44 6M46 20H62" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="18" cy="20" r="2.5"/><circle cx="46" cy="20" r="2.5"/></svg></td><td>öffnet oder schließt den Kreis</td><td>ein / aus</td></tr>
+<tr><td><b>Lampe (Verbraucher)</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H20M44 16H62" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="32" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M24 8L40 24M40 8L24 24" stroke="currentColor" stroke-width="2"/></svg></td><td>nutzt die Energie</td><td>Watt (W), <i>P</i> = <i>V I</i></td></tr>
+<tr><td><b>Widerstand</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H14L18 8 24 24 30 8 36 24 42 8 48 24 50 16H62" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></td><td>begrenzt den Strom</td><td>Ohm (Ω), <i>V</i> = <i>I R</i></td></tr>
+<tr><td><b>Kondensator</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H28M36 16H62M28 4V28M36 4V28" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></td><td>speichert Ladung</td><td>Farad (F), <i>C</i> = <i>Q</i>/<i>V</i></td></tr>
+<tr><td><b>Spule</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 20H12C12 8 22 8 22 20C22 8 32 8 32 20C32 8 42 8 42 20C42 8 52 8 52 20H62" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></td><td>wirkt Stromänderungen entgegen</td><td>Henry (H), <i>v</i> = <i>L</i> d<i>i</i>/d<i>t</i></td></tr>
+<tr><td><b>Diode</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H24M40 16H62M40 6V26" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M24 6L40 16 24 26Z"/></svg></td><td>Einbahnstraße</td><td>≈ 0,7 V Durchlassspannung (Silizium)</td></tr>
+<tr><td><b>NPN-Transistor</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M4 16H22M22 6V26M22 11L38 2M22 21L38 30" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 30L30 29 34 23Z"/></svg></td><td>schaltet und verstärkt</td><td>Verstärkung = Ausgang / Eingang</td></tr>
+<tr><td><b>Sicherung</b></td><td><svg class="sym" viewBox="0 0 64 32"><rect x="16" y="9" width="32" height="14" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2 16H62" stroke="currentColor" stroke-width="2"/></svg></td><td>schützt vor Überstrom</td><td>Nennstrom (A)</td></tr>
+</tbody></table></div>
+<p class="mute small">Widerstand und Spule sind hier im Zickzack- bzw. Bogenstil gezeichnet, wie in amerikanischen (ANSI/IEEE) Plänen und vielen Lehrbüchern. Die in Europa übliche Norm IEC 60617 zeichnet den Widerstand als einfaches Rechteck und die Spule als Reihe von Halbbögen oder als gefülltes Rechteck [7].</p>
+
+<h2 id="summary">6. Zusammenfassung und Übungen</h2>
+<div class="cmp">
+<div><b>Spannungsquelle</b>liefert Energie</div><div><b>Leitungen</b>führen den Strom</div><div><b>Schalter</b>steuert den Weg</div><div><b>Verbraucher</b>verrichtet Arbeit</div><div><b>Widerstand</b>begrenzt den Strom</div>
+<div><b>Kondensator</b>speichert Ladung</div><div><b>Spule</b>glättet den Strom</div><div><b>Diode</b>Einbahnstraße</div><div><b>Transistor</b>schaltet und verstärkt</div><div><b>Sicherung</b>schützt</div></div>
+<p>Eine funktionierende Schaltung ist nicht ein einzelnes cleveres Bauteil, sondern das Zusammenspiel aller: Die Quelle liefert Energie, der Widerstand begrenzt den Strom, der Kondensator speichert Ladung, die Diode lässt den Strom nur in eine Richtung fließen, der Transistor steuert Signale und die Sicherung hält alles sicher.</p>
+<h3>Übungsaufgaben</h3>
+<details><summary>1. Eine Lampe leuchtet nicht, obwohl die Batterie in Ordnung und der Schalter geschlossen ist. Nenne zwei mögliche Gründe.</summary><p>Der Kreis ist nicht geschlossen: ein gebrochener Draht oder eine lose Verbindung, oder die Lampe selbst ist durchgebrannt (der Glühfaden ist unterbrochen). Jede Unterbrechung irgendwo im Kreis stoppt den Strom überall.</p></details>
+<details><summary>2. Welches Bauteil nutzt du, um die Wechselspannung aus der Steckdose in Gleichspannung umzuwandeln?</summary><p>Eine <b>Diode</b> (in der Praxis vier Dioden in einem Brückengleichrichter), gefolgt von einem Kondensator, der die pulsierende Gleichspannung glättet.</p></details>
+<details><summary>3. Ein 100-µF-Kondensator wird auf 12 V geladen. Wie viel Ladung speichert er?</summary><p><i>Q</i> = <i>C V</i> = 100 × 10<sup>−6</sup> × 12 = <b>1,2 mC</b>.</p></details>
+<details><summary>4. Warum sagt man, eine Spule „wirkt Stromänderungen entgegen“?</summary><p>Ein sich ändernder Strom ändert das Magnetfeld in der Spule, und das induziert eine Spannung <i>v</i> = <i>L</i> d<i>i</i>/d<i>t</i>, die gegen die Änderung arbeitet (lenzsche Regel). Ein konstanter Strom erzeugt keine solche Spannung.</p></details>
+<details><summary>5. Ein Verstärker hat die Verstärkung 20. Das Eingangssignal beträgt 50 mV. Wie groß ist das Ausgangssignal?</summary><p>20 × 50 mV = <b>1 V</b>.</p></details>
+<p>Nächstes Kapitel: <a href="{{ROOT}}learn/resistor/index.html"><b>der Widerstand</b></a> (noch auf Englisch): seine Geschichte, sein Aufbau und alle Formeln, die du brauchst.</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">7. Quellen</h2><ol>
+<li>P. Horowitz and W. Hill, <i>The Art of Electronics</i>, 3rd ed. Cambridge University Press, 2015, ch. 1 (passive components) and ch. 2 (transistors).</li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>. McGraw-Hill, ch. 6 "Capacitors and Inductors" and ch. 7 "First-Order Circuits" (RC charging, time constant).</li>
+<li>M. Faraday, "Experimental Researches in Electricity," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 122, pp. 125–162, 1832. <a href="https://doi.org/10.1098/rstl.1832.0006">doi:10.1098/rstl.1832.0006</a></li>
+<li>H. F. E. Lenz, "Ueber die Bestimmung der Richtung der durch elektrodynamische Vertheilung erregten galvanischen Ströme," <i>Annalen der Physik</i>, vol. 31 (107), pp. 483–494, 1834. <a href="http://gallica.bnf.fr/ark:/12148/bpt6k151161/f499.image">Gallica (BnF) scan</a></li>
+<li>J. A. Fleming, "Improvements in instruments for detecting and measuring alternating electric currents," British Patent No. 24,850, applied for 16 November 1904, granted 21 September 1905; IEEE Milestone "Fleming Valve, 1904." <a href="https://ethw.org/Milestones:Fleming_Valve,_1904">ethw.org</a></li>
+<li>The Nobel Prize in Physics 1956: W. B. Shockley, J. Bardeen and W. H. Brattain, "for their researches on semiconductors and their discovery of the transistor effect." <a href="https://www.nobelprize.org/prizes/physics/1956/summary/">nobelprize.org</a></li>
+<li>IEC 60617, <i>Graphical symbols for diagrams</i>. International Electrotechnical Commission. <a href="https://std.iec.ch/iec60617">std.iec.ch/iec60617</a></li>
+<li>A. S. Sedra and K. C. Smith, <i>Microelectronic Circuits</i>. Oxford University Press, ch. 4 "Diodes" (forward voltage, rectifiers).</li>
+</ol></section>
+</article></div>

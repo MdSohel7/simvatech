@@ -97,3 +97,16 @@ td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}
 .stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* languages */
+@font-face{font-family:"Noto Sans Bengali";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/noto-sans-bengali-bengali-400-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Noto Sans Bengali";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/noto-sans-bengali-bengali-600-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Noto Sans Bengali";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/noto-sans-bengali-bengali-700-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+html[lang=bn] body{font-family:Inter,"Noto Sans Bengali",system-ui,sans-serif;line-height:1.75}
+html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3{font-family:"Space Grotesk","Noto Sans Bengali",sans-serif;line-height:1.35}
+.langs{display:flex;gap:2px;margin-left:8px;border:1.5px solid var(--line);border-radius:10px;padding:2px}
+.langs a{font:600 13px Inter,"Noto Sans Bengali",sans-serif;color:var(--mute);text-decoration:none;padding:6px 9px;border-radius:8px;min-height:32px;display:flex;align-items:center}
+.langs a:hover{color:var(--ink);background:var(--panel)}
+.langs a[aria-current=true]{color:#fff;background:var(--ink)}
+@media(max-width:720px){.langs{margin-left:auto}}
+html[lang=bn] .lbl,html[lang=bn] .tag{letter-spacing:0;text-transform:none}
+html[lang=bn] .lbl{font-size:14px}

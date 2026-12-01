@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ইলেকট্রিক সার্কিটের উপাদান: সোর্স, তার, সুইচ, লোড ও আরও · SimvaTech</title>
+<meta name="description" content="ইলেকট্রিক সার্কিটের দশটা মূল উপাদান নিয়ে সহজ অধ্যায়: পাওয়ার সোর্স, পরিবাহী তার, সুইচ, লোড, রেজিস্টর, ক্যাপাসিটর, ইন্ডাক্টর, ডায়োড, ট্রানজিস্টর আর ফিউজ, সাথে প্রতীক, সূত্র আর সমাধান করা উদাহরণ।">
+<link rel="canonical" href="https://simvatech.com/bn/learn/circuit-components/">
+<link rel="alternate" hreflang="en" href="https://simvatech.com/learn/circuit-components/">
+<link rel="alternate" hreflang="de" href="https://simvatech.com/de/learn/circuit-components/">
+<link rel="alternate" hreflang="bn" href="https://simvatech.com/bn/learn/circuit-components/">
+<link rel="alternate" hreflang="x-default" href="https://simvatech.com/learn/circuit-components/">
+<meta property="og:title" content="ইলেকট্রিক সার্কিটের উপাদান: সোর্স, তার, সুইচ, লোড ও আরও · SimvaTech">
+<meta property="og:description" content="ইলেকট্রিক সার্কিটের দশটা মূল উপাদান নিয়ে সহজ অধ্যায়: পাওয়ার সোর্স, পরিবাহী তার, সুইচ, লোড, রেজিস্টর, ক্যাপাসিটর, ইন্ডাক্টর, ডায়োড, ট্রানজিস্টর আর ফিউজ, সাথে প্রতীক, সূত্র আর সমাধান করা উদাহরণ।">
+<meta property="og:url" content="https://simvatech.com/bn/learn/circuit-components/">
+<meta property="og:site_name" content="SimvaTech">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/article.css">
+<style>
+.sym{width:64px;height:32px;display:block}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.cmp div{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.cmp b{display:block;color:var(--ink);font-size:15px}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="../../../bn/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c4622d"/><path d="M5 16h5l2-5 3 10 3-10 3 10 2-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simva<b>Tech</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">মেনু</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../../bn/index.html">হোম</a><a href="../../../bn/learn/index.html" aria-current="page">শিখুন</a><a href="../../../tools/index.html">টুলস</a><a href="../../../labs/index.html">ল্যাব</a><a href="../../../about/index.html">পরিচিতি</a></nav>
+<nav class="langs" aria-label="ভাষা"><a href="../../../learn/circuit-components/index.html" hreflang="en" lang="en" title="English">EN</a><a href="../../../de/learn/circuit-components/index.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../../../bn/learn/circuit-components/index.html" hreflang="bn" lang="bn" title="বাংলা" aria-current="true">বাংলা</a></nav>
+</div></header>
+<main>
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="../../../bn/learn/index.html">শিখুন</a> / Basic Electronics / অধ্যায় ১</div>
+<h1>ইলেকট্রিক সার্কিটের উপাদান</h1>
+<p class="lead">হাতের স্মার্টফোন থেকে মাথার ওপরের সিলিং ফ্যান, প্রতিটা বৈদ্যুতিক যন্ত্রের ভেতরে লুকিয়ে আছে একসাথে কাজ করা কিছু উপাদানের নেটওয়ার্ক। এই অধ্যায়ে সেই দশটা উপাদানের সাথে পরিচয় হবে, যাদের বারবার দেখা পাবেন।</p>
+<div class="meta"><span>Basic Electronics · অধ্যায় ১</span><span>পড়তে প্রায় ১৫ মিনিট</span><span>লেখক: মো. সোহেল</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>এই অধ্যায়টা SIMVA7 চ্যানেলের <b>Basic Electronics সিরিজের পর্ব ১</b>-এর সাথে। <a href="https://www.youtube.com/watch?v=FDo4HmrLrPM">ইউটিউবে “Every Electrical Circuit Component Explained in 5 Minutes” দেখুন</a></div></div>
+
+<div class="goals"><h2>এই অধ্যায়ে যা শিখবেন</h2><ul>
+<li>ইলেকট্রিক সার্কিট কী, আর প্রতিটা সার্কিটে কোন চারটা অংশ লাগে</li>
+<li>রেজিস্টর, ক্যাপাসিটর আর ইন্ডাক্টর কী করে, আর এদের পার্থক্য কোথায়</li>
+<li>ডায়োড, ট্রানজিস্টর আর ফিউজ কীভাবে সার্কিটকে স্মার্ট ও নিরাপদ রাখে</li>
+<li>প্রতিটা উপাদানের সার্কিট প্রতীক আর সবচেয়ে দরকারি সূত্র</li></ul></div>
+
+<nav class="toc" aria-label="সূচিপত্র"><h2>সূচিপত্র</h2><ol>
+<li><a href="#circuit">ইলেকট্রিক সার্কিট কী?</a></li><li><a href="#basic">চারটা মূল অংশ</a></li><li><a href="#passive">রেজিস্টর, ক্যাপাসিটর ও ইন্ডাক্টর</a></li>
+<li><a href="#active">ডায়োড, ট্রানজিস্টর ও ফিউজ</a></li><li><a href="#symbols">এক নজরে প্রতীক</a></li><li><a href="#summary">সারসংক্ষেপ ও অনুশীলনী</a></li><li><a href="#sources">উৎস</a></li></ol></nav>
+
+<h2 id="circuit">১. ইলেকট্রিক সার্কিট কী?</h2>
+<p><b>ইলেকট্রিক সার্কিট</b> হলো একটা বন্ধ পথ, যার মধ্য দিয়ে বিদ্যুৎ প্রবাহিত হতে পারে। একটা সোর্স এই পথে চার্জকে ঠেলে দেয়, চার্জ এমন একটা যন্ত্রের মধ্য দিয়ে যায় যা কোনো কাজ করে, তারপর আবার সোর্সে ফিরে আসে। পথের কোথাও ফাঁক থাকলে পুরো সার্কিটেই কারেন্ট বন্ধ হয়ে যায়।</p>
+<p>ফোন, ফ্যান, বাতি আর কম্পিউটারের বোর্ড দেখতে একেবারে আলাদা, কিন্তু সবগুলোই একই অল্প কয়েকটা উপাদান দিয়ে তৈরি। প্রতিটা উপাদান কী করে জানলে যেকোনো সার্কিট ডায়াগ্রাম বোঝা সহজ হয়ে যায়।</p>
+
+<h2 id="basic">২. চারটা মূল অংশ</h2>
+<figure><svg viewBox="0 0 760 260" role="img" aria-label="সাধারণ সার্কিট: ব্যাটারি, তার, সুইচ আর বাতি">
+<g fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 110V50H330M390 50H600V110M600 170V220H150V170"/>
+<path d="M128 125H172M138 140H162M128 155H172M138 170H162" />
+<path d="M330 50L384 28"/><circle cx="330" cy="50" r="4" fill="var(--ink)"/><circle cx="390" cy="50" r="4" fill="var(--ink)"/>
+<circle cx="600" cy="140" r="30"/><path d="M579 119L621 161M621 119L579 161"/></g>
+<g fill="none" stroke="var(--cu)" stroke-width="2"><path d="M250 205h40M282 199l8 6-8 6"/></g>
+<g font-family="Inter,sans-serif" font-size="15" class="ink">
+<text x="60" y="145" font-weight="700">① সোর্স</text><text x="186" y="128" font-size="16" font-weight="700">+</text>
+<text x="230" y="40" font-weight="700">② তার</text><text x="360" y="88" text-anchor="middle" font-weight="700">③ সুইচ</text>
+<text x="650" y="146" font-weight="700">④ লোড</text><text x="270" y="242" text-anchor="middle" class="mut" font-size="13">প্রচলিত কারেন্টের দিক: + থেকে লোড হয়ে − এ ফেরে</text></g>
+</svg><figcaption>প্রতিটা কার্যকর সার্কিটে থাকে একটা সোর্স, পরিবাহী তার, নিয়ন্ত্রণের ব্যবস্থা আর একটা লোড।</figcaption></figure>
+
+<h3>① পাওয়ার সোর্স</h3>
+<p>সোর্স হলো সার্কিটের হৃৎপিণ্ড। ব্যাটারি, জেনারেটর বা ঘরের মেইন লাইনের সকেট একটা <b>ভোল্টেজ</b> তৈরি করে, অর্থাৎ এক ধরনের বৈদ্যুতিক চাপ, যা চার্জ বাহককে (ধাতুতে ইলেকট্রন) সার্কিটে ঘোরায়। ভোল্টেজ মাপা হয় ভোল্ট (V)-এ। ব্যাটারি দেয় স্থির ডিসি (DC) ভোল্টেজ; জেনারেটর আর মেইন লাইন দেয় এসি (AC) ভোল্টেজ, যা প্রতি সেকেন্ডে বহুবার দিক বদলায়, ইউরোপ আর বাংলাদেশে সেকেন্ডে ৫০ বার (50 Hz)।</p>
+
+<h3>② পরিবাহী (তার)</h3>
+<p>তার হলো সেই রাস্তা, যার ওপর দিয়ে কারেন্ট চলে। এগুলো তৈরি হয় এমন ধাতু দিয়ে যাতে অনেক মুক্ত ইলেকট্রন থাকে, সাধারণত <b>তামা (Cu)</b>, আর বিদ্যুৎ লাইনে <b>অ্যালুমিনিয়াম (Al)</b>। ভালো পরিবাহী খুব কম শক্তি নষ্ট করে; কতটা কম, তা বোঝায় এর রেজিস্টিভিটি, যা পাবেন <a href="../../../learn/resistor/index.html#physics">অধ্যায় ২</a>-এ।</p>
+
+<h3>③ সুইচ</h3>
+<p>সুইচ পথটা খোলে বা বন্ধ করে। সুইচ <b>বন্ধ</b> (ON) থাকলে পথ সম্পূর্ণ হয় আর কারেন্ট চলে। সুইচ <b>খোলা</b> (OFF) থাকলে পথে ফাঁক তৈরি হয়, আর পুরো লুপেই কারেন্ট বন্ধ হয়ে যায়।</p>
+
+<h3>④ লোড</h3>
+<p>লোড হলো সেই অংশ, যা বিদ্যুৎ শক্তি খরচ করে আমাদের কাঙ্ক্ষিত কাজটা করে: বাতি আলো দেয়, ফ্যান বা মোটর ঘোরে, হিটার গরম হয়। লোড ছাড়া সার্কিটের কোনো উদ্দেশ্য নেই; আর লোড ছাড়া সোর্সের দুই প্রান্ত জুড়ে দিলে হয় শর্ট সার্কিট (অংশ ৪-এ ফিউজ দেখুন)।</p>
+<div class="note"><span class="lbl">কারেন্ট, ভোল্টেজ ও রেজিস্ট্যান্স</span>এই তিনটা রাশি ওহমের সূত্রে যুক্ত, <i>V</i> = <i>I R</i>: ভোল্টেজ (V) = কারেন্ট (A) × রেজিস্ট্যান্স (Ω)। অধ্যায় ২-এ বিস্তারিত আছে।</div>
+
+<h2 id="passive">৩. রেজিস্টর, ক্যাপাসিটর ও ইন্ডাক্টর</h2>
+<p>শুধু সোর্স আর লোড দিয়ে আসল সার্কিট চলে না। তিনটা উপাদান নিয়ন্ত্রণ করে কারেন্ট আর ভোল্টেজ কেমন আচরণ করবে। এদের বলা হয় <b>প্যাসিভ কম্পোনেন্ট</b>, কারণ এরা সিগন্যাল বাড়াতে বা সার্কিটে শক্তি যোগ করতে পারে না: রেজিস্টর শক্তিকে তাপে রূপান্তর করে, আর ক্যাপাসিটর ও ইন্ডাক্টর শুধু অল্প সময়ের জন্য শক্তি জমিয়ে আবার ফিরিয়ে দেয় [1]।</p>
+
+<h3>রেজিস্টর: রাস্তার স্পিড ব্রেকার</h3>
+<p>রেজিস্টর কারেন্টে বাধা দেয়, ঠিক যেমন স্পিড ব্রেকার রাস্তায় গাড়ির গতি কমায়। এর মান লেখা হয় ওহম (Ω)-এ।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>আপনার কাছে একটা 9 V ব্যাটারি আর একটা ছোট লাল LED আছে, যার লাগে প্রায় 2 V আর 20 mA। সরাসরি জুড়ে দিলে LED অনেক বেশি কারেন্ট পাবে আর পুড়ে যাবে। সিরিজে একটা রেজিস্টর বাড়তি 9 − 2 = 7 V নিজের ওপর নিয়ে নেয়:
+<div class="eq" style="font-size:18px"><i>R</i> = <span class="fr"><span>7 V</span><span>0.020 A</span></span> = 350 Ω</div>
+350 Ω কোনো স্ট্যান্ডার্ড মান নয়। পরের <b>বড়</b> স্ট্যান্ডার্ড মান 390 Ω নিন, যাতে কারেন্ট LED-এর সীমার নিচে থাকে: <i>I</i> = 7 V / 390 Ω ≈ 17.9 mA। পাওয়ার রেটিংসহ পুরো হিসাব আছে <a href="../../../learn/resistor/index.html#formulas">অধ্যায় ২</a>-এ।</div>
+
+<h3>ক্যাপাসিটর: চার্জের ছোট্ট, দ্রুত ট্যাংক</h3>
+<p>ক্যাপাসিটর বৈদ্যুতিক চার্জ জমা রাখে, অনেকটা ছোট পানির ট্যাংক যেমন পানি জমায়। এটা তৈরি দুটো পরিবাহী প্লেট দিয়ে, যাদের মাঝে থাকে একটা অন্তরক। প্রতি ভোল্টে এটা যতটা চার্জ ধরে, সেটাই এর <b>ক্যাপাসিট্যান্স</b> <i>C</i>, মাপা হয় ফ্যারাড (F)-এ [2]:</p>
+<div class="eq"><i>C</i> = <span class="fr"><span><i>Q</i></span><span><i>V</i></span></span><small>C ক্যাপাসিট্যান্স (F) · Q জমা চার্জ (C, কুলম্ব) · V প্লেট দুটোর মধ্যে ভোল্টেজ (V)</small></div>
+<p>ক্যাপাসিটর মুহূর্তেই ভরে যায় না। একটা রেজিস্টর <i>R</i>-এর মাধ্যমে সোর্স <i>V</i> থেকে চার্জ হলে এর ভোল্টেজ এভাবে বাড়ে:</p>
+<div class="eq"><i>v</i>(<i>t</i>) = <i>V</i> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)<small>RC গুণফলকে বলে টাইম কনস্ট্যান্ট τ; এক τ পরে ক্যাপাসিটর V-এর ৬৩.২% পর্যন্ত পৌঁছায়</small></div>
+<p>খুব অল্প সময়ে জমানো শক্তি ছেড়ে দিতে পারে বলে ক্যাপাসিটর ক্যামেরার ফ্ল্যাশ জ্বালায়, আর সিঙ্গেল-ফেজ সিলিং ফ্যানের মোটরকে চালু হতে ও ঘুরতে সাহায্য করে।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা 470 µF ক্যাপাসিটরকে 9 V পর্যন্ত চার্জ করা হলো। এটা ধরে রাখে <i>Q</i> = <i>C V</i> = 470 × 10<sup>−6</sup> × 9 ≈ <b>4.23 mC</b> চার্জ আর <i>E</i> = ½ <i>C V</i><sup>2</sup> ≈ <b>0.019 J</b> শক্তি। 10 kΩ রেজিস্টর দিয়ে চার্জ করলে টাইম কনস্ট্যান্ট τ = 10 000 × 470 × 10<sup>−6</sup> = <b>4.7 s</b>।</div>
+<div class="try"><a class="btn pri" href="../../../tools/circuit-simulator/index.html">নিজে করে দেখুন: সার্কিট সিমুলেটরে ক্যাপাসিটর চার্জ করুন</a></div>
+
+<h3>ইন্ডাক্টর: কারেন্টকে মসৃণ রাখে</h3>
+<p>ইন্ডাক্টর হলো তারের একটা কয়েল, সাধারণত তামার। এর মধ্য দিয়ে কারেন্ট গেলে কয়েলের চারপাশে একটা <b>চৌম্বক ক্ষেত্র</b> তৈরি হয়, আর তাতে শক্তি জমা থাকে। কারেন্ট হঠাৎ বদলাতে চাইলে পরিবর্তনশীল চৌম্বক ক্ষেত্র একটা ভোল্টেজ তৈরি করে, যা সেই পরিবর্তনে বাধা দেয়; এটা ফ্যারাডের তড়িৎচুম্বকীয় আবেশের সূত্র আর লেঞ্জের নিয়মে বর্ণিত [3][4]:</p>
+<div class="eq"><i>v</i> = <i>L</i> <span class="fr"><span>d<i>i</i></span><span>d<i>t</i></span></span><small>v আবিষ্ট ভোল্টেজ (V) · L ইন্ডাক্ট্যান্স (H, হেনরি) · di/dt কারেন্ট বদলানোর হার (A/s)</small></div>
+<p>কারেন্ট যত দ্রুত বদলায়, বাধাদানকারী ভোল্টেজ তত বড় হয়। এ কারণেই ইন্ডাক্টর কারেন্টের হঠাৎ লাফ মসৃণ করে দেয়, যেমন পাওয়ার সাপ্লাই আর মোটর ড্রাইভে।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা 10 mH ইন্ডাক্টরে কারেন্ট 1 ms-এ 1 A বাড়ল। আবিষ্ট ভোল্টেজ <i>v</i> = 0.010 H × (1 A / 0.001 s) = <b>10 V</b>, যা এই বৃদ্ধির বিরোধিতা করে।</div>
+
+<h2 id="active">৪. ডায়োড, ট্রানজিস্টর ও ফিউজ</h2>
+<p>পরের তিনটা উপাদান সার্কিটকে স্মার্ট আর নিরাপদ করে। ডায়োড আর ট্রানজিস্টর তৈরি হয় সিলিকনের মতো সেমিকন্ডাক্টর দিয়ে। ট্রানজিস্টর একটা <b>অ্যাকটিভ কম্পোনেন্ট</b>: ছোট একটা নিয়ন্ত্রণ সিগন্যাল দিয়ে এটা অনেক বড় কারেন্টকে সুইচ বা অ্যামপ্লিফাই করতে পারে [1]। ফিউজ বাকি সবকিছুকে রক্ষা করে।</p>
+
+<h3>ডায়োড: একমুখী রাস্তা</h3>
+<p>ডায়োড কারেন্টকে শুধু এক দিকে যেতে দেয়। <b>ফরওয়ার্ড</b> দিকে (অ্যানোড থেকে ক্যাথোডের দিকে, যেদিকে দাগ আছে) এটা কারেন্ট চালায়, সিলিকন ডায়োডে প্রায় 0.6–0.7 V ভোল্টেজ ড্রপসহ। <b>রিভার্স</b> দিকে এটা প্রায় পুরোপুরি বাধা দেয়।</p>
+<figure><svg viewBox="0 0 760 170" role="img" aria-label="হাফ-ওয়েভ রেক্টিফায়ার: এসি ইনপুট, ডায়োড, শুধু পজিটিভ অর্ধতরঙ্গ আউটপুট">
+<g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 85C70 25 100 25 130 85S190 145 220 85 280 25 310 85" stroke="var(--sch)"/>
+<path d="M340 85H390M430 85H480" stroke="var(--ink)"/><path d="M390 65L430 85 390 105Z" fill="var(--ink)" stroke="var(--ink)"/><path d="M430 65V105" stroke="var(--ink)"/>
+<path d="M510 85C540 25 570 25 600 85H690" stroke="var(--cu)"/><path d="M510 85H510" stroke="var(--cu)"/></g>
+<line x1="40" y1="85" x2="310" y2="85" stroke="var(--line)"/><line x1="510" y1="85" x2="720" y2="85" stroke="var(--line)"/>
+<path d="M600 85C630 25 660 25 690 85" fill="none" stroke="var(--cu)" stroke-width="2.6"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink" text-anchor="middle"><text x="175" y="160">এসি ইনপুট: + ও − অর্ধতরঙ্গ</text><text x="410" y="140">ডায়োড</text><text x="615" y="160">পালসেটিং ডিসি: শুধু + অর্ধতরঙ্গ</text></g>
+</svg><figcaption>হাফ-ওয়েভ রেক্টিফায়ার হিসেবে ডায়োড। ডায়োডের পরে একটা ক্যাপাসিটর পালসগুলোকে মসৃণ করে স্থির ডিসি ভোল্টেজ বানায়।</figcaption></figure>
+<p>চার্জার আর পাওয়ার সাপ্লাই এভাবেই সকেটের এসি-কে ডিসি-তে রূপান্তর করে। আসল চার্জারে সাধারণত ব্রিজ আকারে চারটা ডায়োড থাকে, যাতে দুটো অর্ধতরঙ্গই কাজে লাগে। প্রথম ব্যবহারযোগ্য ডায়োড, ভ্যাকুয়াম টিউব বা "ভাল্ব", আবিষ্কার করেন জন অ্যামব্রোস ফ্লেমিং, ১৯০৪ সালে, আর সে বছরের নভেম্বরে পেটেন্টের আবেদন করেন [5]; এখনকার ডায়োড ছোট সিলিকন উপাদান।</p>
+
+<h3>ট্রানজিস্টর: আধুনিক ইলেকট্রনিক্সের মস্তিষ্ক</h3>
+<p>ট্রানজিস্টরের তিনটা পিন। প্রচলিত NPN বাইপোলার ট্রানজিস্টরে এগুলো হলো বেস (B), কালেক্টর (C) আর ইমিটার (E); 2N2222 একটা পরিচিত উদাহরণ। বেসে ছোট একটা কারেন্ট কালেক্টর থেকে ইমিটারে যাওয়া অনেক বড় কারেন্টকে নিয়ন্ত্রণ করে। প্রথম ট্রানজিস্টর দেখানো হয় ১৯৪৭ সালের ডিসেম্বরে বেল ল্যাবরেটরিজে, উইলিয়াম শকলির দলে জন বারডিন আর ওয়াল্টার ব্র্যাটেইনের হাতে; তিনজনই ১৯৫৬ সালে পদার্থবিজ্ঞানে নোবেল পুরস্কার পান [6]। আধুনিক একটা প্রসেসরের একটা চিপেই থাকে শত শত কোটি ট্রানজিস্টর।</p>
+<p>ট্রানজিস্টরের দুটো প্রধান কাজ:</p>
+<ul><li><b>সুইচ।</b> বেসে ছোট একটা সিগন্যাল ট্রানজিস্টরকে পুরো চালু বা পুরো বন্ধ করে, আর সেকেন্ডে লাখো বার এটা করতে পারে। ডিজিটাল ইলেকট্রনিক্স এর ওপরই দাঁড়িয়ে।</li>
+<li><b>অ্যামপ্লিফায়ার।</b> ইনপুটের দুর্বল সিগন্যাল আউটপুটে তার একটা শক্তিশালী কপি নিয়ন্ত্রণ করে। আউটপুট আর ইনপুটের অনুপাতকে বলে <b>গেইন</b>।</li></ul>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা অ্যামপ্লিফায়ার 0.1 V পিক ইনপুট সিগন্যালকে 1 V পিক আউটপুটে পরিণত করে। এর ভোল্টেজ গেইন <i>A</i><sub>v</sub> = <i>V</i><sub>out</sub> / <i>V</i><sub>in</sub> = 1 V / 0.1 V = <b>10</b>।</div>
+<div class="try"><a class="btn" href="../../../labs/mosfet/index.html">ল্যাবে MOSFET ঘুরে দেখুন</a></div>
+
+<h3>ফিউজ ও সার্কিট ব্রেকার: সার্কিটের বডিগার্ড</h3>
+<p>সোর্সের দুই প্রান্ত যদি প্রায় শূন্য রেজিস্ট্যান্সের পথে জুড়ে যায়, অর্থাৎ <b>শর্ট সার্কিট</b> হয়, তাহলে ওহমের সূত্র <i>I</i> = <i>V</i> / <i>R</i> অনুযায়ী বিশাল কারেন্ট চলে। তার অতিরিক্ত গরম হয়ে আগুন ধরতে পারে। <b>ফিউজে</b> থাকে একটা সরু তার, যা কারেন্ট বেশি হলে গলে গিয়ে ক্ষতির আগেই সার্কিট বিচ্ছিন্ন করে দেয়। এরপর ফিউজ বদলাতে হয়। <b>সার্কিট ব্রেকার</b> একই কাজ করে একটা মেকানিজম দিয়ে, যা ট্রিপ করে বন্ধ হয় আর পরে আবার সুইচ অন করা যায়।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা 9 V ব্যাটারি 0.1 Ω-এর একটা তার দিয়ে শর্ট হলো। আদর্শ ওহমের সূত্রে <i>I</i> = 9 / 0.1 = <b>90 A</b>। বাস্তবে ব্যাটারির নিজের অভ্যন্তরীণ রেজিস্ট্যান্স কারেন্ট সীমিত করে, তবু তা তারের নিরাপদ সীমার চেয়ে অনেক বেশি, আর ঠিক এ জন্যই ফিউজ থাকে।</div>
+
+<h2 id="symbols">৫. এক নজরে প্রতীক</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>উপাদান</th><th>প্রতীক</th><th>কাজ</th><th>একক / মূল সূত্র</th></tr></thead><tbody>
+<tr><td><b>ব্যাটারি (ডিসি সোর্স)</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H28M36 16H62M28 4V28M36 10V22" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></td><td>শক্তি দেয়</td><td>ভোল্ট (V)</td></tr>
+<tr><td><b>সুইচ</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 20H18L44 6M46 20H62" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="18" cy="20" r="2.5"/><circle cx="46" cy="20" r="2.5"/></svg></td><td>পথ খোলে বা বন্ধ করে</td><td>অন / অফ</td></tr>
+<tr><td><b>বাতি (লোড)</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H20M44 16H62" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="32" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M24 8L40 24M40 8L24 24" stroke="currentColor" stroke-width="2"/></svg></td><td>শক্তি ব্যবহার করে</td><td>ওয়াট (W), <i>P</i> = <i>V I</i></td></tr>
+<tr><td><b>রেজিস্টর</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H14L18 8 24 24 30 8 36 24 42 8 48 24 50 16H62" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></td><td>কারেন্ট সীমিত করে</td><td>ওহম (Ω), <i>V</i> = <i>I R</i></td></tr>
+<tr><td><b>ক্যাপাসিটর</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H28M36 16H62M28 4V28M36 4V28" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></td><td>চার্জ জমায়</td><td>ফ্যারাড (F), <i>C</i> = <i>Q</i>/<i>V</i></td></tr>
+<tr><td><b>ইন্ডাক্টর</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 20H12C12 8 22 8 22 20C22 8 32 8 32 20C32 8 42 8 42 20C42 8 52 8 52 20H62" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></td><td>কারেন্টের পরিবর্তনে বাধা দেয়</td><td>হেনরি (H), <i>v</i> = <i>L</i> d<i>i</i>/d<i>t</i></td></tr>
+<tr><td><b>ডায়োড</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M2 16H24M40 16H62M40 6V26" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M24 6L40 16 24 26Z"/></svg></td><td>একমুখী পথ</td><td>≈ 0.7 V ফরওয়ার্ড ড্রপ (সিলিকন)</td></tr>
+<tr><td><b>NPN ট্রানজিস্টর</b></td><td><svg class="sym" viewBox="0 0 64 32"><path d="M4 16H22M22 6V26M22 11L38 2M22 21L38 30" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 30L30 29 34 23Z"/></svg></td><td>সুইচ ও অ্যামপ্লিফাই করে</td><td>গেইন = আউটপুট / ইনপুট</td></tr>
+<tr><td><b>ফিউজ</b></td><td><svg class="sym" viewBox="0 0 64 32"><rect x="16" y="9" width="32" height="14" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2 16H62" stroke="currentColor" stroke-width="2"/></svg></td><td>অতিরিক্ত কারেন্ট থেকে রক্ষা করে</td><td>রেটেড কারেন্ট (A)</td></tr>
+</tbody></table></div>
+<p class="mute small">রেজিস্টর আর ইন্ডাক্টর এখানে আঁকা হয়েছে আমেরিকান (ANSI/IEEE) নকশা আর অনেক পাঠ্যবইয়ের মতো জিগজ্যাগ আর লুপ আকারে। ইউরোপে প্রচলিত আন্তর্জাতিক মান IEC 60617 রেজিস্টরকে আঁকে সাধারণ আয়তক্ষেত্র হিসেবে, আর ইন্ডাক্টরকে অর্ধবৃত্তের সারি বা ভরাট আয়তক্ষেত্র হিসেবে [7]।</p>
+
+<h2 id="summary">৬. সারসংক্ষেপ ও অনুশীলনী</h2>
+<div class="cmp">
+<div><b>পাওয়ার সোর্স</b>শক্তি দেয়</div><div><b>তার</b>কারেন্ট বহন করে</div><div><b>সুইচ</b>পথ নিয়ন্ত্রণ করে</div><div><b>লোড</b>কাজ করে</div><div><b>রেজিস্টর</b>কারেন্ট নিয়ন্ত্রণ করে</div>
+<div><b>ক্যাপাসিটর</b>চার্জ জমায়</div><div><b>ইন্ডাক্টর</b>কারেন্ট মসৃণ রাখে</div><div><b>ডায়োড</b>একমুখী পথ</div><div><b>ট্রানজিস্টর</b>সুইচ ও অ্যামপ্লিফাই করে</div><div><b>ফিউজ</b>রক্ষা করে</div></div>
+<p>একটা কার্যকর সার্কিট কোনো একটা চতুর উপাদান নয়, বরং সবার একসাথে নিজের কাজ করা: সোর্স শক্তি দেয়, রেজিস্টর কারেন্ট নিয়ন্ত্রণ করে, ক্যাপাসিটর চার্জ জমায়, ডায়োড কারেন্টকে একমুখী রাখে, ট্রানজিস্টর সিগন্যাল নিয়ন্ত্রণ করে আর ফিউজ সবকিছু নিরাপদ রাখে।</p>
+<h3>অনুশীলনী</h3>
+<details><summary>১. ব্যাটারি ভালো, সুইচও বন্ধ, তবু বাতি জ্বলছে না। দুটো সম্ভাব্য কারণ বলুন।</summary><p>পথ সম্পূর্ণ নয়: কোথাও তার ছেঁড়া বা সংযোগ ঢিলা, অথবা বাতিটাই নষ্ট (এর ফিলামেন্ট ছিঁড়ে গেছে)। লুপের যেকোনো জায়গায় ফাঁক থাকলে সব জায়গায় কারেন্ট বন্ধ হয়ে যায়।</p></details>
+<details><summary>২. সকেটের এসি-কে ডিসি বানাতে কোন উপাদান ব্যবহার করবেন?</summary><p>একটা <b>ডায়োড</b> (বাস্তবে ব্রিজ রেক্টিফায়ারে চারটা ডায়োড), তারপর পালসেটিং ডিসি মসৃণ করতে একটা ক্যাপাসিটর।</p></details>
+<details><summary>৩. একটা 100 µF ক্যাপাসিটরকে 12 V পর্যন্ত চার্জ করা হলো। এটা কতটা চার্জ জমায়?</summary><p><i>Q</i> = <i>C V</i> = 100 × 10<sup>−6</sup> × 12 = <b>1.2 mC</b>।</p></details>
+<details><summary>৪. কেন বলা হয় ইন্ডাক্টর "কারেন্টের পরিবর্তনে বাধা দেয়"?</summary><p>কারেন্ট বদলালে কয়েলের চৌম্বক ক্ষেত্র বদলায়, আর তা একটা ভোল্টেজ <i>v</i> = <i>L</i> d<i>i</i>/d<i>t</i> তৈরি করে যা পরিবর্তনের বিরুদ্ধে কাজ করে (লেঞ্জের নিয়ম)। স্থির কারেন্টে এমন কোনো ভোল্টেজ তৈরি হয় না।</p></details>
+<details><summary>৫. একটা অ্যামপ্লিফায়ারের গেইন 20। ইনপুট সিগন্যাল 50 mV। আউটপুট কত?</summary><p>20 × 50 mV = <b>1 V</b>।</p></details>
+<p>পরের অধ্যায়: <a href="../../../learn/resistor/index.html"><b>রেজিস্টর</b></a> (এখনো ইংরেজিতে): এর ইতিহাস, ভেতরের গঠন আর দরকারি সব সূত্র।</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">৭. উৎস</h2><ol>
+<li>P. Horowitz and W. Hill, <i>The Art of Electronics</i>, 3rd ed. Cambridge University Press, 2015, ch. 1 (passive components) and ch. 2 (transistors).</li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>. McGraw-Hill, ch. 6 "Capacitors and Inductors" and ch. 7 "First-Order Circuits" (RC charging, time constant).</li>
+<li>M. Faraday, "Experimental Researches in Electricity," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 122, pp. 125–162, 1832. <a href="https://doi.org/10.1098/rstl.1832.0006">doi:10.1098/rstl.1832.0006</a></li>
+<li>H. F. E. Lenz, "Ueber die Bestimmung der Richtung der durch elektrodynamische Vertheilung erregten galvanischen Ströme," <i>Annalen der Physik</i>, vol. 31 (107), pp. 483–494, 1834. <a href="http://gallica.bnf.fr/ark:/12148/bpt6k151161/f499.image">Gallica (BnF) scan</a></li>
+<li>J. A. Fleming, "Improvements in instruments for detecting and measuring alternating electric currents," British Patent No. 24,850, applied for 16 November 1904, granted 21 September 1905; IEEE Milestone "Fleming Valve, 1904." <a href="https://ethw.org/Milestones:Fleming_Valve,_1904">ethw.org</a></li>
+<li>The Nobel Prize in Physics 1956: W. B. Shockley, J. Bardeen and W. H. Brattain, "for their researches on semiconductors and their discovery of the transistor effect." <a href="https://www.nobelprize.org/prizes/physics/1956/summary/">nobelprize.org</a></li>
+<li>IEC 60617, <i>Graphical symbols for diagrams</i>. International Electrotechnical Commission. <a href="https://std.iec.ch/iec60617">std.iec.ch/iec60617</a></li>
+<li>A. S. Sedra and K. C. Smith, <i>Microelectronic Circuits</i>. Oxford University Press, ch. 4 "Diodes" (forward voltage, rectifiers).</li>
+</ol></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div>© 2026 SimvaTech · হাতে-কলমে ইলেকট্রনিক্স ও পাওয়ার ইঞ্জিনিয়ারিং শিখুন</div>
+<nav aria-label="Footer"><a href="../../../about/index.html">পরিচিতি</a><a href="../../../terms/index.html">ব্যবহারের শর্তাবলি</a><a href="../../../datenschutz/index.html">গোপনীয়তা নীতি (Datenschutz)</a><a href="../../../impressum/index.html">আইনি তথ্য (Impressum)</a></nav>
+</div></footer>
+<script>{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}</script>
+
+</body>
+</html>
