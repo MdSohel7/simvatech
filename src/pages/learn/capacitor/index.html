@@ -1,0 +1,177 @@
+<!--
+title: The Capacitor: How It Stores Energy, Types, Formulas and Codes · SimvaTech
+description: A complete chapter on the capacitor: how two plates and a dielectric store energy in an electric field, AC behaviour, the Leyden jar story, capacitor types, formulas with worked examples, safety and how to read capacitor markings.
+nav: learn
+css: article
+-->
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="{{ROOT}}learn/index.html">Learn</a> / Basic Electronics / Chapter 3</div>
+<h1>The capacitor</h1>
+<p class="lead">A capacitor can store energy, release it in an instant and, used the wrong way, even burst open. It fires camera flashes, delivers the pulse in a defibrillator and keeps the voltage inside a smartphone steady.</p>
+<div class="meta"><span>Basic Electronics · Chapter 3</span><span>About 20 minutes to read</span><span>By Md. Sohel</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>This chapter goes with <b>Episode 3 of the Basic Electronics series</b> on the SIMVA7 channel. <a href="https://www.youtube.com/watch?v=a44r9Yj5rSs">Watch “Why Capacitors Can Burst (and How They Store Energy)” on YouTube</a></div></div>
+
+<div class="goals"><h2>In this chapter you will learn</h2><ul>
+<li>how a capacitor stores energy although no electrons cross its insulator</li>
+<li>why a capacitor blocks steady DC but lets AC through</li>
+<li>how a capacitor differs from a battery</li>
+<li>where the capacitor came from, from the Leyden jar to supercapacitors</li>
+<li>the main capacitor types and when to use each</li>
+<li>the formulas for capacitance, energy, current, time constant, series, parallel and reactance</li>
+<li>how to read capacitor markings and handle capacitors safely</li></ul></div>
+
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol>
+<li><a href="#what">What a capacitor is</a></li><li><a href="#inside">How it charges and discharges</a></li><li><a href="#ac">Capacitors and AC</a></li>
+<li><a href="#battery">Capacitor or battery?</a></li><li><a href="#history">History</a></li><li><a href="#types">Types of capacitors</a></li>
+<li><a href="#formulas">Formulas and worked examples</a></li><li><a href="#safety">Ratings and safety</a></li><li><a href="#codes">Reading capacitor markings</a></li>
+<li><a href="#summary">Summary and practice</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+
+<h2 id="what">1. What a capacitor is</h2>
+<p>A <b>capacitor</b> is a component that stores electrical energy in an <b>electric field</b>. Its most important property is its <b>capacitance</b>, measured in farads (F): the amount of separated charge it holds for each volt across it. Depending on its size and construction, a capacitor can smooth a power supply, filter a signal, set a timing interval or deliver a short burst of energy.</p>
+
+<h2 id="inside">2. How it charges and discharges</h2>
+<figure><svg viewBox="0 0 760 270" role="img" aria-label="Parallel-plate capacitor charged by a 9 V battery through a resistor; electrons move in the external wires, the electric field is between the plates">
+<g fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 120V40H250M330 40H470V70M470 230V250H120V160"/>
+<path d="M250 40L256 28 268 52 280 28 292 52 304 28 316 52 322 40H330"/>
+<path d="M98 130H142M108 140H132M98 150H142M108 160H132" stroke-width="2.4"/></g>
+<rect x="380" y="70" width="180" height="14" rx="3" fill="#c96b3c"/><rect x="380" y="216" width="180" height="14" rx="3" fill="#3c7ec9"/>
+<rect x="380" y="84" width="180" height="132" fill="var(--panel)"/>
+<g stroke="var(--cu)" stroke-width="1.6" fill="var(--cu)"><path d="M410 92V206M440 92V206M470 92V206M500 92V206M530 92V206" fill="none" stroke-dasharray="5 4"/><path d="M405 200l5 9 5-9zM435 200l5 9 5-9zM465 200l5 9 5-9zM495 200l5 9 5-9zM525 200l5 9 5-9z" stroke="none"/></g>
+<path d="M470 230V250" stroke="var(--ink)" stroke-width="2.6"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink">
+<text x="60" y="150">9 V</text><text x="152" y="128" font-weight="700">+</text><text x="290" y="22" text-anchor="middle">R</text>
+<g font-weight="700" fill="#c96b3c"><text x="392" y="66">+ + + + + + + + +</text></g><g font-weight="700" fill="#3c7ec9"><text x="392" y="246">− − − − − − − − −</text></g>
+<text x="575" y="80">plate (+Q)</text><text x="575" y="228">plate (−Q)</text><text x="575" y="148">dielectric</text><text x="575" y="166" class="mut" font-size="13">(insulator) with field E</text>
+<text x="200" y="270" class="mut" font-size="13">electrons flow only through the external wires</text></g>
+</svg><figcaption>Charge moves around the outside circuit. The plates end up with equal and opposite charge, and the energy sits in the electric field between them.</figcaption></figure>
+<p>The basic capacitor has two conducting <b>plates</b> separated by a <b>dielectric</b>, an insulating material such as ceramic, plastic film or an oxide layer. Terminals connect the plates to the circuit.</p>
+<p>Connect it to a 9 V battery through a resistor. The battery moves electrons through the external wires: one plate gains electrons, the other loses the same number. The plates now carry equal and opposite charges, and an electric field builds up across the dielectric. <b>That field stores the energy.</b></p>
+<div class="note"><span class="lbl">Key idea</span>In an ideal capacitor no electrons cross the insulating gap. Charge is transferred around the external circuit instead.</div>
+<p>As the capacitor charges, its voltage rises and approaches the battery voltage. Once the voltage stops changing, an ideal capacitor draws no steady current. If you now disconnect the battery and connect a load, charge flows back around the outside circuit, the voltage falls and the stored energy goes into the load.</p>
+<p>One rule follows directly: <b>the voltage across a capacitor cannot jump instantly</b>. Changing it takes charge, and moving charge takes time, unless the circuit could deliver an infinitely large, infinitely short current pulse, which only exists in idealised models.</p>
+
+<h2 id="ac">3. Capacitors and AC</h2>
+<p>An alternating voltage keeps rising, falling and reversing. The capacitor follows by charging and discharging over and over, so a current flows continuously in the external circuit. Inside the dielectric no charge flows through, but the changing electric field acts like a current: James Clerk Maxwell called it the <b>displacement current</b>. He introduced it in 1861 and used it in his 1865 theory of the electromagnetic field [1].</p>
+<p>This is why engineers say capacitors "block DC and pass AC". More precisely: after charging, a capacitor blocks steady direct current apart from a small leakage current, and its opposition to alternating current, the <b>reactance</b>, falls as the frequency rises (section 7.7).</p>
+
+<h2 id="battery">4. Capacitor or battery?</h2>
+<p>If a capacitor stores energy, why not use it instead of a battery? Think of a marathon runner and a sprinter.</p>
+<ul><li><b>The battery is the marathon runner.</b> It stores far more energy, in chemical form, and supplies it over a long time.</li>
+<li><b>The capacitor is the sprinter.</b> A conventional capacitor stores much less energy, but it can take it in and give it out very quickly. A camera flash charges a capacitor for a few seconds and then empties it in a fraction of a millisecond.</li></ul>
+<p>Real performance depends on the component: batteries can also deliver large currents, and <b>supercapacitors</b> sit between conventional capacitors and batteries. The two technologies solve different problems and often work together in the same device.</p>
+
+<h2 id="history">5. History</h2>
+<h3>The Leyden jar (1745–1746)</h3>
+<p>On 11 October 1745 Ewald Georg von Kleist, dean of the cathedral in Cammin in Pomerania (today Kamień Pomorski in Poland), charged a small medicine bottle with a nail through its cork and received a powerful shock when he touched it [2][3]. His description to other scientists left out an important detail, holding the bottle in the hand, and few could repeat it. Early in 1746 Pieter van Musschenbroek and his colleague Andreas Cunaeus in Leiden, the Netherlands, made the same discovery independently and described it clearly [3]. The device became known as the <b>Leyden jar</b>, the first capacitor.</p>
+<p>Early jars used water inside as one conductor, the experimenter's hand outside as the other and the glass as the insulator. Later versions were coated with metal foil inside and out.</p>
+<h3>Franklin's "battery" (1740s)</h3>
+<p>Benjamin Franklin studied Leyden jars in Philadelphia, showed that the charge resides in the glass rather than in the water, and connected several jars together. He called the arrangement an <b>electrical battery</b>, borrowing the word for a group of cannons [4]. The word later passed to electrochemical cells.</p>
+<h3>Faraday and the dielectric (1837)</h3>
+<p>In 1837 Michael Faraday showed that the insulating material between the plates changes how much charge a capacitor holds. He measured this "specific inductive capacity", what we now call relative permittivity, for glass, shellac, sulphur and other materials [5]. The unit of capacitance, the <b>farad</b>, is named after him.</p>
+<h3>From jars to chips</h3>
+<p>Bulky jars gave way to paper-and-foil and mica capacitors, then to electrolytic capacitors (Charles Pollak patented an aluminium electrolytic capacitor in 1897 [6]), plastic film capacitors and ceramic capacitors. Today a <b>multilayer ceramic capacitor (MLCC)</b> stacks hundreds of thin conducting and insulating layers in a package smaller than a grain of rice. The <b>supercapacitor</b> followed a different path: Howard Becker of General Electric patented a capacitor with porous carbon electrodes in 1957, the first double-layer device [7].</p>
+
+<h2 id="types">6. Types of capacitors</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>Type</th><th>Strengths</th><th>Typical use</th><th>Watch out</th></tr></thead><tbody>
+<tr><td><b>Ceramic (MLCC)</b></td><td>Very small, cheap, excellent at high frequency</td><td>Decoupling next to chips, high-frequency filters</td><td>Some types lose capacitance with DC voltage and temperature</td></tr>
+<tr><td><b>Aluminium electrolytic</b></td><td>High capacitance at low cost</td><td>Smoothing the output of power supplies</td><td><b>Most are polarised</b>; limited life at high temperature</td></tr>
+<tr><td><b>Film</b></td><td>Stable, low loss, handles pulses well</td><td>Power electronics, snubbers, audio, motor-run capacitors</td><td>Larger for the same capacitance</td></tr>
+<tr><td><b>Supercapacitor</b></td><td>Very high capacitance, fast charge and discharge, long cycle life</td><td>Back-up power, energy recovery, peak power</td><td>Low voltage per cell (around 2.5–3 V)</td></tr>
+</tbody></table></div>
+<p>Supercapacitors store charge in an electric double layer at the surface of porous electrodes; some also use fast electrochemical reactions (pseudocapacitance). No single technology is best for every circuit. Engineers choose by voltage, capacitance, losses, temperature and the job to be done.</p>
+
+<h2 id="formulas">7. Formulas and worked examples</h2>
+<h3>7.1 Capacitance</h3>
+<div class="eq"><i>C</i> = <span class="fr"><span><i>Q</i></span><span><i>V</i></span></span><small>C capacitance (F) · Q charge on one plate (C) · V voltage between the plates (V)</small></div>
+<p>More capacitance means more charge at the same voltage.</p>
+
+<h3>7.2 The parallel-plate capacitor</h3>
+<div class="eq"><i>C</i> = <i>ε</i><sub>0</sub> <i>ε</i><sub>r</sub> <span class="fr"><span><i>A</i></span><span><i>d</i></span></span><small>ε₀ = 8.854 × 10⁻¹² F/m (permittivity of free space) · εr relative permittivity of the dielectric · A plate overlap area (m²) · d gap (m)</small></div>
+<p>Larger plates, a thinner gap and a dielectric with higher permittivity all increase capacitance. That is exactly how an MLCC packs a lot of capacitance into a tiny space: many layers, each very thin.</p>
+<div class="ex"><span class="lbl">Worked example</span>Two plates of 1 cm² (10<sup>−4</sup> m²) are 0.1 mm apart with a dielectric of ε<sub>r</sub> = 4. <i>C</i> = 8.854 × 10<sup>−12</sup> × 4 × 10<sup>−4</sup> / 10<sup>−4</sup> ≈ <b>35 pF</b>. A tiny value, which is why practical capacitors need large areas, thin layers or special materials.</div>
+
+<h3>7.3 Stored energy</h3>
+<div class="eq"><i>E</i> = ½ <i>C V</i><sup>2</sup><small>E energy (J)</small></div>
+<div class="ex"><span class="lbl">Worked example</span>A 1000 µF capacitor charged to 10 V stores <i>E</i> = ½ × 1000 × 10<sup>−6</sup> × 10<sup>2</sup> = <b>0.05 J</b>. At 20 V it stores 0.2 J, four times as much, because energy grows with the square of the voltage. The voltage must always stay within the capacitor's rating.</div>
+
+<h3>7.4 Current and changing voltage</h3>
+<div class="eq"><i>i</i> = <i>C</i> <span class="fr"><span>d<i>v</i></span><span>d<i>t</i></span></span><small>i current (A) · dv/dt rate of change of voltage (V/s)</small></div>
+<p>A faster voltage change needs more current. This relation is at the centre of power electronics, where voltages switch in microseconds.</p>
+<div class="ex"><span class="lbl">Worked example</span>The voltage across a 100 nF capacitor rises by 10 V in 1 µs. The current is <i>i</i> = 100 × 10<sup>−9</sup> × 10 / 10<sup>−6</sup> = <b>1 A</b>, for just that microsecond.</div>
+
+<h3>7.5 Charging through a resistor: the time constant</h3>
+<figure><svg viewBox="0 0 760 240" role="img" aria-label="Capacitor voltage rising towards the supply voltage: 63.2 percent after one time constant, 99.3 percent after five">
+<line x1="60" y1="200" x2="700" y2="200" stroke="var(--ink)" stroke-width="1.5"/><line x1="60" y1="200" x2="60" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="60" y1="50" x2="700" y2="50" stroke="var(--line)" stroke-dasharray="5 4"/>
+<polyline fill="none" stroke="var(--cu)" stroke-width="3" points="60,200.0 84,172.8 108,150.5 132,132.3 156,117.4 180,105.2 204,95.2 228,87.0 252,80.3 276,74.8 300,70.3 324,66.6 348,63.6 372,61.1 396,59.1 420,57.5 444,56.1 468,55.0 492,54.1 516,53.4 540,52.7 564,52.2 588,51.8 612,51.5 636,51.2 660,51.0"/>
+<g stroke="var(--mute)" stroke-dasharray="3 3"><line x1="180" y1="200" x2="180" y2="105"/><line x1="60" y1="105" x2="180" y2="105"/><line x1="660" y1="200" x2="660" y2="51"/></g>
+<circle cx="180" cy="105.2" r="5" fill="var(--cu)"/><circle cx="660" cy="51" r="5" fill="var(--cu)"/>
+<g font-family="Inter,sans-serif" font-size="13" class="ink"><text x="54" y="54" text-anchor="end">V</text><text x="54" y="109" text-anchor="end">0.632 V</text><text x="54" y="204" text-anchor="end">0</text>
+<text x="180" y="218" text-anchor="middle">τ = RC</text><text x="300" y="218" text-anchor="middle" class="mut">2τ</text><text x="420" y="218" text-anchor="middle" class="mut">3τ</text><text x="540" y="218" text-anchor="middle" class="mut">4τ</text><text x="660" y="218" text-anchor="middle">5τ</text>
+<text x="192" y="126">63.2 %</text><text x="600" y="40">99.3 %</text><text x="700" y="234" text-anchor="end" class="mut">time →</text></g>
+</svg><figcaption>Voltage on an initially empty capacitor charged through a resistor.</figcaption></figure>
+<div class="eq"><i>τ</i> = <i>R C</i> &nbsp;&nbsp;&nbsp; <i>v</i>(<i>t</i>) = <i>V</i> (1 − e<sup>−<i>t</i>/<i>τ</i></sup>)<small>τ time constant (s) · R resistance (Ω) · C capacitance (F)</small></div>
+<p>After one time constant an initially empty capacitor reaches about <b>63.2 %</b> of its final voltage (1 − e<sup>−1</sup>). After five time constants it reaches about <b>99.3 %</b> and is treated as fully charged in practice [8].</p>
+<div class="ex"><span class="lbl">Worked example</span>A 100 µF capacitor charges through 10 kΩ. τ = 10 000 × 100 × 10<sup>−6</sup> = <b>1 s</b>; it is practically full after about <b>5 s</b>.</div>
+<div class="try"><a class="btn pri" href="{{ROOT}}tools/circuit-simulator/index.html">Try it: the RC example in the Circuit simulator</a></div>
+
+<h3>7.6 Series and parallel</h3>
+<p>Capacitors combine the opposite way to resistors. In <b>parallel</b> the capacitances add, because the plate area effectively grows:</p>
+<div class="eq"><i>C</i><sub>eq</sub> = <i>C</i><sub>1</sub> + <i>C</i><sub>2</sub> + …</div>
+<p>In <b>series</b> the reciprocals add, so the total is smaller than the smallest single capacitor:</p>
+<div class="eq"><span class="fr"><span>1</span><span><i>C</i><sub>eq</sub></span></span> = <span class="fr"><span>1</span><span><i>C</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>C</i><sub>2</sub></span></span> + …</div>
+<div class="ex"><span class="lbl">Worked example</span>Two 10 µF capacitors give <b>20 µF</b> in parallel and <b>5 µF</b> in series.</div>
+
+<h3>7.7 Capacitive reactance</h3>
+<div class="eq"><i>X</i><sub>C</sub> = <span class="fr"><span>1</span><span>2π <i>f C</i></span></span><small>X_C reactance (Ω) · f frequency (Hz)</small></div>
+<p>As frequency rises, reactance falls. That is why capacitors are used to filter out high-frequency noise and to couple AC signals between stages while blocking DC.</p>
+<div class="ex"><span class="lbl">Worked example</span>A 100 nF capacitor has <i>X</i><sub>C</sub> ≈ <b>31.8 kΩ</b> at 50 Hz but only ≈ <b>31.8 Ω</b> at 50 kHz: a thousand times higher frequency, a thousand times lower opposition.</div>
+<p>You do not need to memorise every formula at once. Understand the physical picture, plates, charge and field, and the equations follow from it.</p>
+
+<h2 id="safety">8. Ratings and safety</h2>
+<p>The capacitance is only part of the story. Every capacitor also has a <b>voltage rating</b>, and that limit matters.</p>
+<ul><li><b>Polarity.</b> Most aluminium electrolytic capacitors are polarised. Connected the wrong way round, or driven beyond their voltage, current or temperature limits, they can heat up, produce gas and build up pressure. The safety vent on top may open and, in severe cases, the capacitor can rupture. Do not try this as an experiment.</li>
+<li><b>Stored charge.</b> A capacitor can stay charged after the power is switched off, sometimes at a dangerous voltage. Follow proper discharge procedures before touching a circuit.</li>
+<li><b>Margin.</b> Choose a voltage rating comfortably above the highest voltage the capacitor will see.</li></ul>
+
+<h2 id="codes">9. Reading capacitor markings</h2>
+<p><b>Electrolytic capacitors</b> usually show their values directly, for example <b>1000 µF 25 V</b>. On aluminium electrolytics a stripe, often with minus signs, marks the <b>negative</b> terminal; the negative lead is also usually the shorter one.</p>
+<p><b>Ceramic and film capacitors</b> often use a three-digit code in <b>picofarads</b> (pF): the first two digits are the value and the third is the number of zeros [9].</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Code</th><th>Meaning</th><th>Value</th></tr></thead><tbody>
+<tr><td><b>104</b></td><td>10 + 0000 pF</td><td>100 000 pF = 100 nF = 0.1 µF</td></tr>
+<tr><td><b>103</b></td><td>10 + 000 pF</td><td>10 000 pF = 10 nF</td></tr>
+<tr><td><b>222</b></td><td>22 + 00 pF</td><td>2200 pF = 2.2 nF</td></tr>
+</tbody></table></div>
+<p>Many tiny surface-mount ceramic capacitors carry no marking at all; their value is only on the reel label or in the circuit documentation.</p>
+
+<h2 id="summary">10. Summary and practice</h2>
+<ul>
+<li>A capacitor stores energy in the electric field between two plates separated by a dielectric; charge moves only through the external circuit.</li>
+<li>It blocks steady DC (apart from leakage) and passes AC more easily as the frequency rises.</li>
+<li>A capacitor is a sprinter, a battery a marathon runner.</li>
+<li>From the Leyden jar of 1745 to MLCCs and supercapacitors, the goal has stayed the same: controlling charge and energy.</li>
+<li>Key formulas: <i>C</i> = <i>Q</i>/<i>V</i>, <i>C</i> = <i>ε</i><sub>0</sub><i>ε</i><sub>r</sub><i>A</i>/<i>d</i>, <i>E</i> = ½<i>CV</i><sup>2</sup>, <i>i</i> = <i>C</i> d<i>v</i>/d<i>t</i>, τ = <i>RC</i>, <i>X</i><sub>C</sub> = 1/(2π<i>fC</i>).</li>
+<li>Respect polarity and voltage ratings, and discharge capacitors before touching a circuit.</li></ul>
+<h3>Practice questions</h3>
+<details><summary>1. A capacitor is marked 1000 µF 25 V. How much energy does it hold at its rated voltage?</summary><p><i>E</i> = ½ × 1000 × 10<sup>−6</sup> × 25<sup>2</sup> ≈ <b>0.31 J</b>.</p></details>
+<details><summary>2. What value is a ceramic capacitor marked 473?</summary><p>47 followed by three zeros = 47 000 pF = <b>47 nF</b>.</p></details>
+<details><summary>3. A 4.7 kΩ resistor charges a 100 µF capacitor. What is the time constant, and roughly when is it fully charged?</summary><p>τ = 4700 × 100 × 10<sup>−6</sup> = <b>0.47 s</b>; about 5τ ≈ <b>2.4 s</b>.</p></details>
+<details><summary>4. Two 22 µF capacitors are connected in series. What is the total?</summary><p>Half of one: <b>11 µF</b>.</p></details>
+<details><summary>5. Why does a capacitor's reactance fall as the frequency rises?</summary><p>At higher frequency the voltage changes faster, so by <i>i</i> = <i>C</i> d<i>v</i>/d<i>t</i> more current flows for the same voltage amplitude. More current for the same voltage means less opposition: <i>X</i><sub>C</sub> = 1/(2π<i>fC</i>).</p></details>
+<p>Next chapter: <b>the inductor</b>, how a simple coil stores energy in a magnetic field, resists sudden changes in current and plays a vital role in power electronics.</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">11. Sources</h2><ol>
+<li>J. C. Maxwell, "A dynamical theory of the electromagnetic field," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 155, pp. 459–512, 1865. <a href="https://doi.org/10.1098/rstl.1865.0008">doi:10.1098/rstl.1865.0008</a>. Displacement current was first introduced in his 1861–1862 paper "On physical lines of force."</li>
+<li>Linda Hall Library, "Scientist of the Day: Ewald Jürgen von Kleist." <a href="https://www.lindahall.org/about/news/scientist-of-the-day/ewald-jurgen-von-kleist/">lindahall.org</a>; J. Sawicki, "Kleist vs. Musschenbroek: a difficult way to truth," <i>Studia Historiae Scientiarum</i>, vol. 17, 2018. <a href="https://doi.org/10.4467/2543702XSHS.18.011.9331">doi:10.4467/2543702XSHS.18.011.9331</a></li>
+<li>J. L. Heilbron, "Kleist, Ewald Georg von," <i>Complete Dictionary of Scientific Biography</i>. <a href="https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/kleist-ewald-georg-von">encyclopedia.com</a></li>
+<li>B. Franklin, <i>Experiments and Observations on Electricity, made at Philadelphia in America</i>, letters to Peter Collinson, London, 1751. <a href="https://founders.archives.gov/documents/Franklin/01-04-02-0039">Founders Online, National Archives</a>; S. J. Schechner, "The Art of Making Leyden Jars and Batteries According to Benjamin Franklin," Harvard University.</li>
+<li>M. Faraday, "Experimental Researches in Electricity. Eleventh Series" (on induction; specific inductive capacity), <i>Philosophical Transactions of the Royal Society of London</i>, vol. 128, pp. 1–40, 1838. Read 21 December 1837. <a href="https://archive.org/details/oninduction00fara">archive.org</a></li>
+<li>J. Ho, T. R. Jow and S. Boggs, "Historical introduction to capacitor technology," <i>IEEE Electrical Insulation Magazine</i>, vol. 26, no. 1, pp. 20–25, 2010. <a href="https://doi.org/10.1109/MEI.2010.5383924">doi:10.1109/MEI.2010.5383924</a></li>
+<li>H. I. Becker, "Low voltage electrolytic capacitor," US Patent 2,800,616, filed 14 April 1954, granted 23 July 1957. <a href="https://patents.google.com/patent/US2800616A">Google Patents</a></li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>. McGraw-Hill, ch. 6 "Capacitors and Inductors" and ch. 7 "First-Order Circuits."</li>
+<li>IEC 60062:2016, <i>Marking codes for resistors and capacitors</i>. International Electrotechnical Commission.</li>
+<li>D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed. Cambridge University Press, ch. 2.5 (capacitors) and ch. 7.3 (displacement current).</li>
+</ol></section>
+</article></div>
