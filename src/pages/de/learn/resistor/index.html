@@ -1,0 +1,227 @@
+<!--
+title: Der Widerstand: Geschichte, Aufbau, Formeln und Farbcode · SimvaTech
+description: Ein vollständiges Kapitel über den Widerstand: von Ohm und Wheatstone bis zu SMD-Chips, Aufbau eines Schichtwiderstands, warum Materialien den Strom hemmen, Belastbarkeit, ohmsches Gesetz, Rechenbeispiele, Farbringe und SMD-Codes.
+lang: de
+nav: learn
+css: article
+-->
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="{{ROOT}}de/learn/index.html">Lernen</a> / Basic Electronics / Kapitel 2</div>
+<h1>Der Widerstand</h1>
+<p class="lead">Der Widerstand ist das einfachste Bauteil der Elektronik und zugleich das am häufigsten verwendete. Seine einzige Aufgabe ist es, den Strom zu hemmen, und genau das macht ihn so nützlich.</p>
+<div class="meta"><span>Basic Electronics · Kapitel 2</span><span>Lesezeit etwa 20 Minuten</span><span>Von Md. Sohel</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>Dieses Kapitel gehört zu <b>Folge 2 der Serie Basic Electronics</b> auf dem Kanal SIMVA7. <a href="https://www.youtube.com/watch?v=k6SOTUvZS0s">„Without This 2¢ Part, Every Device Would Burn“ auf YouTube ansehen</a></div></div>
+
+<div class="goals"><h2>In diesem Kapitel lernst du</h2><ul>
+<li>wer den Widerstand entwickelt hat, vom ohmschen Gesetz 1827 bis zu heutigen Chipwiderständen</li>
+<li>wie ein Schichtwiderstand aufgebaut ist und warum ein Material den Strom hemmt</li>
+<li>den Unterschied zwischen Widerstandswert und Belastbarkeit</li>
+<li>die Formeln für ohmsches Gesetz, Leistung, Wärme, Reihen- und Parallelschaltung sowie Temperatur</li>
+<li>wie man Farbringe und SMD-Codes liest</li></ul></div>
+
+<nav class="toc" aria-label="Inhalt"><h2>Inhalt</h2><ol>
+<li><a href="#why">Warum den Strom absichtlich hemmen?</a></li><li><a href="#history">Geschichte</a></li><li><a href="#inside">Das Innere eines Schichtwiderstands</a></li>
+<li><a href="#physics">Warum Materialien den Strom hemmen</a></li><li><a href="#types">Widerstandsarten im Wandel der Zeit</a></li><li><a href="#power">Belastbarkeit</a></li>
+<li><a href="#formulas">Formeln und Rechenbeispiele</a></li><li><a href="#codes">Farbringe und SMD-Codes lesen</a></li><li><a href="#summary">Zusammenfassung und Übungen</a></li><li><a href="#sources">Quellen</a></li></ol></nav>
+
+<h2 id="why">1. Warum den Strom absichtlich hemmen?</h2>
+<p>Für Leitungen nehmen wir Kupfer, weil es Strom mit sehr geringen Verlusten fließen lässt. Warum also sollten Ingenieure ein Bauteil einbauen, dessen Aufgabe es ist, den Strom zu hemmen? Weil fast jede Schaltung steuern muss, wie viel Strom fließt und wie sich die Spannung aufteilt. Ein Widerstand begrenzt den Strom durch eine LED, damit sie nicht durchbrennt, teilt eine Spannung, damit ein Sensor ausgelesen werden kann, legt den Arbeitspunkt eines Transistors fest und wandelt in Toaster oder Heizung elektrische Energie in Wärme um. Ohne diese Steuerung würden die meisten Schaltungen entweder nicht funktionieren oder sich selbst zerstören.</p>
+
+<h2 id="history">2. Geschichte</h2>
+<figure><svg viewBox="0 0 760 170" role="img" aria-label="Zeitleiste von 1800 bis 1961">
+<line x1="30" y1="80" x2="740" y2="80" stroke="var(--line)" stroke-width="4"/>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<g><circle cx="50" cy="80" r="8" fill="var(--cu)"/><text x="50" y="58" font-weight="700" font-size="15" class="ink">1800</text><text x="50" y="108" font-size="13" class="mut">Volta:</text><text x="50" y="124" font-size="13" class="mut">erste Batterie</text></g>
+<g><circle cx="170" cy="80" r="8" fill="var(--cu)"/><text x="170" y="58" font-weight="700" font-size="15" class="ink">1827</text><text x="170" y="108" font-size="13" class="mut">Ohm:</text><text x="170" y="124" font-size="13" class="mut">ohmsches Gesetz</text></g>
+<g><circle cx="290" cy="80" r="8" fill="var(--cu)"/><text x="290" y="58" font-weight="700" font-size="15" class="ink">1843</text><text x="290" y="108" font-size="13" class="mut">Wheatstone:</text><text x="290" y="124" font-size="13" class="mut">Rheostat</text></g>
+<g><circle cx="410" cy="80" r="8" fill="var(--cu)"/><text x="410" y="58" font-weight="700" font-size="15" class="ink">1887</text><text x="410" y="108" font-size="13" class="mut">Weston:</text><text x="410" y="124" font-size="13" class="mut">Konstantan</text></g>
+<g><circle cx="530" cy="80" r="8" fill="var(--cu)"/><text x="530" y="58" font-weight="700" font-size="15" class="ink">1906</text><text x="530" y="108" font-size="13" class="mut">Marsh:</text><text x="530" y="124" font-size="13" class="mut">Nichrom-Patent</text></g>
+<g><circle cx="650" cy="80" r="8" fill="var(--cu)"/><text x="650" y="58" font-weight="700" font-size="15" class="ink">1959–61</text><text x="650" y="108" font-size="13" class="mut">Boykin:</text><text x="650" y="124" font-size="13" class="mut">Präzisionswiderstände</text></g>
+</g></svg><figcaption>Wichtige Schritte von der ersten Batterie bis zu Präzisionswiderständen aus der Massenfertigung.</figcaption></figure>
+
+<h3>Ein stetiger Strom, aber keine Regeln (1800)</h3>
+<p>1800 beschrieb der italienische Physiker Alessandro Volta seine „Säule“, die erste elektrische Batterie [1]. Zum ersten Mal hatten Wissenschaftler einen stetigen Strom für ihre Experimente. Doch niemand kannte die Regel, die bestimmt, wie viel Strom durch einen bestimmten Draht fließt, oder warum manche Drähte viel weniger Strom durchlassen als andere.</p>
+
+<h3>Georg Simon Ohm findet das Gesetz (1826–1827)</h3>
+<p>Der deutsche Physiker Georg Simon Ohm versuchte es zuerst mit Batterien, doch deren Spannung war für genaue Messungen nicht stabil genug. 1826 wechselte er zu einem Thermoelement, das eine viel gleichmäßigere Spannung liefert, und maß den Strom durch Drähte unterschiedlicher Länge und Dicke [2]. 1827 veröffentlichte er die vollständige Theorie in seinem Buch <i>Die galvanische Kette, mathematisch bearbeitet</i> [3]. Sein zentrales Ergebnis, dass der Strom in einem Kreis proportional zur Spannung und umgekehrt proportional zum Widerstand ist, nennen wir heute das ohmsche Gesetz. Seine Arbeit wurde zunächst kühl aufgenommen; die Royal Society würdigte sie 1841 mit der Copley-Medaille [2]. 1872 benannte ein Komitee der British Association die Einheit des Widerstands ihm zu Ehren <b>Ohm (Ω)</b> [4].</p>
+
+<h3>Von der Theorie zum Bauteil</h3>
+<ul>
+<li><b>1843, Charles Wheatstone (Großbritannien).</b> In seiner Bakerian Lecture vor der Royal Society beschrieb er neue Instrumente zur Messung von Widerstand und Strom, darunter den <b>Rheostat</b>, einen auf einen Zylinder gewickelten Draht, dessen wirksame Länge sich verändern lässt, um den Widerstand einzustellen [5]. Dieselbe Arbeit machte die Brückenschaltung zur Messung eines unbekannten Widerstands bekannt; sie war 1833 erstmals von Samuel Christie beschrieben worden und heißt heute Wheatstone-Brücke.</li>
+<li><b>1887, Edward Weston (USA).</b> Weston entwickelte eine Kupfer-Nickel-Legierung, deren Widerstand sich mit der Temperatur kaum ändert. Sie wurde später in Deutschland unter dem Namen <b>Konstantan</b> hergestellt und wird bis heute in Präzisionswiderständen und Dehnungsmessstreifen verwendet [6].</li>
+<li><b>1905–1906, Albert L. Marsh (USA).</b> Marsh fand heraus, dass eine Legierung aus Nickel und Chrom einen haltbaren, hochohmigen Draht ergibt, der Rotglut übersteht. Er meldete sein Patent im März 1905 an, erteilt wurde es im Februar 1906 [7]. Die Legierung, später als <b>Nichrom</b> verkauft, ist der Heizdraht in Toastern, Haartrocknern und vielen Leistungswiderständen.</li>
+</ul>
+
+<h3>Otis Boykin und zuverlässige, günstige Widerstände (1959–1961)</h3>
+<p>Nach dem Zweiten Weltkrieg brauchten Militärelektronik, Computer und Fernsehen große Mengen günstiger, genauer und stabiler Widerstände. Der afroamerikanische Erfinder Otis Frank Boykin erhielt 1959 ein Patent auf einen <b>Präzisions-Drahtwiderstand</b>, dessen Wert sich für einen bestimmten Zweck genau festlegen ließ [8]. 1961 patentierte er einen verbesserten elektrischen Widerstand, der günstig und einfach herzustellen war und hohen Temperaturen, Druck und starker Beschleunigung standhielt [9][10]. Über seine Arbeit bei CTS Corporation kamen seine Widerstandsdesigns in IBM-Computern, Lenkflugkörpern und, durch die Zusammenarbeit von CTS mit Wilson Greatbatch, in frühen implantierbaren Herzschrittmachern zum Einsatz [8][11].</p>
+
+<h2 id="inside">3. Das Innere eines Schichtwiderstands</h2>
+<p>Der übliche bedrahtete Widerstand auf einem Steckbrett ist ein <b>Schichtwiderstand</b>. Könnte man ihn aufschneiden, fände man fünf Teile.</p>
+<figure><svg viewBox="0 0 760 250" role="img" aria-label="Schnittbild eines Schichtwiderstands mit Keramikkern, Widerstandsschicht mit Wendel, Endkappen, Anschlussdrähten und Lackierung">
+<defs><clipPath id="half"><rect x="0" y="0" width="760" height="125"/></clipPath></defs>
+<line x1="20" y1="125" x2="190" y2="125" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/><line x1="570" y1="125" x2="740" y2="125" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/>
+<rect x="190" y="72" width="380" height="106" rx="40" fill="#d9c7a3" stroke="var(--ink)" stroke-width="2"/>
+<g clip-path="url(#half)"><rect x="190" y="72" width="380" height="106" rx="40" fill="var(--bg)"/>
+<rect x="215" y="88" width="330" height="74" rx="10" fill="#4a4f57"/>
+<rect x="230" y="98" width="300" height="54" rx="6" fill="#efe9dd"/>
+<path d="M240 98l16 54M268 98l16 54M296 98l16 54M324 98l16 54M352 98l16 54M380 98l16 54M408 98l16 54M436 98l16 54M464 98l16 54M492 98l16 54" stroke="#efe9dd" stroke-width="7"/>
+<rect x="190" y="84" width="40" height="82" rx="8" fill="#b8bec6" stroke="var(--ink)" stroke-width="1.5"/><rect x="530" y="84" width="40" height="82" rx="8" fill="#b8bec6" stroke="var(--ink)" stroke-width="1.5"/></g>
+<rect x="190" y="72" width="380" height="106" rx="40" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<g clip-path="url(#half)" transform="translate(0 0)"></g>
+<rect x="300" y="128" width="12" height="50" fill="#8a4b2a"/><rect x="330" y="128" width="12" height="50" fill="#1b1b1b"/><rect x="360" y="128" width="12" height="50" fill="#e27b1f"/><rect x="430" y="128" width="12" height="50" fill="#c9a23a"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink">
+<line x1="380" y1="125" x2="380" y2="215" stroke="var(--cu)" stroke-width="1.5"/><text x="380" y="232" text-anchor="middle">① Keramikkern</text>
+<line x1="300" y1="100" x2="250" y2="30" stroke="var(--cu)" stroke-width="1.5"/><text x="250" y="22" text-anchor="middle">② Widerstandsschicht</text>
+<line x1="470" y1="125" x2="520" y2="30" stroke="var(--cu)" stroke-width="1.5"/><text x="540" y="22" text-anchor="middle">③ Wendelschnitt</text>
+<line x1="210" y1="110" x2="110" y2="40" stroke="var(--cu)" stroke-width="1.5"/><text x="90" y="32" text-anchor="middle">④ Kappe + Draht</text>
+<line x1="560" y1="170" x2="650" y2="215" stroke="var(--cu)" stroke-width="1.5"/><text x="670" y="232" text-anchor="middle">⑤ Lack + Ringe</text>
+</g></svg><figcaption>Obere Hälfte aufgeschnitten: Der Wendelschnitt macht aus der Schicht einen langen, schmalen Pfad.</figcaption></figure>
+<ol>
+<li><b>Keramikkern.</b> Ein isolierender Keramikstab in der Mitte. Er trägt die Schicht und leitet Wärme ab.</li>
+<li><b>Widerstandsschicht.</b> Eine dünne Schicht aus Kohle, Metalllegierung oder Metalloxid auf dem Stab. Sie ist der Teil, der den Strom tatsächlich hemmt.</li>
+<li><b>Wendelschnitt.</b> Eine schraubenförmige Rille, mit Laser oder Schleifscheibe in die Schicht geschnitten, macht aus dem Schichtrohr einen langen, schmalen, gewundenen Streifen. Ein längerer und schmalerer Pfad ergibt einen höheren Widerstand, daher wird der Schnitt genutzt, um den genauen Wert einzustellen.</li>
+<li><b>Endkappen und Anschlussdrähte.</b> Auf beide Enden werden Metallkappen gepresst und mit verzinnten Anschlussdrähten verbunden.</li>
+<li><b>Schutzlackierung.</b> Der Körper wird mit isolierendem Lack oder Epoxid versiegelt und mit Farbringen bedruckt, die seinen Wert angeben.</li>
+</ol>
+
+<h2 id="physics">4. Warum Materialien den Strom hemmen</h2>
+<p>Ein Metall enthält sehr viele freie Elektronen, die an kein einzelnes Atom gebunden sind. In Kupfer sind es etwa 8,5 × 10<sup>28</sup> pro Kubikmeter [12]. Liegt eine Spannung an, driften diese Elektronen entlang des Drahts. Unterwegs werden sie immer wieder an den schwingenden Atomen des Kristallgitters sowie an Verunreinigungen und Fehlstellen gestreut. Jeder Stoß nimmt dem Elektron einen Teil der Energie, die ihm das elektrische Feld gegeben hat. Dieses einfache Bild entwickelte Paul Drude 1900, und es ist bis heute der Ausgangspunkt in Lehrbüchern [12][13].</p>
+<p>Daraus folgen zwei Dinge:</p>
+<ul><li><b>Der Strom wird begrenzt.</b> Je öfter Elektronen gestreut werden, desto kleiner ist der Strom bei gegebener Spannung, und ein Teil der Quellenspannung fällt als <b>Spannungsabfall</b> am Widerstand ab.</li>
+<li><b>Es entsteht Wärme.</b> Die bei den Stößen verlorene Energie bringt das Gitter stärker zum Schwingen, das Material wird also wärmer. Das ist die <b>Joulesche Wärme</b>.</li></ul>
+<p>Materialien wie Kohle, Nichrom oder Metalloxid streuen Elektronen viel stärker als Kupfer, deshalb verwendet man sie für Widerstände. Wie stark ein Material den Strom hemmt, gibt sein <b>spezifischer Widerstand ρ</b> (rho) in Ohmmeter (Ω·m) an. Der Widerstand eines Materialstücks hängt außerdem von seiner Form ab:</p>
+<div class="eq"><i>R</i> = <i>ρ</i> <span class="fr"><span><i>L</i></span><span><i>A</i></span></span><small>R Widerstand (Ω) · ρ spezifischer Widerstand (Ω·m) · L Länge des Pfads (m) · A Querschnittsfläche (m²)</small></div>
+<p>Ein längerer Pfad ergibt mehr Widerstand, ein breiterer weniger. Genau deshalb funktioniert der Wendelschnitt: Er macht <i>L</i> viel länger und <i>A</i> viel kleiner.</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Ein Kupferdraht ist 10 m lang und hat einen Querschnitt von 0,5 mm². Kupfer hat ρ ≈ 1,68 × 10<sup>−8</sup> Ω·m [13]. Wie groß ist sein Widerstand?
+<div class="eq" style="font-size:18px"><i>R</i> = 1.68 × 10<sup>−8</sup> × <span class="fr"><span>10</span><span>0.5 × 10<sup>−6</sup></span></span> = 0.336 Ω</div>
+Nur ein Drittel Ohm für 10 m Draht. Deshalb ist Kupfer gut für Leitungen und eine schlechte Wahl für einen Widerstand.</div>
+
+<h2 id="types">5. Widerstandsarten im Wandel der Zeit</h2>
+<p>Als die Elektronik von großen Radios zu Geräten im Taschenformat wurde, veränderten sich auch die Widerstände. Die Jahreszahlen geben an, wann eine Bauart am weitesten verbreitet war; die meisten werden bis heute hergestellt.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Bauart</th><th>Hauptzeit</th><th>Herstellung</th><th>Typischer Einsatz heute</th></tr></thead><tbody>
+<tr><td><b>Drahtwiderstand</b></td><td>ab den 1840er-Jahren</td><td>Widerstandsdraht (z. B. Konstantan oder Nichrom) auf einem Keramikkörper, oft in Zement oder Aluminiumgehäuse</td><td>Hohe Leistung, von einigen Watt bis Kilowatt; Präzisions-Shunts</td></tr>
+<tr><td><b>Kohlemasse</b></td><td>1920er–1960er</td><td>Kohlepulver mit Harzbinder zu einem festen Stab gepresst</td><td>Selten; Impulslasten, Reparatur alter Radios. Toleranz meist 5–20 %, nimmt Feuchtigkeit auf, rauscht</td></tr>
+<tr><td><b>Kohleschicht</b></td><td>verbreitet 1960er–1970er</td><td>Kohleschicht durch Zersetzung eines Kohlenwasserstoffgases auf einem Keramikstab abgeschieden, dann gewendelt [14]</td><td>Günstiger Allzweckwiderstand, typisch 5 % Toleranz</td></tr>
+<tr><td><b>Metallschicht / Metalloxid</b></td><td>ab den 1970ern</td><td>Dünne Metalllegierungs- oder Metalloxidschicht auf Keramik, per Laser gewendelt</td><td>Heutiger Standard für bedrahtete Widerstände, typisch 1 % Toleranz, rauscharm</td></tr>
+<tr><td><b>Dickschicht-SMD-Chip</b></td><td>verbreitet ab den 1980ern</td><td>Widerstandspaste auf einen kleinen Keramikchip gedruckt und per Laser abgeglichen; ohne Drähte, maschinell auf die Platinenoberfläche gelötet</td><td>Fast die gesamte moderne Elektronik</td></tr>
+<tr><td><b>Dünnschicht-SMD und Folie</b></td><td>Präzisionsbauarten</td><td>Sehr dünne aufgesputterte Metallschicht oder eine zu einem Muster geätzte Metallfolie (Bulk Metal Foil, eingeführt 1962 [15])</td><td>Messtechnik und Luft- und Raumfahrt; Folienwiderstände erreichen eine Toleranz von ±0,001 % [16]</td></tr>
+<tr><td><b>Integrierte Widerstände</b></td><td>in Chips</td><td>Dotierte Silizium- oder Polysiliziumbereiche als Teil einer integrierten Schaltung</td><td>In Prozessoren und analogen ICs</td></tr>
+</tbody></table></div>
+<p>Chipwiderstände sind extrem klein geworden. Ein üblicher 0402-Chip misst 1,0 × 0,5 mm, ein 01005-Chip 0,4 × 0,2 mm und die kleinste Normgröße, 008004, nur 0,25 × 0,125 mm [17].</p>
+
+<h2 id="power">6. Belastbarkeit</h2>
+<p>Zwei Widerstände können beide 100 Ω haben, und doch ist der eine winzig und der andere so dick wie ein Finger. Der Unterschied ist die <b>Belastbarkeit</b> in Watt (W). Der Widerstandswert sagt, wie stark das Bauteil den Strom hemmt. Die Belastbarkeit sagt, wie viel Wärme es dauerhaft abgeben kann, ohne zu überhitzen. Bedrahtete Widerstände gibt es meist für 1/8 W, 1/4 W, 1/2 W und 1 W; ein 1/4-W-Metallschichtwiderstand ist etwa 6,5 mm lang, einer mit 1/8 W etwa 3 mm [18]. Leistungswiderstände gehen weit darüber hinaus.</p>
+<div class="note"><span class="lbl">Faustregel</span>Wähle einen Widerstand, dessen Belastbarkeit mindestens doppelt so groß ist wie die tatsächlich umgesetzte Leistung. Dann bleibt er kühler, sein Wert driftet weniger und er hält länger.</div>
+
+<h2 id="formulas">7. Formeln und Rechenbeispiele</h2>
+<h3>7.1 Ohmsches Gesetz</h3>
+<div class="eq"><i>V</i> = <i>I R</i> &nbsp;&nbsp;⇔&nbsp;&nbsp; <i>R</i> = <span class="fr"><span><i>V</i></span><span><i>I</i></span></span><small>V Spannung am Widerstand (V) · I Strom durch ihn (A) · R Widerstand (Ω)</small></div>
+
+<h3>7.2 Einen Vorwiderstand auswählen</h3>
+<figure><svg viewBox="0 0 760 200" role="img" aria-label="9-V-Batterie, Widerstand R und eine rote LED in Reihe">
+<g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M130 60H260M340 60H460V80M460 120V140H130V115M130 105V60"/>
+<path d="M260 60L268 45 284 75 300 45 316 75 332 45 340 60"/>
+<path d="M112 105H148M120 115H140"/>
+<path d="M440 80H480L460 120Z" fill="#e0533d"/><path d="M440 120H480"/>
+<path d="M490 88l14-10M498 100l14-10"/></g>
+<g font-family="Inter,sans-serif" font-size="15" class="ink"><text x="60" y="114">9 V</text><text x="300" y="34" text-anchor="middle" font-weight="700">R = ?</text><text x="520" y="105">rote LED: 2 V, 20 mA</text><text x="300" y="168" text-anchor="middle" class="mut" font-size="14">der Widerstand übernimmt die restlichen 9 − 2 = 7 V</text></g>
+</svg><figcaption>Der Widerstand nimmt die überschüssige Spannung auf und legt den Strom fest.</figcaption></figure>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Eine rote LED braucht etwa 2 V und 20 mA. Sie wird aus einer 9-V-Batterie versorgt. Welcher Widerstand wird benötigt?
+<div class="eq" style="font-size:18px"><i>R</i> = <span class="fr"><span><i>V</i><sub>Quelle</sub> − <i>V</i><sub>LED</sub></span><span><i>I</i></span></span> = <span class="fr"><span>9 V − 2 V</span><span>0.020 A</span></span> = 350 Ω</div>
+350 Ω kann man nicht kaufen. Widerstände gibt es in genormten Reihen von Vorzugswerten (IEC 60063) [19]. Der nächsthöhere Wert der üblichen E12-Reihe, <b>390 Ω</b>, hält den Strom sicher unter 20 mA:
+<div class="eq" style="font-size:18px"><i>I</i> = <span class="fr"><span>7 V</span><span>390 Ω</span></span> ≈ 17,9 mA</div></div>
+
+<h3>7.3 Leistung</h3>
+<div class="eq"><i>P</i> = <i>V I</i> = <i>I</i><sup>2</sup><i>R</i> = <span class="fr"><span><i>V</i><sup>2</sup></span><span><i>R</i></span></span><small>P in Wärme umgesetzte Leistung (W)</small></div>
+<div class="ex"><span class="lbl">Rechenbeispiel, Fortsetzung</span>Leistung im 390-Ω-Widerstand:
+<div class="eq" style="font-size:18px"><i>P</i> = <span class="fr"><span>(7 V)<sup>2</sup></span><span>390 Ω</span></span> ≈ 0,126 W</div>
+Ein 1/4-W-Widerstand (0,25 W) bietet etwa das Doppelte dieser Leistung und erfüllt damit die Faustregel. Hättest du genau 350 Ω genommen, wären es 0,14 W; das Doppelte sind 0,28 W, mehr als 1/4 W, du bräuchtest also ein 1/2-W-Bauteil.</div>
+
+<h3>7.4 Wärmeenergie: das joulesche Gesetz</h3>
+<p>James Prescott Joule zeigte 1841, dass die in einem Leiter erzeugte Wärme proportional zum Quadrat des Stroms, zum Widerstand und zur Zeit ist [20]:</p>
+<div class="eq"><i>H</i> = <i>I</i><sup>2</sup><i>R t</i><small>H Wärmeenergie (J) · t Zeit (s)</small></div>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Die LED-Schaltung von oben läuft eine Stunde (3600 s). Der Widerstand erzeugt <i>H</i> = 0,126 W × 3600 s ≈ <b>452 J</b> Wärme.</div>
+
+<h3>7.5 Reihen- und Parallelschaltung</h3>
+<figure><svg viewBox="0 0 760 150" role="img" aria-label="Drei Widerstände in Reihe und zwei Widerstände parallel">
+<g fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 70H40L46 58 58 82 70 58 82 82 88 70H110L116 58 128 82 140 58 152 82 158 70H180L186 58 198 82 210 58 222 82 228 70H250"/>
+<path d="M440 75H480V40H520L526 28 538 52 550 28 562 52 568 40H610V110H568L562 98 550 122 538 98 526 122 520 110H480V75M610 75H650"/></g>
+<g font-family="Inter,sans-serif" font-size="14" class="ink" text-anchor="middle"><text x="64" y="104">R₁</text><text x="134" y="104">R₂</text><text x="204" y="104">R₃</text><text x="135" y="140" class="mut">Reihe: gleicher Strom</text><text x="544" y="18">R₁</text><text x="544" y="142">R₂</text><text x="300" y="75" class="mut" text-anchor="start">parallel: gleiche Spannung →</text></g></svg></figure>
+<p>In <b>Reihe</b> fließt derselbe Strom durch jeden Widerstand, und die Widerstände addieren sich:</p>
+<div class="eq"><i>R</i><sub>eq</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub> + <i>R</i><sub>3</sub> + …</div>
+<p><b>Parallel</b> liegt an jedem Widerstand dieselbe Spannung, und die Kehrwerte addieren sich. Der Gesamtwert ist immer kleiner als der kleinste Einzelwiderstand:</p>
+<div class="eq"><span class="fr"><span>1</span><span><i>R</i><sub>eq</sub></span></span> = <span class="fr"><span>1</span><span><i>R</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>R</i><sub>2</sub></span></span> + … &nbsp;&nbsp; zwei Widerstände: <i>R</i><sub>eq</sub> = <span class="fr"><span><i>R</i><sub>1</sub><i>R</i><sub>2</sub></span><span><i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></span></span></div>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>100 Ω, 220 Ω und 330 Ω in Reihe ergeben 650 Ω. 100 Ω und 220 Ω parallel ergeben (100 × 220) / (100 + 220) = <b>68,75 Ω</b>, weniger als 100 Ω.</div>
+
+<h3>7.6 Temperatur</h3>
+<p>Der Widerstand ändert sich leicht mit der Temperatur. In einem mäßigen Bereich beschreibt das der Temperaturkoeffizient <i>α</i>:</p>
+<div class="eq"><i>R</i><sub>T</sub> = <i>R</i><sub>0</sub> [1 + <i>α</i> (<i>T</i> − <i>T</i><sub>0</sub>)]<small>R₀ Widerstand bei der Bezugstemperatur T₀ · α Temperaturkoeffizient (1/K)</small></div>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Ein 10-kΩ-Metallschichtwiderstand hat α = 50 ppm/K (50 × 10<sup>−6</sup> pro Kelvin). Er erwärmt sich von 25 °C auf 75 °C: <i>R</i> = 10 000 × (1 + 50 × 10<sup>−6</sup> × 50) = <b>10 025 Ω</b>, eine Änderung von nur 0,25 %.</div>
+<div class="try"><a class="btn pri" href="{{ROOT}}tools/ohms-law/index.html">Ausprobieren: Rechner zum ohmschen Gesetz</a><a class="btn" href="{{ROOT}}tools/circuit-simulator/index.html">Ausprobieren: Schaltungssimulator</a></div>
+
+<h2 id="codes">8. Farbringe und SMD-Codes lesen</h2>
+<p>Zahlen auf kleine runde Bauteile zu drucken war schwierig, deshalb führte die Radio Manufacturers Association in den USA in den 1920er-Jahren einen Farbcode ein; die ersten Radios mit farbcodierten Widerständen erschienen um 1930 [21]. Der Code wurde später international genormt und ist heute in IEC 60062 festgelegt [22].</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Farbe</th><th>Ziffer</th><th>Multiplikator</th><th>Toleranz</th></tr></thead><tbody>
+<tr><td><span class="sw" style="background:#111"></span>Schwarz</td><td>0</td><td>× 1</td><td></td></tr>
+<tr><td><span class="sw" style="background:#7b3f1d"></span>Braun</td><td>1</td><td>× 10</td><td>± 1 %</td></tr>
+<tr><td><span class="sw" style="background:#d22"></span>Rot</td><td>2</td><td>× 100</td><td>± 2 %</td></tr>
+<tr><td><span class="sw" style="background:#e8801c"></span>Orange</td><td>3</td><td>× 1 k</td><td></td></tr>
+<tr><td><span class="sw" style="background:#f2d21b"></span>Gelb</td><td>4</td><td>× 10 k</td><td></td></tr>
+<tr><td><span class="sw" style="background:#2a9a3c"></span>Grün</td><td>5</td><td>× 100 k</td><td>± 0.5 %</td></tr>
+<tr><td><span class="sw" style="background:#2856c9"></span>Blau</td><td>6</td><td>× 1 M</td><td>± 0.25 %</td></tr>
+<tr><td><span class="sw" style="background:#7d3fc0"></span>Violett</td><td>7</td><td>× 10 M</td><td>± 0.1 %</td></tr>
+<tr><td><span class="sw" style="background:#888"></span>Grau</td><td>8</td><td></td><td>± 0.05 %</td></tr>
+<tr><td><span class="sw" style="background:#fff"></span>Weiß</td><td>9</td><td></td><td></td></tr>
+<tr><td><span class="sw" style="background:#c9a23a"></span>Gold</td><td></td><td>× 0.1</td><td>± 5 %</td></tr>
+<tr><td><span class="sw" style="background:#b8bec6"></span>Silber</td><td></td><td>× 0.01</td><td>± 10 %</td></tr>
+</tbody></table></div>
+<p>Bei einem Widerstand mit <b>4 Ringen</b> sind Ring 1 und 2 die ersten beiden Ziffern, Ring 3 der Multiplikator und Ring 4 die Toleranz. Ein Widerstand mit 5 Ringen hat drei Ziffern vor dem Multiplikator.</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Braun, Schwarz, Orange, Gold → 1, 0, × 1000, ± 5 % → <b>10 kΩ ± 5 %</b>. Der tatsächliche Wert kann zwischen 9,5 kΩ und 10,5 kΩ liegen.</div>
+<p><b>SMD-Chips</b> sind für Ringe zu klein und tragen stattdessen aufgedruckte Zahlen. Bei drei Ziffern sind die ersten beiden der Wert und die dritte die Anzahl der Nullen: <b>103</b> = 10 und 000 = 10 kΩ. Bei vier Ziffern sind die ersten drei der Wert: <b>1002</b> = 100 und 00 = 10 kΩ. Der Buchstabe <b>R</b> markiert das Komma: <b>4R7</b> = 4,7 Ω [22].</p>
+<div class="try"><a class="btn pri" href="{{ROOT}}tools/resistor-color-code/index.html">Ausprobieren: Tool für den Widerstands-Farbcode</a></div>
+
+<h2 id="summary">9. Zusammenfassung und Übungen</h2>
+<ul>
+<li>Ein Widerstand begrenzt Strom, teilt Spannung und wandelt elektrische Energie in Wärme um.</li>
+<li>Ohm veröffentlichte das Gesetz V = IR 1827; Wheatstone, Weston, Marsh und Boykin machten daraus praktische, zuverlässige Bauteile.</li>
+<li>Widerstand entsteht durch Streuung der Elektronen im Material; er wächst mit der Länge des Pfads und sinkt mit seinem Querschnitt, R = ρL/A.</li>
+<li>Widerstandswert und Belastbarkeit sind verschiedene Dinge; wähle eine Belastbarkeit von mindestens dem Doppelten der tatsächlichen Leistung.</li>
+<li>In Reihe addieren sich Widerstände; parallel ergeben sie weniger als den kleinsten.</li>
+<li>Farbringe und SMD-Codes geben den Wert als Ziffern plus Multiplikator an.</li></ul>
+<h3>Übungsaufgaben</h3>
+<details><summary>1. Eine blaue LED braucht 3,0 V und 10 mA an einer 5-V-Versorgung. Welcher Widerstand, und welche Leistung setzt er um?</summary><p>R = (5 − 3) / 0,010 = <b>200 Ω</b> (ein Normwert der E24-Reihe). P = 2 V × 0,010 A = <b>0,02 W</b>, selbst ein 1/8-W-Widerstand reicht also locker.</p></details>
+<details><summary>2. Ein Widerstand hat die Ringe Gelb, Violett, Rot, Gold. Welchen Wert hat er?</summary><p>4, 7, × 100, ± 5 % → <b>4,7 kΩ ± 5 %</b>.</p></details>
+<details><summary>3. Welche Spannung darf höchstens an einem 1-kΩ-Widerstand mit 1/4 W anliegen?</summary><p>Aus P = V²/R: V = √(P × R) = √(0,25 × 1000) ≈ <b>15,8 V</b>. Mit der Faktor-zwei-Regel bleibe unter etwa 11 V.</p></details>
+<details><summary>4. Drei 1-kΩ-Widerstände sind parallel geschaltet. Wie groß ist der Gesamtwiderstand?</summary><p>1/R = 3 × 1/1000, also R = <b>333 Ω</b>.</p></details>
+<details><summary>5. Was bedeutet der SMD-Code 472?</summary><p>47 und zwei Nullen = <b>4,7 kΩ</b>.</p></details>
+<p>Nächstes Kapitel: <a href="{{ROOT}}de/learn/capacitor/index.html"><b>der Kondensator</b></a>: wie er Energie in einem elektrischen Feld speichert und warum ein Elektrolytkondensator nie falsch herum angeschlossen werden darf.</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">10. Quellen</h2><ol>
+<li>A. Volta, "On the electricity excited by the mere contact of conducting substances of different kinds," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 90, pp. 403–431, 1800. <a href="https://doi.org/10.1098/rstl.1800.0018">doi:10.1098/rstl.1800.0018</a></li>
+<li>"Ohm, Georg Simon," <i>Neue Deutsche Biographie</i>, vol. 19, 1999. <a href="https://www.deutsche-biographie.de/pnd118736116.html">deutsche-biographie.de</a></li>
+<li>G. S. Ohm, <i>Die galvanische Kette, mathematisch bearbeitet</i>. Berlin: T. H. Riemann, 1827. Digitised copy: <a href="https://library.si.edu/digital-library/book/diegalvanischeke00ohmg">Smithsonian Libraries</a></li>
+<li>IEEE Milestone, "Standardisation of the Ohm, 1861–1867," Engineering and Technology History Wiki. <a href="https://ethw.org/Milestones:Standardisation_of_the_Ohm,_1861-1867">ethw.org</a>; P. Grant and J. Thompson, "Standardization of the Ohm as a Unit of Electrical Resistance, 1861–1867," University of Edinburgh. <a href="https://www.research.ed.ac.uk/en/publications/standardization-of-the-ohm-as-a-unit-of-electrical-resistance-186/">research.ed.ac.uk</a></li>
+<li>C. Wheatstone, "The Bakerian Lecture: An account of several new instruments and processes for determining the constants of a voltaic circuit," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 133, pp. 303–327, 1843. <a href="https://doi.org/10.1098/rstl.1843.0014">doi:10.1098/rstl.1843.0014</a></li>
+<li>Constantan: E. Weston, "Alloy No. 2" (1887). See the history notes on constantan and manganin, <a href="https://en.wikipedia.org/wiki/Constantan">Wikipedia: Constantan</a>.</li>
+<li>A. L. Marsh, "Electric resistance element," US Patent 811,859, filed 15 March 1905, granted 6 February 1906. <a href="https://patents.google.com/patent/US811859A">Google Patents</a></li>
+<li>National Inventors Hall of Fame, "Otis Boykin." <a href="https://www.invent.org/inductees/otis-boykin">invent.org</a></li>
+<li>O. F. Boykin, "Electrical resistor," US Patent 2,972,726, granted 21 February 1961. <a href="https://patents.google.com/patent/US2972726A">Google Patents</a></li>
+<li>"Otis Boykin," <i>Encyclopaedia Britannica</i>. <a href="https://www.britannica.com/biography/Otis-Boykin">britannica.com</a></li>
+<li>S. Chen, "Black History Month: Otis Boykin and the Cold War-Era Resistor," <i>APS News</i>, American Physical Society, February 2022. <a href="https://www.aps.org/apsnews/2022/02/this-month-in-physics-history">aps.org</a></li>
+<li>P. Drude, "Zur Elektronentheorie der Metalle," <i>Annalen der Physik</i>, vol. 306, no. 3, pp. 566–613, 1900. <a href="https://doi.org/10.1002/andp.19003060312">doi:10.1002/andp.19003060312</a>; N. W. Ashcroft and N. D. Mermin, <i>Solid State Physics</i>, ch. 1 (free electron density of copper).</li>
+<li>R. A. Serway and J. W. Jewett, <i>Physics for Scientists and Engineers</i>, chapter "Current and Resistance" (resistivity of copper, Drude model). Cengage.</li>
+<li>Electronics Notes, "Carbon film resistor." <a href="https://www.electronics-notes.com/articles/electronic_components/resistors/carbon-film-resistor.php">electronics-notes.com</a></li>
+<li>Vishay Foil Resistors, <i>Bulk Metal Foil Resistors: Design and Selector Guide</i> (Bulk Metal Foil introduced 1962). <a href="https://www.foilresistors.com/">foilresistors.com</a></li>
+<li>Vishay Foil Resistors, HZ Series datasheet: tolerance ± 0.001 %, TCR ± 0.2 ppm/°C. Document 63120.</li>
+<li>DigiKey, "Standard package sizing for two-terminal SMDs" (JEDEC sizes). <a href="https://forum.digikey.com/t/standard-package-sizing-for-two-terminal-smds/5104">forum.digikey.com</a></li>
+<li>EEPower Resistor Guide, "Resistor sizes and packages." <a href="https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-sizes-and-packages/">eepower.com</a></li>
+<li>IEC 60063:2015, <i>Preferred number series for resistors and capacitors</i>. International Electrotechnical Commission.</li>
+<li>J. P. Joule, "On the heat evolved by metallic conductors of electricity, and in the cells of a battery during electrolysis," <i>Philosophical Magazine</i>, series 3, vol. 19, pp. 260–277, 1841. <a href="https://doi.org/10.1080/14786444108650416">doi:10.1080/14786444108650416</a></li>
+<li>"Why do resistors have a color code?" <i>Hackaday</i>, January 2020. <a href="https://hackaday.com/2020/01/13/why-do-resistors-have-a-color-code">hackaday.com</a></li>
+<li>IEC 60062:2016, <i>Marking codes for resistors and capacitors</i>. International Electrotechnical Commission.</li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>, ch. 2 "Basic Laws" (Ohm's law, power, series and parallel resistors). McGraw-Hill.</li>
+</ol></section>
+</article></div>

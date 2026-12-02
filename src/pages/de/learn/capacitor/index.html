@@ -1,0 +1,178 @@
+<!--
+title: Der Kondensator: Energiespeicher, Bauarten, Formeln und Kennzeichnung · SimvaTech
+description: Ein vollständiges Kapitel über den Kondensator: wie zwei Platten und ein Dielektrikum Energie im elektrischen Feld speichern, Verhalten bei Wechselstrom, die Leidener Flasche, Bauarten, Formeln mit Rechenbeispielen, Sicherheit und Kennzeichnung.
+lang: de
+nav: learn
+css: article
+-->
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="{{ROOT}}de/learn/index.html">Lernen</a> / Basic Electronics / Kapitel 3</div>
+<h1>Der Kondensator</h1>
+<p class="lead">Ein Kondensator kann Energie speichern, sie in einem Augenblick abgeben und, falsch eingesetzt, sogar platzen. Er löst Kamerablitze aus, liefert den Impuls im Defibrillator und hält die Spannung im Smartphone stabil.</p>
+<div class="meta"><span>Basic Electronics · Kapitel 3</span><span>Lesezeit etwa 20 Minuten</span><span>Von Md. Sohel</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>Dieses Kapitel gehört zu <b>Folge 3 der Serie Basic Electronics</b> auf dem Kanal SIMVA7. <a href="https://www.youtube.com/watch?v=a44r9Yj5rSs">„Why Capacitors Can Burst (and How They Store Energy)“ auf YouTube ansehen</a></div></div>
+
+<div class="goals"><h2>In diesem Kapitel lernst du</h2><ul>
+<li>wie ein Kondensator Energie speichert, obwohl keine Elektronen seinen Isolator durchqueren</li>
+<li>warum ein Kondensator Gleichstrom sperrt, Wechselstrom aber durchlässt</li>
+<li>worin sich ein Kondensator von einer Batterie unterscheidet</li>
+<li>woher der Kondensator kommt, von der Leidener Flasche bis zum Superkondensator</li>
+<li>die wichtigsten Bauarten und wann man welche verwendet</li>
+<li>die Formeln für Kapazität, Energie, Strom, Zeitkonstante, Reihe, Parallel und Blindwiderstand</li>
+<li>wie man Kondensatoren ablesen und sicher handhaben kann</li></ul></div>
+
+<nav class="toc" aria-label="Inhalt"><h2>Inhalt</h2><ol>
+<li><a href="#what">Was ein Kondensator ist</a></li><li><a href="#inside">Laden und Entladen</a></li><li><a href="#ac">Kondensatoren und Wechselstrom</a></li>
+<li><a href="#battery">Kondensator oder Batterie?</a></li><li><a href="#history">Geschichte</a></li><li><a href="#types">Bauarten</a></li>
+<li><a href="#formulas">Formeln und Rechenbeispiele</a></li><li><a href="#safety">Grenzwerte und Sicherheit</a></li><li><a href="#codes">Kennzeichnung lesen</a></li>
+<li><a href="#summary">Zusammenfassung und Übungen</a></li><li><a href="#sources">Quellen</a></li></ol></nav>
+
+<h2 id="what">1. Was ein Kondensator ist</h2>
+<p>Ein <b>Kondensator</b> ist ein Bauteil, das elektrische Energie in einem <b>elektrischen Feld</b> speichert. Seine wichtigste Eigenschaft ist die <b>Kapazität</b>, gemessen in Farad (F): die Menge getrennter Ladung, die er pro Volt Spannung aufnimmt. Je nach Größe und Aufbau kann ein Kondensator eine Versorgung glätten, ein Signal filtern, eine Zeitspanne festlegen oder einen kurzen Energiestoß liefern.</p>
+
+<h2 id="inside">2. Laden und Entladen</h2>
+<figure><svg viewBox="0 0 760 270" role="img" aria-label="Plattenkondensator, über einen Widerstand an einer 9-V-Batterie geladen; Elektronen fließen in den äußeren Leitungen, das elektrische Feld liegt zwischen den Platten">
+<g fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 120V40H250M330 40H470V70M470 230V250H120V160"/>
+<path d="M250 40L256 28 268 52 280 28 292 52 304 28 316 52 322 40H330"/>
+<path d="M98 130H142M108 140H132M98 150H142M108 160H132" stroke-width="2.4"/></g>
+<rect x="380" y="70" width="180" height="14" rx="3" fill="#c96b3c"/><rect x="380" y="216" width="180" height="14" rx="3" fill="#3c7ec9"/>
+<rect x="380" y="84" width="180" height="132" fill="var(--panel)"/>
+<g stroke="var(--cu)" stroke-width="1.6" fill="var(--cu)"><path d="M410 92V206M440 92V206M470 92V206M500 92V206M530 92V206" fill="none" stroke-dasharray="5 4"/><path d="M405 200l5 9 5-9zM435 200l5 9 5-9zM465 200l5 9 5-9zM495 200l5 9 5-9zM525 200l5 9 5-9z" stroke="none"/></g>
+<path d="M470 230V250" stroke="var(--ink)" stroke-width="2.6"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink">
+<text x="60" y="150">9 V</text><text x="152" y="128" font-weight="700">+</text><text x="290" y="22" text-anchor="middle">R</text>
+<g font-weight="700" fill="#c96b3c"><text x="392" y="66">+ + + + + + + + +</text></g><g font-weight="700" fill="#3c7ec9"><text x="392" y="246">− − − − − − − − −</text></g>
+<text x="575" y="80">Platte (+Q)</text><text x="575" y="228">Platte (−Q)</text><text x="575" y="148">Dielektrikum</text><text x="575" y="166" class="mut" font-size="13">(Isolator) mit Feld E</text>
+<text x="200" y="270" class="mut" font-size="13">Elektronen fließen nur durch die äußeren Leitungen</text></g>
+</svg><figcaption>Die Ladung bewegt sich durch den äußeren Kreis. Die Platten tragen am Ende gleich große, entgegengesetzte Ladungen, und die Energie steckt im elektrischen Feld dazwischen.</figcaption></figure>
+<p>Der einfachste Kondensator hat zwei leitende <b>Platten</b>, getrennt durch ein <b>Dielektrikum</b>, ein isolierendes Material wie Keramik, Kunststofffolie oder eine Oxidschicht. Anschlüsse verbinden die Platten mit der Schaltung.</p>
+<p>Schließe ihn über einen Widerstand an eine 9-V-Batterie an. Die Batterie bewegt Elektronen durch die äußeren Leitungen: Eine Platte gewinnt Elektronen, die andere verliert genauso viele. Die Platten tragen nun gleich große, entgegengesetzte Ladungen, und im Dielektrikum baut sich ein elektrisches Feld auf. <b>Dieses Feld speichert die Energie.</b></p>
+<div class="note"><span class="lbl">Kernidee</span>In einem idealen Kondensator überquert kein Elektron die isolierende Lücke. Die Ladung wird stattdessen über den äußeren Kreis verschoben.</div>
+<p>Während der Kondensator lädt, steigt seine Spannung und nähert sich der Batteriespannung. Sobald sich die Spannung nicht mehr ändert, nimmt ein idealer Kondensator keinen Strom mehr auf. Trennst du nun die Batterie und schließt einen Verbraucher an, fließt die Ladung über den äußeren Kreis zurück, die Spannung sinkt und die gespeicherte Energie geht in den Verbraucher.</p>
+<p>Daraus folgt direkt eine Regel: <b>Die Spannung an einem Kondensator kann nicht springen.</b> Sie zu ändern erfordert Ladung, und Ladung zu bewegen braucht Zeit, außer der Kreis könnte einen unendlich großen, unendlich kurzen Stromimpuls liefern, den es nur in idealisierten Modellen gibt.</p>
+
+<h2 id="ac">3. Kondensatoren und Wechselstrom</h2>
+<p>Eine Wechselspannung steigt, fällt und kehrt sich ständig um. Der Kondensator folgt, indem er sich immer wieder lädt und entlädt, sodass im äußeren Kreis ständig Strom fließt. Durch das Dielektrikum fließt keine Ladung, doch das sich ändernde elektrische Feld wirkt wie ein Strom: James Clerk Maxwell nannte es den <b>Verschiebungsstrom</b>. Er führte ihn 1861 ein und nutzte ihn 1865 in seiner Theorie des elektromagnetischen Feldes [1].</p>
+<p>Deshalb sagen Ingenieure, Kondensatoren „sperren Gleichstrom und lassen Wechselstrom durch“. Genauer: Nach dem Laden sperrt ein Kondensator Gleichstrom bis auf einen kleinen Leckstrom, und sein Widerstand gegen Wechselstrom, der <b>Blindwiderstand</b>, sinkt mit steigender Frequenz (Abschnitt 7.7).</p>
+
+<h2 id="battery">4. Kondensator oder Batterie?</h2>
+<p>Wenn ein Kondensator Energie speichert, warum nimmt man ihn dann nicht statt einer Batterie? Denk an einen Marathonläufer und einen Sprinter.</p>
+<ul><li><b>Die Batterie ist der Marathonläufer.</b> Sie speichert viel mehr Energie, in chemischer Form, und gibt sie über lange Zeit ab.</li>
+<li><b>Der Kondensator ist der Sprinter.</b> Ein herkömmlicher Kondensator speichert viel weniger Energie, kann sie aber sehr schnell aufnehmen und abgeben. Ein Kamerablitz lädt einen Kondensator einige Sekunden lang und entlädt ihn dann in einem Bruchteil einer Millisekunde.</li></ul>
+<p>Die tatsächliche Leistung hängt vom Bauteil ab: Auch Batterien können große Ströme liefern, und <b>Superkondensatoren</b> liegen zwischen herkömmlichen Kondensatoren und Batterien. Beide Technologien lösen verschiedene Aufgaben und arbeiten oft im selben Gerät zusammen.</p>
+
+<h2 id="history">5. Geschichte</h2>
+<h3>Die Leidener Flasche (1745–1746)</h3>
+<p>Am 11. Oktober 1745 lud Ewald Georg von Kleist, Domdekan in Cammin in Pommern (heute Kamień Pomorski in Polen), eine kleine Arzneiflasche mit einem Nagel im Korken auf und bekam beim Berühren einen kräftigen Schlag [2][3]. In seiner Beschreibung an andere Gelehrte fehlte ein wichtiges Detail, nämlich dass man die Flasche in der Hand halten musste, und nur wenige konnten den Versuch wiederholen. Anfang 1746 machten Pieter van Musschenbroek und sein Kollege Andreas Cunaeus in Leiden in den Niederlanden unabhängig dieselbe Entdeckung und beschrieben sie klar [3]. Das Gerät wurde als <b>Leidener Flasche</b> bekannt, der erste Kondensator.</p>
+<p>Frühe Flaschen nutzten das Wasser innen als einen Leiter, die Hand des Experimentators außen als den anderen und das Glas als Isolator. Spätere Ausführungen waren innen und außen mit Metallfolie beschichtet.</p>
+<h3>Franklins „Batterie“ (1740er-Jahre)</h3>
+<p>Benjamin Franklin untersuchte Leidener Flaschen in Philadelphia, zeigte, dass die Ladung im Glas und nicht im Wasser sitzt, und schaltete mehrere Flaschen zusammen. Die Anordnung nannte er <b>electrical battery</b> und lieh sich dafür das Wort für eine Gruppe von Kanonen [4]. Später ging das Wort auf elektrochemische Zellen über.</p>
+<h3>Faraday und das Dielektrikum (1837)</h3>
+<p>1837 zeigte Michael Faraday, dass das isolierende Material zwischen den Platten bestimmt, wie viel Ladung ein Kondensator aufnimmt. Er maß diese „spezifische induktive Kapazität“, heute relative Permittivität genannt, für Glas, Schellack, Schwefel und andere Stoffe [5]. Die Einheit der Kapazität, das <b>Farad</b>, ist nach ihm benannt.</p>
+<h3>Von der Flasche zum Chip</h3>
+<p>Auf die sperrigen Flaschen folgten Papier-Folien- und Glimmerkondensatoren, dann Elektrolytkondensatoren (Charles Pollak patentierte 1897 einen Aluminium-Elektrolytkondensator [6]), Kunststofffolien- und Keramikkondensatoren. Heute stapelt ein <b>Vielschicht-Keramikkondensator (MLCC)</b> Hunderte dünner leitender und isolierender Schichten in einem Gehäuse, das kleiner ist als ein Reiskorn. Der <b>Superkondensator</b> ging einen anderen Weg: Howard Becker von General Electric patentierte 1957 einen Kondensator mit porösen Kohleelektroden, das erste Doppelschicht-Bauteil [7].</p>
+
+<h2 id="types">6. Bauarten</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>Bauart</th><th>Stärken</th><th>Typischer Einsatz</th><th>Vorsicht</th></tr></thead><tbody>
+<tr><td><b>Keramik (MLCC)</b></td><td>Sehr klein, günstig, hervorragend bei hohen Frequenzen</td><td>Abblocken direkt an Chips, Hochfrequenzfilter</td><td>Manche Typen verlieren Kapazität mit Gleichspannung und Temperatur</td></tr>
+<tr><td><b>Aluminium-Elektrolyt</b></td><td>Hohe Kapazität zu geringen Kosten</td><td>Glätten am Ausgang von Netzteilen</td><td><b>Meist gepolt</b>; begrenzte Lebensdauer bei hoher Temperatur</td></tr>
+<tr><td><b>Folie</b></td><td>Stabil, verlustarm, impulsfest</td><td>Leistungselektronik, Snubber, Audio, Motor-Betriebskondensatoren</td><td>Größer bei gleicher Kapazität</td></tr>
+<tr><td><b>Superkondensator</b></td><td>Sehr hohe Kapazität, schnelles Laden und Entladen, viele Zyklen</td><td>Pufferung, Energierückgewinnung, Spitzenleistung</td><td>Niedrige Spannung pro Zelle (etwa 2,5–3 V)</td></tr>
+</tbody></table></div>
+<p>Superkondensatoren speichern Ladung in einer elektrischen Doppelschicht an der Oberfläche poröser Elektroden; manche nutzen zusätzlich schnelle elektrochemische Reaktionen (Pseudokapazität). Keine Technologie ist für jede Schaltung die beste. Ingenieure wählen nach Spannung, Kapazität, Verlusten, Temperatur und Aufgabe.</p>
+
+<h2 id="formulas">7. Formeln und Rechenbeispiele</h2>
+<h3>7.1 Kapazität</h3>
+<div class="eq"><i>C</i> = <span class="fr"><span><i>Q</i></span><span><i>V</i></span></span><small>C Kapazität (F) · Q Ladung auf einer Platte (C) · V Spannung zwischen den Platten (V)</small></div>
+<p>Mehr Kapazität bedeutet mehr Ladung bei gleicher Spannung.</p>
+
+<h3>7.2 Der Plattenkondensator</h3>
+<div class="eq"><i>C</i> = <i>ε</i><sub>0</sub> <i>ε</i><sub>r</sub> <span class="fr"><span><i>A</i></span><span><i>d</i></span></span><small>ε₀ = 8,854 × 10⁻¹² F/m (elektrische Feldkonstante) · εr relative Permittivität des Dielektrikums · A überlappende Plattenfläche (m²) · d Abstand (m)</small></div>
+<p>Größere Platten, ein dünnerer Abstand und ein Dielektrikum mit höherer Permittivität erhöhen alle die Kapazität. Genau so packt ein MLCC viel Kapazität auf kleinsten Raum: viele Schichten, jede sehr dünn.</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Zwei Platten mit je 1 cm² (10<sup>−4</sup> m²) haben 0,1 mm Abstand und ein Dielektrikum mit ε<sub>r</sub> = 4. <i>C</i> = 8,854 × 10<sup>−12</sup> × 4 × 10<sup>−4</sup> / 10<sup>−4</sup> ≈ <b>35 pF</b>. Ein winziger Wert, deshalb brauchen praktische Kondensatoren große Flächen, dünne Schichten oder besondere Materialien.</div>
+
+<h3>7.3 Gespeicherte Energie</h3>
+<div class="eq"><i>E</i> = ½ <i>C V</i><sup>2</sup><small>E Energie (J)</small></div>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Ein 1000-µF-Kondensator, auf 10 V geladen, speichert <i>E</i> = ½ × 1000 × 10<sup>−6</sup> × 10<sup>2</sup> = <b>0,05 J</b>. Bei 20 V sind es 0,2 J, viermal so viel, weil die Energie mit dem Quadrat der Spannung wächst. Die Spannung muss immer innerhalb der Nennspannung bleiben.</div>
+
+<h3>7.4 Strom und sich ändernde Spannung</h3>
+<div class="eq"><i>i</i> = <i>C</i> <span class="fr"><span>d<i>v</i></span><span>d<i>t</i></span></span><small>i Strom (A) · dv/dt Änderungsgeschwindigkeit der Spannung (V/s)</small></div>
+<p>Eine schnellere Spannungsänderung braucht mehr Strom. Dieser Zusammenhang steht im Zentrum der Leistungselektronik, wo Spannungen in Mikrosekunden schalten.</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Die Spannung an einem 100-nF-Kondensator steigt in 1 µs um 10 V. Der Strom beträgt <i>i</i> = 100 × 10<sup>−9</sup> × 10 / 10<sup>−6</sup> = <b>1 A</b>, nur für diese eine Mikrosekunde.</div>
+
+<h3>7.5 Laden über einen Widerstand: die Zeitkonstante</h3>
+<figure><svg viewBox="0 0 760 240" role="img" aria-label="Kondensatorspannung steigt zur Versorgungsspannung: 63,2 Prozent nach einer Zeitkonstante, 99,3 Prozent nach fünf">
+<line x1="60" y1="200" x2="700" y2="200" stroke="var(--ink)" stroke-width="1.5"/><line x1="60" y1="200" x2="60" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="60" y1="50" x2="700" y2="50" stroke="var(--line)" stroke-dasharray="5 4"/>
+<polyline fill="none" stroke="var(--cu)" stroke-width="3" points="60,200.0 84,172.8 108,150.5 132,132.3 156,117.4 180,105.2 204,95.2 228,87.0 252,80.3 276,74.8 300,70.3 324,66.6 348,63.6 372,61.1 396,59.1 420,57.5 444,56.1 468,55.0 492,54.1 516,53.4 540,52.7 564,52.2 588,51.8 612,51.5 636,51.2 660,51.0"/>
+<g stroke="var(--mute)" stroke-dasharray="3 3"><line x1="180" y1="200" x2="180" y2="105"/><line x1="60" y1="105" x2="180" y2="105"/><line x1="660" y1="200" x2="660" y2="51"/></g>
+<circle cx="180" cy="105.2" r="5" fill="var(--cu)"/><circle cx="660" cy="51" r="5" fill="var(--cu)"/>
+<g font-family="Inter,sans-serif" font-size="13" class="ink"><text x="54" y="54" text-anchor="end">V</text><text x="54" y="109" text-anchor="end">0.632 V</text><text x="54" y="204" text-anchor="end">0</text>
+<text x="180" y="218" text-anchor="middle">τ = RC</text><text x="300" y="218" text-anchor="middle" class="mut">2τ</text><text x="420" y="218" text-anchor="middle" class="mut">3τ</text><text x="540" y="218" text-anchor="middle" class="mut">4τ</text><text x="660" y="218" text-anchor="middle">5τ</text>
+<text x="192" y="126">63.2 %</text><text x="600" y="40">99.3 %</text><text x="700" y="234" text-anchor="end" class="mut">Zeit →</text></g>
+</svg><figcaption>Spannung an einem anfangs leeren Kondensator, der über einen Widerstand geladen wird.</figcaption></figure>
+<div class="eq"><i>τ</i> = <i>R C</i> &nbsp;&nbsp;&nbsp; <i>v</i>(<i>t</i>) = <i>V</i> (1 − e<sup>−<i>t</i>/<i>τ</i></sup>)<small>τ Zeitkonstante (s) · R Widerstand (Ω) · C Kapazität (F)</small></div>
+<p>Nach einer Zeitkonstante erreicht ein anfangs leerer Kondensator etwa <b>63,2 %</b> seiner Endspannung (1 − e<sup>−1</sup>). Nach fünf Zeitkonstanten sind es etwa <b>99,3 %</b>, in der Praxis gilt er dann als voll geladen [8].</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Ein 100-µF-Kondensator wird über 10 kΩ geladen. τ = 10 000 × 100 × 10<sup>−6</sup> = <b>1 s</b>; nach etwa <b>5 s</b> ist er praktisch voll.</div>
+<div class="try"><a class="btn pri" href="{{ROOT}}tools/circuit-simulator/index.html">Ausprobieren: das RC-Beispiel im Schaltungssimulator</a></div>
+
+<h3>7.6 Reihe und Parallel</h3>
+<p>Kondensatoren verhalten sich umgekehrt wie Widerstände. <b>Parallel</b> addieren sich die Kapazitäten, weil die Plattenfläche praktisch wächst:</p>
+<div class="eq"><i>C</i><sub>eq</sub> = <i>C</i><sub>1</sub> + <i>C</i><sub>2</sub> + …</div>
+<p>In <b>Reihe</b> addieren sich die Kehrwerte, der Gesamtwert ist also kleiner als der kleinste Einzelkondensator:</p>
+<div class="eq"><span class="fr"><span>1</span><span><i>C</i><sub>eq</sub></span></span> = <span class="fr"><span>1</span><span><i>C</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>C</i><sub>2</sub></span></span> + …</div>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Zwei 10-µF-Kondensatoren ergeben parallel <b>20 µF</b> und in Reihe <b>5 µF</b>.</div>
+
+<h3>7.7 Kapazitiver Blindwiderstand</h3>
+<div class="eq"><i>X</i><sub>C</sub> = <span class="fr"><span>1</span><span>2π <i>f C</i></span></span><small>X_C Blindwiderstand (Ω) · f Frequenz (Hz)</small></div>
+<p>Mit steigender Frequenz sinkt der Blindwiderstand. Deshalb filtern Kondensatoren hochfrequente Störungen heraus und koppeln Wechselsignale zwischen Stufen, während sie Gleichspannung sperren.</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Ein 100-nF-Kondensator hat bei 50 Hz <i>X</i><sub>C</sub> ≈ <b>31,8 kΩ</b>, bei 50 kHz aber nur ≈ <b>31,8 Ω</b>: tausendmal höhere Frequenz, tausendmal geringerer Widerstand.</div>
+<p>Du musst nicht alle Formeln auf einmal auswendig lernen. Verstehe das physikalische Bild, Platten, Ladung und Feld, und die Gleichungen ergeben sich daraus.</p>
+
+<h2 id="safety">8. Grenzwerte und Sicherheit</h2>
+<p>Die Kapazität ist nur ein Teil der Geschichte. Jeder Kondensator hat auch eine <b>Nennspannung</b>, und diese Grenze ist wichtig.</p>
+<ul><li><b>Polung.</b> Die meisten Aluminium-Elektrolytkondensatoren sind gepolt. Falsch herum angeschlossen oder über ihre Spannungs-, Strom- oder Temperaturgrenzen belastet, können sie sich erhitzen, Gas bilden und Druck aufbauen. Das Sicherheitsventil oben kann sich öffnen, und im schlimmsten Fall platzt der Kondensator. Probiere das nicht als Experiment aus.</li>
+<li><b>Gespeicherte Ladung.</b> Ein Kondensator kann nach dem Abschalten geladen bleiben, manchmal mit gefährlicher Spannung. Entlade ihn ordnungsgemäß, bevor du eine Schaltung berührst.</li>
+<li><b>Reserve.</b> Wähle eine Nennspannung deutlich über der höchsten Spannung, die der Kondensator sehen wird.</li></ul>
+
+<h2 id="codes">9. Kennzeichnung lesen</h2>
+<p><b>Elektrolytkondensatoren</b> tragen ihre Werte meist direkt, zum Beispiel <b>1000 µF 25 V</b>. Bei Aluminium-Elkos markiert ein Streifen, oft mit Minuszeichen, den <b>Minuspol</b>; der Minusanschluss ist meist auch der kürzere.</p>
+<p><b>Keramik- und Folienkondensatoren</b> nutzen oft einen dreistelligen Code in <b>Pikofarad</b> (pF): Die ersten beiden Ziffern sind der Wert, die dritte die Anzahl der Nullen [9].</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Code</th><th>Bedeutung</th><th>Wert</th></tr></thead><tbody>
+<tr><td><b>104</b></td><td>10 + 0000 pF</td><td>100 000 pF = 100 nF = 0,1 µF</td></tr>
+<tr><td><b>103</b></td><td>10 + 000 pF</td><td>10 000 pF = 10 nF</td></tr>
+<tr><td><b>222</b></td><td>22 + 00 pF</td><td>2200 pF = 2.2 nF</td></tr>
+</tbody></table></div>
+<p>Viele winzige SMD-Keramikkondensatoren tragen gar keine Beschriftung; ihr Wert steht nur auf dem Rollenetikett oder in der Schaltungsdokumentation.</p>
+
+<h2 id="summary">10. Zusammenfassung und Übungen</h2>
+<ul>
+<li>Ein Kondensator speichert Energie im elektrischen Feld zwischen zwei durch ein Dielektrikum getrennten Platten; Ladung bewegt sich nur durch den äußeren Kreis.</li>
+<li>Er sperrt Gleichstrom (bis auf Leckstrom) und lässt Wechselstrom umso leichter durch, je höher die Frequenz ist.</li>
+<li>Ein Kondensator ist ein Sprinter, eine Batterie ein Marathonläufer.</li>
+<li>Von der Leidener Flasche 1745 bis zu MLCCs und Superkondensatoren ist das Ziel gleich geblieben: Ladung und Energie beherrschen.</li>
+<li>Wichtige Formeln: <i>C</i> = <i>Q</i>/<i>V</i>, <i>C</i> = <i>ε</i><sub>0</sub><i>ε</i><sub>r</sub><i>A</i>/<i>d</i>, <i>E</i> = ½<i>CV</i><sup>2</sup>, <i>i</i> = <i>C</i> d<i>v</i>/d<i>t</i>, τ = <i>RC</i>, <i>X</i><sub>C</sub> = 1/(2π<i>fC</i>).</li>
+<li>Beachte Polung und Nennspannung und entlade Kondensatoren, bevor du eine Schaltung berührst.</li></ul>
+<h3>Übungsaufgaben</h3>
+<details><summary>1. Ein Kondensator ist mit 1000 µF 25 V beschriftet. Wie viel Energie speichert er bei Nennspannung?</summary><p><i>E</i> = ½ × 1000 × 10<sup>−6</sup> × 25<sup>2</sup> ≈ <b>0,31 J</b>.</p></details>
+<details><summary>2. Welchen Wert hat ein Keramikkondensator mit der Aufschrift 473?</summary><p>47 und drei Nullen = 47 000 pF = <b>47 nF</b>.</p></details>
+<details><summary>3. Ein 4,7-kΩ-Widerstand lädt einen 100-µF-Kondensator. Wie groß ist die Zeitkonstante, und wann ist er ungefähr voll?</summary><p>τ = 4700 × 100 × 10<sup>−6</sup> = <b>0,47 s</b>; etwa 5τ ≈ <b>2,4 s</b>.</p></details>
+<details><summary>4. Zwei 22-µF-Kondensatoren sind in Reihe geschaltet. Wie groß ist die Gesamtkapazität?</summary><p>Die Hälfte eines einzelnen: <b>11 µF</b>.</p></details>
+<details><summary>5. Warum sinkt der Blindwiderstand eines Kondensators mit steigender Frequenz?</summary><p>Bei höherer Frequenz ändert sich die Spannung schneller, also fließt nach <i>i</i> = <i>C</i> d<i>v</i>/d<i>t</i> bei gleicher Spannungsamplitude mehr Strom. Mehr Strom bei gleicher Spannung bedeutet weniger Widerstand: <i>X</i><sub>C</sub> = 1/(2π<i>fC</i>).</p></details>
+<p>Nächstes Kapitel: <b>die Spule</b>: wie eine einfache Drahtwicklung Energie im Magnetfeld speichert, plötzlichen Stromänderungen widersteht und in der Leistungselektronik eine zentrale Rolle spielt.</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">11. Quellen</h2><ol>
+<li>J. C. Maxwell, "A dynamical theory of the electromagnetic field," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 155, pp. 459–512, 1865. <a href="https://doi.org/10.1098/rstl.1865.0008">doi:10.1098/rstl.1865.0008</a>. Displacement current was first introduced in his 1861–1862 paper "On physical lines of force."</li>
+<li>Linda Hall Library, "Scientist of the Day: Ewald Jürgen von Kleist." <a href="https://www.lindahall.org/about/news/scientist-of-the-day/ewald-jurgen-von-kleist/">lindahall.org</a>; J. Sawicki, "Kleist vs. Musschenbroek: a difficult way to truth," <i>Studia Historiae Scientiarum</i>, vol. 17, 2018. <a href="https://doi.org/10.4467/2543702XSHS.18.011.9331">doi:10.4467/2543702XSHS.18.011.9331</a></li>
+<li>J. L. Heilbron, "Kleist, Ewald Georg von," <i>Complete Dictionary of Scientific Biography</i>. <a href="https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/kleist-ewald-georg-von">encyclopedia.com</a></li>
+<li>B. Franklin, <i>Experiments and Observations on Electricity, made at Philadelphia in America</i>, letters to Peter Collinson, London, 1751. <a href="https://founders.archives.gov/documents/Franklin/01-04-02-0039">Founders Online, National Archives</a>; S. J. Schechner, "The Art of Making Leyden Jars and Batteries According to Benjamin Franklin," Harvard University.</li>
+<li>M. Faraday, "Experimental Researches in Electricity. Eleventh Series" (on induction; specific inductive capacity), <i>Philosophical Transactions of the Royal Society of London</i>, vol. 128, pp. 1–40, 1838. Read 21 December 1837. <a href="https://archive.org/details/oninduction00fara">archive.org</a></li>
+<li>J. Ho, T. R. Jow and S. Boggs, "Historical introduction to capacitor technology," <i>IEEE Electrical Insulation Magazine</i>, vol. 26, no. 1, pp. 20–25, 2010. <a href="https://doi.org/10.1109/MEI.2010.5383924">doi:10.1109/MEI.2010.5383924</a></li>
+<li>H. I. Becker, "Low voltage electrolytic capacitor," US Patent 2,800,616, filed 14 April 1954, granted 23 July 1957. <a href="https://patents.google.com/patent/US2800616A">Google Patents</a></li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>. McGraw-Hill, ch. 6 "Capacitors and Inductors" and ch. 7 "First-Order Circuits."</li>
+<li>IEC 60062:2016, <i>Marking codes for resistors and capacitors</i>. International Electrotechnical Commission.</li>
+<li>D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed. Cambridge University Press, ch. 2.5 (capacitors) and ch. 7.3 (displacement current).</li>
+</ol></section>
+</article></div>

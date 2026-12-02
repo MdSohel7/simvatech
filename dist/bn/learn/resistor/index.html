@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রেজিস্টর: ইতিহাস, ভেতরের গঠন, সূত্র ও কালার কোড · SimvaTech</title>
+<meta name="description" content="রেজিস্টর নিয়ে পূর্ণাঙ্গ অধ্যায়: ওহম ও হুইটস্টোন থেকে SMD চিপ, ফিল্ম রেজিস্টরের গঠন, কেন পদার্থ কারেন্টে বাধা দেয়, পাওয়ার রেটিং, ওহমের সূত্র, সমাধান করা উদাহরণ, কালার ব্যান্ড ও SMD কোড।">
+<link rel="canonical" href="https://simvatech.com/bn/learn/resistor/">
+<link rel="alternate" hreflang="en" href="https://simvatech.com/learn/resistor/">
+<link rel="alternate" hreflang="de" href="https://simvatech.com/de/learn/resistor/">
+<link rel="alternate" hreflang="bn" href="https://simvatech.com/bn/learn/resistor/">
+<link rel="alternate" hreflang="x-default" href="https://simvatech.com/learn/resistor/">
+<meta property="og:title" content="রেজিস্টর: ইতিহাস, ভেতরের গঠন, সূত্র ও কালার কোড · SimvaTech">
+<meta property="og:description" content="রেজিস্টর নিয়ে পূর্ণাঙ্গ অধ্যায়: ওহম ও হুইটস্টোন থেকে SMD চিপ, ফিল্ম রেজিস্টরের গঠন, কেন পদার্থ কারেন্টে বাধা দেয়, পাওয়ার রেটিং, ওহমের সূত্র, সমাধান করা উদাহরণ, কালার ব্যান্ড ও SMD কোড।">
+<meta property="og:url" content="https://simvatech.com/bn/learn/resistor/">
+<meta property="og:site_name" content="SimvaTech">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/article.css">
+
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="../../../bn/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c4622d"/><path d="M5 16h5l2-5 3 10 3-10 3 10 2-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simva<b>Tech</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">মেনু</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../../bn/index.html">হোম</a><a href="../../../bn/learn/index.html" aria-current="page">শিখুন</a><a href="../../../bn/tools/index.html">টুলস</a><a href="../../../bn/labs/index.html">ল্যাব</a><a href="../../../bn/about/index.html">পরিচিতি</a></nav>
+<nav class="langs" aria-label="ভাষা"><a href="../../../learn/resistor/index.html" hreflang="en" lang="en" title="English">EN</a><a href="../../../de/learn/resistor/index.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../../../bn/learn/resistor/index.html" hreflang="bn" lang="bn" title="বাংলা" aria-current="true">বাংলা</a></nav>
+</div></header>
+<main>
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="../../../bn/learn/index.html">শিখুন</a> / Basic Electronics / অধ্যায় ২</div>
+<h1>রেজিস্টর</h1>
+<p class="lead">রেজিস্টর ইলেকট্রনিক্সের সবচেয়ে সরল উপাদান, আবার সবচেয়ে বেশি ব্যবহৃতও। এর একমাত্র কাজ কারেন্টে বাধা দেওয়া, আর ঠিক সেটাই একে এত দরকারি করেছে।</p>
+<div class="meta"><span>Basic Electronics · অধ্যায় ২</span><span>পড়তে প্রায় ২০ মিনিট</span><span>লেখক: মো. সোহেল</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>এই অধ্যায়টা SIMVA7 চ্যানেলের <b>Basic Electronics সিরিজের পর্ব ২</b>-এর সাথে। <a href="https://www.youtube.com/watch?v=k6SOTUvZS0s">ইউটিউবে “Without This 2¢ Part, Every Device Would Burn” দেখুন</a></div></div>
+
+<div class="goals"><h2>এই অধ্যায়ে যা শিখবেন</h2><ul>
+<li>রেজিস্টর কারা তৈরি করেছেন, ১৮২৭ সালের ওহমের সূত্র থেকে আজকের চিপ রেজিস্টর পর্যন্ত</li>
+<li>ফিল্ম রেজিস্টর কীভাবে তৈরি হয়, আর কেন কোনো পদার্থ কারেন্টে বাধা দেয়</li>
+<li>রেজিস্ট্যান্স আর পাওয়ার রেটিংয়ের পার্থক্য</li>
+<li>ওহমের সূত্র, পাওয়ার, তাপ, সিরিজ ও প্যারালাল সার্কিট আর তাপমাত্রার সূত্র</li>
+<li>কালার ব্যান্ড আর SMD কোড পড়ার নিয়ম</li></ul></div>
+
+<nav class="toc" aria-label="সূচিপত্র"><h2>সূচিপত্র</h2><ol>
+<li><a href="#why">ইচ্ছে করে কারেন্ট আটকানো কেন?</a></li><li><a href="#history">ইতিহাস</a></li><li><a href="#inside">ফিল্ম রেজিস্টরের ভেতরে</a></li>
+<li><a href="#physics">কেন পদার্থ কারেন্টে বাধা দেয়</a></li><li><a href="#types">সময়ের সাথে রেজিস্টরের প্রকারভেদ</a></li><li><a href="#power">পাওয়ার রেটিং</a></li>
+<li><a href="#formulas">সূত্র ও সমাধান করা উদাহরণ</a></li><li><a href="#codes">কালার ব্যান্ড ও SMD কোড পড়া</a></li><li><a href="#summary">সারসংক্ষেপ ও অনুশীলনী</a></li><li><a href="#sources">উৎস</a></li></ol></nav>
+
+<h2 id="why">১. ইচ্ছে করে কারেন্ট আটকানো কেন?</h2>
+<p>তারে আমরা তামা ব্যবহার করি, কারণ এতে খুব কম ক্ষতিতে কারেন্ট চলে। তাহলে ইঞ্জিনিয়াররা এমন একটা উপাদান কেন বসান, যার কাজই কারেন্টে বাধা দেওয়া? কারণ প্রায় প্রতিটা সার্কিটে নিয়ন্ত্রণ করতে হয় কতটা কারেন্ট চলবে আর ভোল্টেজ কীভাবে ভাগ হবে। রেজিস্টর LED-এর কারেন্ট সীমিত রাখে যাতে সেটা পুড়ে না যায়, ভোল্টেজ ভাগ করে যাতে সেন্সর পড়া যায়, ট্রানজিস্টরের অপারেটিং পয়েন্ট ঠিক করে, আর টোস্টার বা হিটারে বিদ্যুৎ শক্তিকে তাপে রূপান্তর করে। এই নিয়ন্ত্রণ না থাকলে বেশিরভাগ সার্কিট হয় কাজ করত না, নয়তো নিজেই নষ্ট হয়ে যেত।</p>
+
+<h2 id="history">২. ইতিহাস</h2>
+<figure><svg viewBox="0 0 760 170" role="img" aria-label="১৮০০ থেকে ১৯৬১ পর্যন্ত সময়রেখা">
+<line x1="30" y1="80" x2="740" y2="80" stroke="var(--line)" stroke-width="4"/>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<g><circle cx="50" cy="80" r="8" fill="var(--cu)"/><text x="50" y="58" font-weight="700" font-size="15" class="ink">1800</text><text x="50" y="108" font-size="13" class="mut">Volta:</text><text x="50" y="124" font-size="13" class="mut">প্রথম ব্যাটারি</text></g>
+<g><circle cx="170" cy="80" r="8" fill="var(--cu)"/><text x="170" y="58" font-weight="700" font-size="15" class="ink">1827</text><text x="170" y="108" font-size="13" class="mut">Ohm:</text><text x="170" y="124" font-size="13" class="mut">ওহমের সূত্র</text></g>
+<g><circle cx="290" cy="80" r="8" fill="var(--cu)"/><text x="290" y="58" font-weight="700" font-size="15" class="ink">1843</text><text x="290" y="108" font-size="13" class="mut">Wheatstone:</text><text x="290" y="124" font-size="13" class="mut">রিওস্ট্যাট</text></g>
+<g><circle cx="410" cy="80" r="8" fill="var(--cu)"/><text x="410" y="58" font-weight="700" font-size="15" class="ink">1887</text><text x="410" y="108" font-size="13" class="mut">Weston:</text><text x="410" y="124" font-size="13" class="mut">কনস্ট্যান্টান</text></g>
+<g><circle cx="530" cy="80" r="8" fill="var(--cu)"/><text x="530" y="58" font-weight="700" font-size="15" class="ink">1906</text><text x="530" y="108" font-size="13" class="mut">Marsh:</text><text x="530" y="124" font-size="13" class="mut">নাইক্রোম পেটেন্ট</text></g>
+<g><circle cx="650" cy="80" r="8" fill="var(--cu)"/><text x="650" y="58" font-weight="700" font-size="15" class="ink">1959–61</text><text x="650" y="108" font-size="13" class="mut">Boykin:</text><text x="650" y="124" font-size="13" class="mut">প্রিসিশন রেজিস্টর</text></g>
+</g></svg><figcaption>প্রথম ব্যাটারি থেকে কারখানায় তৈরি প্রিসিশন রেজিস্টর পর্যন্ত গুরুত্বপূর্ণ ধাপগুলো।</figcaption></figure>
+
+<h3>স্থির কারেন্ট, কিন্তু কোনো নিয়ম জানা নেই (১৮০০)</h3>
+<p>১৮০০ সালে ইতালীয় পদার্থবিদ আলেসান্দ্রো ভোল্টা তাঁর "পাইল" বর্ণনা করেন, যা প্রথম বৈদ্যুতিক ব্যাটারি [1]। বিজ্ঞানীরা প্রথমবারের মতো পরীক্ষার জন্য স্থির কারেন্ট পেলেন। কিন্তু কেউ তখনো জানতেন না কোন নিয়মে একটা তারে কতটা কারেন্ট চলে, বা কেন কিছু তার অন্যগুলোর চেয়ে অনেক কম কারেন্ট যেতে দেয়।</p>
+
+<h3>গেয়র্গ সাইমন ওহম সূত্রটা খুঁজে পান (১৮২৬–১৮২৭)</h3>
+<p>জার্মান পদার্থবিদ গেয়র্গ সাইমন ওহম প্রথমে ব্যাটারি দিয়ে চেষ্টা করেন, কিন্তু সূক্ষ্ম মাপের জন্য সেগুলোর আউটপুট যথেষ্ট স্থির ছিল না। ১৮২৬ সালে তিনি থার্মোকাপল ব্যবহার শুরু করেন, যা অনেক স্থির ভোল্টেজ দেয়, আর বিভিন্ন দৈর্ঘ্য ও পুরুত্বের তারে কারেন্ট মাপেন [2]। ১৮২৭ সালে তিনি <i>Die galvanische Kette, mathematisch bearbeitet</i> (গ্যালভানিক সার্কিটের গাণিতিক বিশ্লেষণ) বইয়ে পুরো তত্ত্ব প্রকাশ করেন [3]। এর মূল ফলাফল, অর্থাৎ সার্কিটের কারেন্ট ভোল্টেজের সমানুপাতিক আর রেজিস্ট্যান্সের ব্যস্তানুপাতিক, আজ আমরা একেই বলি ওহমের সূত্র। শুরুতে তাঁর কাজকে তেমন গুরুত্ব দেওয়া হয়নি; ১৮৪১ সালে রয়্যাল সোসাইটি তাঁকে কপলি পদক দিয়ে স্বীকৃতি দেয় [2]। ১৮৭২ সালে ব্রিটিশ অ্যাসোসিয়েশনের একটা কমিটি তাঁর সম্মানে রেজিস্ট্যান্সের এককের নাম রাখে <b>ওহম (Ω)</b> [4]।</p>
+
+<h3>তত্ত্ব থেকে উপাদানে</h3>
+<ul>
+<li><b>১৮৪৩, চার্লস হুইটস্টোন (যুক্তরাজ্য)।</b> রয়্যাল সোসাইটিতে তাঁর বেকারিয়ান লেকচারে তিনি রেজিস্ট্যান্স আর কারেন্ট মাপার নতুন যন্ত্র বর্ণনা করেন, যার মধ্যে ছিল <b>রিওস্ট্যাট</b>: একটা সিলিন্ডারে প্যাঁচানো তার, যার কার্যকর দৈর্ঘ্য বদলে রেজিস্ট্যান্স ঠিক করা যায় [5]। একই পেপার অজানা রেজিস্ট্যান্স মাপার ব্রিজ সার্কিটকে পরিচিত করে; এটা প্রথম বর্ণনা করেছিলেন স্যামুয়েল ক্রিস্টি, ১৮৩৩ সালে, আর এখন একে বলা হয় হুইটস্টোন ব্রিজ।</li>
+<li><b>১৮৮৭, এডওয়ার্ড ওয়েস্টন (যুক্তরাষ্ট্র)।</b> ওয়েস্টন তামা-নিকেলের এমন একটা সংকর ধাতু তৈরি করেন, যার রেজিস্ট্যান্স তাপমাত্রায় প্রায় বদলায় না। পরে জার্মানিতে এটা <b>কনস্ট্যান্টান</b> নামে তৈরি হয়, আর আজও প্রিসিশন রেজিস্টর ও স্ট্রেইন গেজে ব্যবহৃত হয় [6]।</li>
+<li><b>১৯০৫–১৯০৬, অ্যালবার্ট এল. মার্শ (যুক্তরাষ্ট্র)।</b> মার্শ দেখান যে নিকেল আর ক্রোমিয়ামের সংকর ধাতু দিয়ে টেকসই, উচ্চ রেজিস্ট্যান্সের তার বানানো যায়, যা লাল-গরম হয়েও টিকে থাকে। ১৯০৫ সালের মার্চে তিনি পেটেন্টের আবেদন করেন, আর ১৯০৬ সালের ফেব্রুয়ারিতে তা মঞ্জুর হয় [7]। পরে <b>নাইক্রোম</b> নামে বিক্রি হওয়া এই ধাতুই টোস্টার, হেয়ার ড্রায়ার আর অনেক পাওয়ার রেজিস্টরের হিটিং তার।</li>
+</ul>
+
+<h3>অটিস বয়কিন আর নির্ভরযোগ্য, সস্তা রেজিস্টর (১৯৫৯–১৯৬১)</h3>
+<p>দ্বিতীয় বিশ্বযুদ্ধের পর সামরিক ইলেকট্রনিক্স, কম্পিউটার আর টেলিভিশনের জন্য প্রচুর সস্তা, নির্ভুল আর স্থিতিশীল রেজিস্টর দরকার হয়। আফ্রিকান-আমেরিকান উদ্ভাবক অটিস ফ্র্যাংক বয়কিন ১৯৫৯ সালে একটা <b>ওয়্যার প্রিসিশন রেজিস্টরের</b> পেটেন্ট পান, যার রেজিস্ট্যান্স নির্দিষ্ট কাজের জন্য নিখুঁতভাবে ঠিক করা যেত [8]। ১৯৬১ সালে তিনি একটা উন্নত রেজিস্টরের পেটেন্ট পান, যা সস্তায় ও সহজে বানানো যেত, আর উচ্চ তাপমাত্রা, চাপ ও তীব্র ত্বরণ সহ্য করতে পারত [9][10]। CTS কর্পোরেশনে কাজের সূত্রে তাঁর রেজিস্টরের নকশা ব্যবহৃত হয় IBM কম্পিউটারে, গাইডেড মিসাইলে, আর উইলসন গ্রেটব্যাচের সাথে CTS-এর কাজের মাধ্যমে শুরুর দিকের ইমপ্ল্যান্টেবল পেসমেকারে [8][11]।</p>
+
+<h2 id="inside">৩. ফিল্ম রেজিস্টরের ভেতরে</h2>
+<p>ব্রেডবোর্ডে যে সাধারণ পা-ওয়ালা রেজিস্টর দেখি, সেটা একটা <b>ফিল্ম রেজিস্টর</b>। কেটে খুললে ভেতরে পাঁচটা অংশ পাবেন।</p>
+<figure><svg viewBox="0 0 760 250" role="img" aria-label="ফিল্ম রেজিস্টরের কাটা ছবি: সিরামিক কোর, স্পাইরাল কাটসহ রেজিস্টিভ ফিল্ম, এন্ড ক্যাপ, লিড আর কোটিং">
+<defs><clipPath id="half"><rect x="0" y="0" width="760" height="125"/></clipPath></defs>
+<line x1="20" y1="125" x2="190" y2="125" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/><line x1="570" y1="125" x2="740" y2="125" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/>
+<rect x="190" y="72" width="380" height="106" rx="40" fill="#d9c7a3" stroke="var(--ink)" stroke-width="2"/>
+<g clip-path="url(#half)"><rect x="190" y="72" width="380" height="106" rx="40" fill="var(--bg)"/>
+<rect x="215" y="88" width="330" height="74" rx="10" fill="#4a4f57"/>
+<rect x="230" y="98" width="300" height="54" rx="6" fill="#efe9dd"/>
+<path d="M240 98l16 54M268 98l16 54M296 98l16 54M324 98l16 54M352 98l16 54M380 98l16 54M408 98l16 54M436 98l16 54M464 98l16 54M492 98l16 54" stroke="#efe9dd" stroke-width="7"/>
+<rect x="190" y="84" width="40" height="82" rx="8" fill="#b8bec6" stroke="var(--ink)" stroke-width="1.5"/><rect x="530" y="84" width="40" height="82" rx="8" fill="#b8bec6" stroke="var(--ink)" stroke-width="1.5"/></g>
+<rect x="190" y="72" width="380" height="106" rx="40" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<g clip-path="url(#half)" transform="translate(0 0)"></g>
+<rect x="300" y="128" width="12" height="50" fill="#8a4b2a"/><rect x="330" y="128" width="12" height="50" fill="#1b1b1b"/><rect x="360" y="128" width="12" height="50" fill="#e27b1f"/><rect x="430" y="128" width="12" height="50" fill="#c9a23a"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink">
+<line x1="380" y1="125" x2="380" y2="215" stroke="var(--cu)" stroke-width="1.5"/><text x="380" y="232" text-anchor="middle">① সিরামিক কোর</text>
+<line x1="300" y1="100" x2="250" y2="30" stroke="var(--cu)" stroke-width="1.5"/><text x="250" y="22" text-anchor="middle">② রেজিস্টিভ ফিল্ম</text>
+<line x1="470" y1="125" x2="520" y2="30" stroke="var(--cu)" stroke-width="1.5"/><text x="540" y="22" text-anchor="middle">③ স্পাইরাল কাট</text>
+<line x1="210" y1="110" x2="110" y2="40" stroke="var(--cu)" stroke-width="1.5"/><text x="90" y="32" text-anchor="middle">④ এন্ড ক্যাপ + লিড</text>
+<line x1="560" y1="170" x2="650" y2="215" stroke="var(--cu)" stroke-width="1.5"/><text x="670" y="232" text-anchor="middle">⑤ কোটিং + ব্যান্ড</text>
+</g></svg><figcaption>ওপরের অর্ধেক কেটে দেখানো: স্পাইরাল কাট ফিল্মকে একটা লম্বা, সরু পথে পরিণত করে।</figcaption></figure>
+<ol>
+<li><b>সিরামিক কোর।</b> মাঝখানে একটা অন্তরক সিরামিক দণ্ড। এটা ফিল্মকে ধরে রাখে আর তাপ বের করে দেয়।</li>
+<li><b>রেজিস্টিভ ফিল্ম।</b> দণ্ডের ওপর কার্বন, ধাতব সংকর বা মেটাল অক্সাইডের পাতলা আস্তরণ। এই অংশটাই আসলে কারেন্টে বাধা দেয়।</li>
+<li><b>স্পাইরাল কাট।</b> লেজার বা কাটিং হুইল দিয়ে ফিল্মে কাটা একটা প্যাঁচানো খাঁজ ফিল্মের নলটাকে লম্বা, সরু, ঘোরানো ফিতায় পরিণত করে। পথ যত লম্বা আর সরু, রেজিস্ট্যান্স তত বেশি; তাই এই কাট দিয়েই রেজিস্টরকে তার নির্দিষ্ট মানে আনা হয়।</li>
+<li><b>এন্ড ক্যাপ ও লিড।</b> দুই প্রান্তে ধাতব ক্যাপ চেপে বসানো হয়, আর তার সাথে টিনের প্রলেপ দেওয়া তারের লিড জোড়া থাকে।</li>
+<li><b>সুরক্ষা কোটিং।</b> পুরো শরীরটা অন্তরক বার্নিশ বা ইপক্সি দিয়ে ঢাকা থাকে, আর তার ওপর মান বোঝানোর কালার ব্যান্ড আঁকা থাকে।</li>
+</ol>
+
+<h2 id="physics">৪. কেন পদার্থ কারেন্টে বাধা দেয়</h2>
+<p>ধাতুর ভেতরে প্রচুর মুক্ত ইলেকট্রন থাকে, যারা কোনো নির্দিষ্ট পরমাণুর সাথে বাঁধা নয়। তামায় প্রতি ঘনমিটারে এদের সংখ্যা প্রায় 8.5 × 10<sup>28</sup> [12]। ভোল্টেজ দিলে এই ইলেকট্রনগুলো তার বরাবর সরতে থাকে। পথে এরা বারবার ক্রিস্টাল ল্যাটিসের কম্পমান পরমাণু আর অশুদ্ধি ও ত্রুটিতে ধাক্কা খেয়ে ছিটকে যায়। প্রতিটা ধাক্কায় বৈদ্যুতিক ক্ষেত্র থেকে পাওয়া শক্তির কিছু অংশ ইলেকট্রন হারায়। এই সহজ চিত্রটা প্রথম দাঁড় করান পল ড্রুডে, ১৯০০ সালে, আর আজও পাঠ্যবইয়ে এখান থেকেই শুরু হয় [12][13]।</p>
+<p>এ থেকে দুটো বিষয় আসে:</p>
+<ul><li><b>কারেন্ট সীমিত হয়।</b> ইলেকট্রন যত বেশি ধাক্কা খায়, একই ভোল্টেজে কারেন্ট তত কম হয়, আর সোর্সের ভোল্টেজের একটা অংশ রেজিস্টরের দুই প্রান্তে <b>ভোল্টেজ ড্রপ</b> হিসেবে দেখা দেয়।</li>
+<li><b>তাপ তৈরি হয়।</b> ধাক্কায় হারানো শক্তি ল্যাটিসকে আরও জোরে কাঁপায়, অর্থাৎ পদার্থটা গরম হয়। একে বলে <b>জুল হিটিং</b>।</li></ul>
+<p>কার্বন, নাইক্রোম বা মেটাল অক্সাইডের মতো পদার্থ তামার চেয়ে অনেক বেশি ইলেকট্রন ছিটকে দেয়, তাই এগুলো দিয়ে রেজিস্টর বানানো হয়। কোনো পদার্থ কতটা বাধা দেয় তা বোঝায় এর <b>রেজিস্টিভিটি ρ</b> (রো), একক ওহম-মিটার (Ω·m)। এক টুকরো পদার্থের রেজিস্ট্যান্স এর আকারের ওপরও নির্ভর করে:</p>
+<div class="eq"><i>R</i> = <i>ρ</i> <span class="fr"><span><i>L</i></span><span><i>A</i></span></span><small>R রেজিস্ট্যান্স (Ω) · ρ রেজিস্টিভিটি (Ω·m) · L পথের দৈর্ঘ্য (m) · A প্রস্থচ্ছেদের ক্ষেত্রফল (m²)</small></div>
+<p>পথ লম্বা হলে রেজিস্ট্যান্স বাড়ে, চওড়া হলে কমে। স্পাইরাল কাট ঠিক এ কারণেই কাজ করে: এটা <i>L</i>-কে অনেক লম্বা আর <i>A</i>-কে অনেক ছোট করে দেয়।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা তামার তার 10 m লম্বা, প্রস্থচ্ছেদ 0.5 mm²। তামার ρ ≈ 1.68 × 10<sup>−8</sup> Ω·m [13]। এর রেজিস্ট্যান্স কত?
+<div class="eq" style="font-size:18px"><i>R</i> = 1.68 × 10<sup>−8</sup> × <span class="fr"><span>10</span><span>0.5 × 10<sup>−6</sup></span></span> = 0.336 Ω</div>
+10 m তারে মাত্র এক-তৃতীয়াংশ ওহম। এ কারণেই তামা তারের জন্য ভালো, কিন্তু রেজিস্টরের জন্য খারাপ।</div>
+
+<h2 id="types">৫. সময়ের সাথে রেজিস্টরের প্রকারভেদ</h2>
+<p>ইলেকট্রনিক্স যখন বড় রেডিও থেকে পকেটের যন্ত্রে এসেছে, রেজিস্টরও সাথে সাথে বদলেছে। নিচের সময়গুলো বোঝায় কোন ধরনটা কখন সবচেয়ে বেশি চলত; বেশিরভাগই আজও তৈরি হয়।</p>
+<div class="tw"><table class="tbl"><thead><tr><th>ধরন</th><th>প্রধান সময়কাল</th><th>কীভাবে তৈরি</th><th>এখনকার সাধারণ ব্যবহার</th></tr></thead><tbody>
+<tr><td><b>ওয়্যারওয়াউন্ড</b></td><td>১৮৪০-এর দশক থেকে</td><td>রেজিস্ট্যান্স তার (যেমন কনস্ট্যান্টান বা নাইক্রোম) সিরামিক কাঠামোয় প্যাঁচানো, প্রায়ই সিমেন্ট বা অ্যালুমিনিয়াম আবরণে</td><td>উচ্চ পাওয়ার, কয়েক ওয়াট থেকে কিলোওয়াট; প্রিসিশন শান্ট</td></tr>
+<tr><td><b>কার্বন কম্পোজিশন</b></td><td>১৯২০–১৯৬০-এর দশক</td><td>কার্বন পাউডার রেজিন বাইন্ডারের সাথে মিশিয়ে শক্ত দণ্ডে চাপ দেওয়া</td><td>কম দেখা যায়; পালস লোড, পুরনো রেডিও মেরামত। টলারেন্স সাধারণত ৫–২০%, আর্দ্রতা শোষে, নয়েজ বেশি</td></tr>
+<tr><td><b>কার্বন ফিল্ম</b></td><td>ব্যাপক ব্যবহার ১৯৬০–১৯৭০-এর দশক</td><td>হাইড্রোকার্বন গ্যাস ভেঙে সিরামিক দণ্ডে কার্বনের আস্তরণ, তারপর স্পাইরাল কাট [14]</td><td>সস্তা সাধারণ ব্যবহার, সাধারণত ৫% টলারেন্স</td></tr>
+<tr><td><b>মেটাল ফিল্ম / মেটাল অক্সাইড</b></td><td>১৯৭০-এর দশক থেকে</td><td>সিরামিকের ওপর ধাতব সংকর বা মেটাল অক্সাইডের পাতলা আস্তরণ, লেজারে স্পাইরাল কাট</td><td>এখনকার স্ট্যান্ডার্ড পা-ওয়ালা রেজিস্টর, সাধারণত ১% টলারেন্স, কম নয়েজ</td></tr>
+<tr><td><b>থিক-ফিল্ম SMD চিপ</b></td><td>১৯৮০-এর দশক থেকে মূলধারায়</td><td>ছোট সিরামিক চিপে রেজিস্টিভ পেস্ট ছাপিয়ে লেজারে মান ঠিক করা; কোনো পা নেই, মেশিন দিয়ে বোর্ডের ওপরে সোল্ডার করা হয়</td><td>প্রায় সব আধুনিক ইলেকট্রনিক্স</td></tr>
+<tr><td><b>থিন-ফিল্ম SMD ও ফয়েল</b></td><td>প্রিসিশন ধরন</td><td>খুব পাতলা স্পাটার করা ধাতব আস্তরণ, বা নকশা করে এচ করা ধাতব ফয়েল (Bulk Metal Foil, চালু ১৯৬২ সালে [15])</td><td>পরিমাপ যন্ত্র ও মহাকাশ শিল্প; ফয়েল রেজিস্টরে টলারেন্স ±0.001% পর্যন্ত [16]</td></tr>
+<tr><td><b>ইন্টিগ্রেটেড রেজিস্টর</b></td><td>চিপের ভেতরে</td><td>ইন্টিগ্রেটেড সার্কিটের অংশ হিসেবে তৈরি ডোপ করা সিলিকন বা পলিসিলিকন অংশ</td><td>প্রসেসর আর অ্যানালগ IC-এর ভেতরে</td></tr>
+</tbody></table></div>
+<p>চিপ রেজিস্টর এখন অবিশ্বাস্য রকম ছোট। প্রচলিত 0402 চিপের মাপ 1.0 × 0.5 mm, 01005 চিপ 0.4 × 0.2 mm, আর সবচেয়ে ছোট স্ট্যান্ডার্ড সাইজ 008004 মাত্র 0.25 × 0.125 mm [17]।</p>
+
+<h2 id="power">৬. পাওয়ার রেটিং</h2>
+<p>দুটো রেজিস্টরই 100 Ω হতে পারে, তবু একটা খুব ছোট আর অন্যটা আঙুলের মতো মোটা। পার্থক্যটা <b>পাওয়ার রেটিংয়ে</b>, একক ওয়াট (W)। রেজিস্ট্যান্স বলে উপাদানটা কতটা জোরে কারেন্টে বাধা দেয়। পাওয়ার রেটিং বলে অতিরিক্ত গরম না হয়ে এটা একটানা কতটা তাপ বের করে দিতে পারে। পা-ওয়ালা রেজিস্টর সাধারণত 1/8 W, 1/4 W, 1/2 W আর 1 W-এর হয়; 1/4 W মেটাল ফিল্ম রেজিস্টর প্রায় 6.5 mm লম্বা, 1/8 W-এরটা প্রায় 3 mm [18]। পাওয়ার রেজিস্টর এর চেয়ে অনেক বেশি পর্যন্ত হয়।</p>
+<div class="note"><span class="lbl">সহজ নিয়ম</span>এমন রেজিস্টর বেছে নিন, যার পাওয়ার রেটিং আসলে খরচ হওয়া পাওয়ারের অন্তত দ্বিগুণ। তাহলে এটা ঠান্ডা থাকে, মান কম সরে, আর বেশিদিন টেকে।</div>
+
+<h2 id="formulas">৭. সূত্র ও সমাধান করা উদাহরণ</h2>
+<h3>৭.১ ওহমের সূত্র</h3>
+<div class="eq"><i>V</i> = <i>I R</i> &nbsp;&nbsp;⇔&nbsp;&nbsp; <i>R</i> = <span class="fr"><span><i>V</i></span><span><i>I</i></span></span><small>V রেজিস্টরের দুই প্রান্তের ভোল্টেজ (V) · I এর মধ্য দিয়ে কারেন্ট (A) · R রেজিস্ট্যান্স (Ω)</small></div>
+
+<h3>৭.২ কারেন্ট সীমিত করার রেজিস্টর বাছাই</h3>
+<figure><svg viewBox="0 0 760 200" role="img" aria-label="সিরিজে 9 V ব্যাটারি, রেজিস্টর R আর একটা লাল LED">
+<g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M130 60H260M340 60H460V80M460 120V140H130V115M130 105V60"/>
+<path d="M260 60L268 45 284 75 300 45 316 75 332 45 340 60"/>
+<path d="M112 105H148M120 115H140"/>
+<path d="M440 80H480L460 120Z" fill="#e0533d"/><path d="M440 120H480"/>
+<path d="M490 88l14-10M498 100l14-10"/></g>
+<g font-family="Inter,sans-serif" font-size="15" class="ink"><text x="60" y="114">9 V</text><text x="300" y="34" text-anchor="middle" font-weight="700">R = ?</text><text x="520" y="105">লাল LED: 2 V, 20 mA</text><text x="300" y="168" text-anchor="middle" class="mut" font-size="14">বাকি 9 − 2 = 7 V রেজিস্টর নিজের ওপর নেয়</text></g>
+</svg><figcaption>রেজিস্টর বাড়তি ভোল্টেজ নিজের ওপর নেয় আর কারেন্ট ঠিক করে দেয়।</figcaption></figure>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা লাল LED-এর লাগে প্রায় 2 V আর 20 mA। এটা চলবে 9 V ব্যাটারি থেকে। কোন রেজিস্টর লাগবে?
+<div class="eq" style="font-size:18px"><i>R</i> = <span class="fr"><span><i>V</i><sub>source</sub> − <i>V</i><sub>LED</sub></span><span><i>I</i></span></span> = <span class="fr"><span>9 V − 2 V</span><span>0.020 A</span></span> = 350 Ω</div>
+350 Ω মানের রেজিস্টর কিনতে পাওয়া যায় না। রেজিস্টর তৈরি হয় নির্দিষ্ট স্ট্যান্ডার্ড মানের সিরিজে (IEC 60063) [19]। প্রচলিত E12 সিরিজের পরের বড় মান <b>390 Ω</b> নিলে কারেন্ট নিরাপদে 20 mA-এর নিচে থাকে:
+<div class="eq" style="font-size:18px"><i>I</i> = <span class="fr"><span>7 V</span><span>390 Ω</span></span> ≈ 17.9 mA</div></div>
+
+<h3>৭.৩ পাওয়ার</h3>
+<div class="eq"><i>P</i> = <i>V I</i> = <i>I</i><sup>2</sup><i>R</i> = <span class="fr"><span><i>V</i><sup>2</sup></span><span><i>R</i></span></span><small>P তাপে রূপান্তরিত পাওয়ার (W)</small></div>
+<div class="ex"><span class="lbl">উদাহরণের পরের অংশ</span>390 Ω রেজিস্টরে পাওয়ার:
+<div class="eq" style="font-size:18px"><i>P</i> = <span class="fr"><span>(7 V)<sup>2</sup></span><span>390 Ω</span></span> ≈ 0.126 W</div>
+1/4 W (0.25 W) রেজিস্টর এর প্রায় দ্বিগুণ পাওয়ার সামলাতে পারে, তাই সহজ নিয়মটা মেনে চলে। ঠিক 350 Ω নিলে পাওয়ার হতো 0.14 W; তার দ্বিগুণ 0.28 W, যা 1/4 W-এর বেশি, তাই তখন 1/2 W রেজিস্টর লাগত।</div>
+
+<h3>৭.৪ তাপশক্তি: জুলের সূত্র</h3>
+<p>জেমস প্রেসকট জুল ১৮৪১ সালে দেখান যে পরিবাহীতে তৈরি তাপ কারেন্টের বর্গ, রেজিস্ট্যান্স আর সময়ের সমানুপাতিক [20]:</p>
+<div class="eq"><i>H</i> = <i>I</i><sup>2</sup><i>R t</i><small>H তাপশক্তি (J) · t সময় (s)</small></div>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>ওপরের LED সার্কিটটা এক ঘণ্টা (3600 s) চলল। রেজিস্টরে তাপ তৈরি হয় <i>H</i> = 0.126 W × 3600 s ≈ <b>452 J</b>।</div>
+
+<h3>৭.৫ সিরিজ ও প্যারালাল</h3>
+<figure><svg viewBox="0 0 760 150" role="img" aria-label="সিরিজে তিনটা আর প্যারালালে দুটো রেজিস্টর">
+<g fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 70H40L46 58 58 82 70 58 82 82 88 70H110L116 58 128 82 140 58 152 82 158 70H180L186 58 198 82 210 58 222 82 228 70H250"/>
+<path d="M440 75H480V40H520L526 28 538 52 550 28 562 52 568 40H610V110H568L562 98 550 122 538 98 526 122 520 110H480V75M610 75H650"/></g>
+<g font-family="Inter,sans-serif" font-size="14" class="ink" text-anchor="middle"><text x="64" y="104">R₁</text><text x="134" y="104">R₂</text><text x="204" y="104">R₃</text><text x="135" y="140" class="mut">সিরিজ: একই কারেন্ট</text><text x="544" y="18">R₁</text><text x="544" y="142">R₂</text><text x="300" y="75" class="mut" text-anchor="start">প্যারালাল: একই ভোল্টেজ →</text></g></svg></figure>
+<p><b>সিরিজে</b> প্রতিটা রেজিস্টর দিয়ে একই কারেন্ট যায়, আর রেজিস্ট্যান্সগুলো যোগ হয়:</p>
+<div class="eq"><i>R</i><sub>eq</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub> + <i>R</i><sub>3</sub> + …</div>
+<p><b>প্যারালালে</b> প্রতিটা রেজিস্টরে একই ভোল্টেজ, আর এদের বিপরীত মানগুলো যোগ হয়। মোট মান সবসময় সবচেয়ে ছোট রেজিস্টরটার চেয়েও কম:</p>
+<div class="eq"><span class="fr"><span>1</span><span><i>R</i><sub>eq</sub></span></span> = <span class="fr"><span>1</span><span><i>R</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>R</i><sub>2</sub></span></span> + … &nbsp;&nbsp; দুটো রেজিস্টর হলে: <i>R</i><sub>eq</sub> = <span class="fr"><span><i>R</i><sub>1</sub><i>R</i><sub>2</sub></span><span><i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></span></span></div>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>100 Ω, 220 Ω আর 330 Ω সিরিজে দিলে হয় 650 Ω। 100 Ω আর 220 Ω প্যারালালে দিলে হয় (100 × 220) / (100 + 220) = <b>68.75 Ω</b>, যা 100 Ω-এর চেয়েও কম।</div>
+
+<h3>৭.৬ তাপমাত্রা</h3>
+<p>তাপমাত্রার সাথে রেজিস্ট্যান্স সামান্য বদলায়। মাঝারি পরিসরে এটা বর্ণনা করে টেম্পারেচার কোএফিশিয়েন্ট <i>α</i>:</p>
+<div class="eq"><i>R</i><sub>T</sub> = <i>R</i><sub>0</sub> [1 + <i>α</i> (<i>T</i> − <i>T</i><sub>0</sub>)]<small>R₀ রেফারেন্স তাপমাত্রা T₀-তে রেজিস্ট্যান্স · α টেম্পারেচার কোএফিশিয়েন্ট (1/K)</small></div>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা 10 kΩ মেটাল ফিল্ম রেজিস্টরের α = 50 ppm/K (প্রতি কেলভিনে 50 × 10<sup>−6</sup>)। এটা 25 °C থেকে 75 °C-এ গরম হলো: <i>R</i> = 10 000 × (1 + 50 × 10<sup>−6</sup> × 50) = <b>10 025 Ω</b>, মাত্র ০.২৫% পরিবর্তন।</div>
+<div class="try"><a class="btn pri" href="../../../tools/ohms-law/index.html">নিজে করে দেখুন: ওহমের সূত্রের ক্যালকুলেটর</a><a class="btn" href="../../../tools/circuit-simulator/index.html">নিজে করে দেখুন: সার্কিট সিমুলেটর</a></div>
+
+<h2 id="codes">৮. কালার ব্যান্ড ও SMD কোড পড়া</h2>
+<p>ছোট গোল উপাদানের গায়ে সংখ্যা ছাপানো কঠিন ছিল, তাই ১৯২০-এর দশকে যুক্তরাষ্ট্রের Radio Manufacturers Association একটা কালার কোড চালু করে; কালার কোডওয়ালা রেজিস্টরসহ প্রথম রেডিও আসে ১৯৩০ সালের দিকে [21]। পরে কোডটা আন্তর্জাতিক মান হয়, আর এখন এটা IEC 60062-এ নির্ধারিত [22]।</p>
+<div class="tw"><table class="tbl"><thead><tr><th>রং</th><th>অঙ্ক</th><th>গুণক</th><th>টলারেন্স</th></tr></thead><tbody>
+<tr><td><span class="sw" style="background:#111"></span>কালো</td><td>0</td><td>× 1</td><td></td></tr>
+<tr><td><span class="sw" style="background:#7b3f1d"></span>বাদামি</td><td>1</td><td>× 10</td><td>± 1 %</td></tr>
+<tr><td><span class="sw" style="background:#d22"></span>লাল</td><td>2</td><td>× 100</td><td>± 2 %</td></tr>
+<tr><td><span class="sw" style="background:#e8801c"></span>কমলা</td><td>3</td><td>× 1 k</td><td></td></tr>
+<tr><td><span class="sw" style="background:#f2d21b"></span>হলুদ</td><td>4</td><td>× 10 k</td><td></td></tr>
+<tr><td><span class="sw" style="background:#2a9a3c"></span>সবুজ</td><td>5</td><td>× 100 k</td><td>± 0.5 %</td></tr>
+<tr><td><span class="sw" style="background:#2856c9"></span>নীল</td><td>6</td><td>× 1 M</td><td>± 0.25 %</td></tr>
+<tr><td><span class="sw" style="background:#7d3fc0"></span>বেগুনি</td><td>7</td><td>× 10 M</td><td>± 0.1 %</td></tr>
+<tr><td><span class="sw" style="background:#888"></span>ধূসর</td><td>8</td><td></td><td>± 0.05 %</td></tr>
+<tr><td><span class="sw" style="background:#fff"></span>সাদা</td><td>9</td><td></td><td></td></tr>
+<tr><td><span class="sw" style="background:#c9a23a"></span>সোনালি</td><td></td><td>× 0.1</td><td>± 5 %</td></tr>
+<tr><td><span class="sw" style="background:#b8bec6"></span>রুপালি</td><td></td><td>× 0.01</td><td>± 10 %</td></tr>
+</tbody></table></div>
+<p><b>৪ ব্যান্ডের</b> রেজিস্টরে ব্যান্ড ১ আর ২ হলো প্রথম দুটো অঙ্ক, ব্যান্ড ৩ গুণক, আর ব্যান্ড ৪ টলারেন্স। ৫ ব্যান্ডের রেজিস্টরে গুণকের আগে তিনটা অঙ্ক থাকে।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>বাদামি, কালো, কমলা, সোনালি → 1, 0, × 1000, ± 5% → <b>10 kΩ ± 5%</b>। আসল মান 9.5 kΩ থেকে 10.5 kΩ-এর মধ্যে যেকোনো কিছু হতে পারে।</div>
+<p><b>SMD চিপ</b> ব্যান্ডের জন্য খুব ছোট, তাই এদের গায়ে সংখ্যা ছাপা থাকে। তিন অঙ্কে প্রথম দুটো মান আর তৃতীয়টা শূন্যের সংখ্যা: <b>103</b> = 10 আর পরে 000 = 10 kΩ। চার অঙ্কে প্রথম তিনটা মান: <b>1002</b> = 100 আর পরে 00 = 10 kΩ। <b>R</b> অক্ষরটা দশমিক বিন্দু বোঝায়: <b>4R7</b> = 4.7 Ω [22]।</p>
+<div class="try"><a class="btn pri" href="../../../tools/resistor-color-code/index.html">নিজে করে দেখুন: রেজিস্টর কালার কোড টুল</a></div>
+
+<h2 id="summary">৯. সারসংক্ষেপ ও অনুশীলনী</h2>
+<ul>
+<li>রেজিস্টর কারেন্ট সীমিত করে, ভোল্টেজ ভাগ করে আর বিদ্যুৎ শক্তিকে তাপে রূপান্তর করে।</li>
+<li>ওহম ১৮২৭ সালে V = IR সূত্র প্রকাশ করেন; হুইটস্টোন, ওয়েস্টন, মার্শ আর বয়কিন রেজিস্ট্যান্সকে বাস্তব, নির্ভরযোগ্য উপাদানে পরিণত করেন।</li>
+<li>পদার্থে ইলেকট্রনের ধাক্কা থেকেই রেজিস্ট্যান্স আসে; পথ লম্বা হলে বাড়ে, প্রস্থচ্ছেদ বড় হলে কমে, R = ρL/A।</li>
+<li>রেজিস্ট্যান্স আর পাওয়ার রেটিং আলাদা জিনিস; আসল পাওয়ারের অন্তত দ্বিগুণ রেটিং বেছে নিন।</li>
+<li>সিরিজে রেজিস্ট্যান্স যোগ হয়; প্যারালালে মোট মান সবচেয়ে ছোটটার চেয়েও কম হয়।</li>
+<li>কালার ব্যান্ড আর SMD কোড মান দেখায় অঙ্ক আর গুণক দিয়ে।</li></ul>
+<h3>অনুশীলনী</h3>
+<details><summary>১. একটা নীল LED-এর 5 V সাপ্লাই থেকে লাগে 3.0 V আর 10 mA। কোন রেজিস্টর লাগবে, আর তাতে কত পাওয়ার খরচ হবে?</summary><p>R = (5 − 3) / 0.010 = <b>200 Ω</b> (E24 সিরিজের স্ট্যান্ডার্ড মান)। P = 2 V × 0.010 A = <b>0.02 W</b>, তাই 1/8 W রেজিস্টরই যথেষ্টর চেয়ে বেশি।</p></details>
+<details><summary>২. একটা রেজিস্টরের ব্যান্ড হলুদ, বেগুনি, লাল, সোনালি। এর মান কত?</summary><p>4, 7, × 100, ± 5% → <b>4.7 kΩ ± 5%</b>।</p></details>
+<details><summary>৩. 1 kΩ, 1/4 W রেজিস্টরের দুই প্রান্তে সর্বোচ্চ কত ভোল্টেজ দেওয়া যায়?</summary><p>P = V²/R থেকে: V = √(P × R) = √(0.25 × 1000) ≈ <b>15.8 V</b>। দ্বিগুণের নিয়ম মানলে প্রায় 11 V-এর নিচে থাকুন।</p></details>
+<details><summary>৪. তিনটা 1 kΩ রেজিস্টর প্যারালালে জোড়া। মোট রেজিস্ট্যান্স কত?</summary><p>1/R = 3 × 1/1000, তাই R = <b>333 Ω</b>।</p></details>
+<details><summary>৫. SMD কোড 472 মানে কী?</summary><p>47 আর পরে দুটো শূন্য = <b>4.7 kΩ</b>।</p></details>
+<p>পরের অধ্যায়: <a href="../../../bn/learn/capacitor/index.html"><b>ক্যাপাসিটর</b></a>: এটা কীভাবে বৈদ্যুতিক ক্ষেত্রে শক্তি জমায়, আর কেন ইলেকট্রোলাইটিক ক্যাপাসিটর কখনো উল্টো লাগানো যায় না।</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">১০. উৎস</h2><ol>
+<li>A. Volta, "On the electricity excited by the mere contact of conducting substances of different kinds," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 90, pp. 403–431, 1800. <a href="https://doi.org/10.1098/rstl.1800.0018">doi:10.1098/rstl.1800.0018</a></li>
+<li>"Ohm, Georg Simon," <i>Neue Deutsche Biographie</i>, vol. 19, 1999. <a href="https://www.deutsche-biographie.de/pnd118736116.html">deutsche-biographie.de</a></li>
+<li>G. S. Ohm, <i>Die galvanische Kette, mathematisch bearbeitet</i>. Berlin: T. H. Riemann, 1827. Digitised copy: <a href="https://library.si.edu/digital-library/book/diegalvanischeke00ohmg">Smithsonian Libraries</a></li>
+<li>IEEE Milestone, "Standardisation of the Ohm, 1861–1867," Engineering and Technology History Wiki. <a href="https://ethw.org/Milestones:Standardisation_of_the_Ohm,_1861-1867">ethw.org</a>; P. Grant and J. Thompson, "Standardization of the Ohm as a Unit of Electrical Resistance, 1861–1867," University of Edinburgh. <a href="https://www.research.ed.ac.uk/en/publications/standardization-of-the-ohm-as-a-unit-of-electrical-resistance-186/">research.ed.ac.uk</a></li>
+<li>C. Wheatstone, "The Bakerian Lecture: An account of several new instruments and processes for determining the constants of a voltaic circuit," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 133, pp. 303–327, 1843. <a href="https://doi.org/10.1098/rstl.1843.0014">doi:10.1098/rstl.1843.0014</a></li>
+<li>Constantan: E. Weston, "Alloy No. 2" (1887). See the history notes on constantan and manganin, <a href="https://en.wikipedia.org/wiki/Constantan">Wikipedia: Constantan</a>.</li>
+<li>A. L. Marsh, "Electric resistance element," US Patent 811,859, filed 15 March 1905, granted 6 February 1906. <a href="https://patents.google.com/patent/US811859A">Google Patents</a></li>
+<li>National Inventors Hall of Fame, "Otis Boykin." <a href="https://www.invent.org/inductees/otis-boykin">invent.org</a></li>
+<li>O. F. Boykin, "Electrical resistor," US Patent 2,972,726, granted 21 February 1961. <a href="https://patents.google.com/patent/US2972726A">Google Patents</a></li>
+<li>"Otis Boykin," <i>Encyclopaedia Britannica</i>. <a href="https://www.britannica.com/biography/Otis-Boykin">britannica.com</a></li>
+<li>S. Chen, "Black History Month: Otis Boykin and the Cold War-Era Resistor," <i>APS News</i>, American Physical Society, February 2022. <a href="https://www.aps.org/apsnews/2022/02/this-month-in-physics-history">aps.org</a></li>
+<li>P. Drude, "Zur Elektronentheorie der Metalle," <i>Annalen der Physik</i>, vol. 306, no. 3, pp. 566–613, 1900. <a href="https://doi.org/10.1002/andp.19003060312">doi:10.1002/andp.19003060312</a>; N. W. Ashcroft and N. D. Mermin, <i>Solid State Physics</i>, ch. 1 (free electron density of copper).</li>
+<li>R. A. Serway and J. W. Jewett, <i>Physics for Scientists and Engineers</i>, chapter "Current and Resistance" (resistivity of copper, Drude model). Cengage.</li>
+<li>Electronics Notes, "Carbon film resistor." <a href="https://www.electronics-notes.com/articles/electronic_components/resistors/carbon-film-resistor.php">electronics-notes.com</a></li>
+<li>Vishay Foil Resistors, <i>Bulk Metal Foil Resistors: Design and Selector Guide</i> (Bulk Metal Foil introduced 1962). <a href="https://www.foilresistors.com/">foilresistors.com</a></li>
+<li>Vishay Foil Resistors, HZ Series datasheet: tolerance ± 0.001 %, TCR ± 0.2 ppm/°C. Document 63120.</li>
+<li>DigiKey, "Standard package sizing for two-terminal SMDs" (JEDEC sizes). <a href="https://forum.digikey.com/t/standard-package-sizing-for-two-terminal-smds/5104">forum.digikey.com</a></li>
+<li>EEPower Resistor Guide, "Resistor sizes and packages." <a href="https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-sizes-and-packages/">eepower.com</a></li>
+<li>IEC 60063:2015, <i>Preferred number series for resistors and capacitors</i>. International Electrotechnical Commission.</li>
+<li>J. P. Joule, "On the heat evolved by metallic conductors of electricity, and in the cells of a battery during electrolysis," <i>Philosophical Magazine</i>, series 3, vol. 19, pp. 260–277, 1841. <a href="https://doi.org/10.1080/14786444108650416">doi:10.1080/14786444108650416</a></li>
+<li>"Why do resistors have a color code?" <i>Hackaday</i>, January 2020. <a href="https://hackaday.com/2020/01/13/why-do-resistors-have-a-color-code">hackaday.com</a></li>
+<li>IEC 60062:2016, <i>Marking codes for resistors and capacitors</i>. International Electrotechnical Commission.</li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>, ch. 2 "Basic Laws" (Ohm's law, power, series and parallel resistors). McGraw-Hill.</li>
+</ol></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div>© 2026 SimvaTech · হাতে-কলমে ইলেকট্রনিক্স ও পাওয়ার ইঞ্জিনিয়ারিং শিখুন</div>
+<nav aria-label="Footer"><a href="../../../bn/about/index.html">পরিচিতি</a><a href="../../../terms/index.html">ব্যবহারের শর্তাবলি</a><a href="../../../datenschutz/index.html">গোপনীয়তা নীতি (Datenschutz)</a><a href="../../../impressum/index.html">আইনি তথ্য (Impressum)</a></nav>
+</div></footer>
+<script>{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}</script>
+
+</body>
+</html>

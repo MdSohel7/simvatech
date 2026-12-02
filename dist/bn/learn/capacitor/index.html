@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ক্যাপাসিটর: কীভাবে শক্তি জমায়, প্রকারভেদ, সূত্র ও কোড · SimvaTech</title>
+<meta name="description" content="ক্যাপাসিটর নিয়ে পূর্ণাঙ্গ অধ্যায়: দুটো প্লেট আর ডাইইলেকট্রিক কীভাবে বৈদ্যুতিক ক্ষেত্রে শক্তি জমায়, এসি-তে আচরণ, লেইডেন জারের গল্প, প্রকারভেদ, সমাধানসহ সূত্র, নিরাপত্তা আর গায়ের লেখা পড়া।">
+<link rel="canonical" href="https://simvatech.com/bn/learn/capacitor/">
+<link rel="alternate" hreflang="en" href="https://simvatech.com/learn/capacitor/">
+<link rel="alternate" hreflang="de" href="https://simvatech.com/de/learn/capacitor/">
+<link rel="alternate" hreflang="bn" href="https://simvatech.com/bn/learn/capacitor/">
+<link rel="alternate" hreflang="x-default" href="https://simvatech.com/learn/capacitor/">
+<meta property="og:title" content="ক্যাপাসিটর: কীভাবে শক্তি জমায়, প্রকারভেদ, সূত্র ও কোড · SimvaTech">
+<meta property="og:description" content="ক্যাপাসিটর নিয়ে পূর্ণাঙ্গ অধ্যায়: দুটো প্লেট আর ডাইইলেকট্রিক কীভাবে বৈদ্যুতিক ক্ষেত্রে শক্তি জমায়, এসি-তে আচরণ, লেইডেন জারের গল্প, প্রকারভেদ, সমাধানসহ সূত্র, নিরাপত্তা আর গায়ের লেখা পড়া।">
+<meta property="og:url" content="https://simvatech.com/bn/learn/capacitor/">
+<meta property="og:site_name" content="SimvaTech">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/article.css">
+
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="../../../bn/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c4622d"/><path d="M5 16h5l2-5 3 10 3-10 3 10 2-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simva<b>Tech</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">মেনু</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../../bn/index.html">হোম</a><a href="../../../bn/learn/index.html" aria-current="page">শিখুন</a><a href="../../../bn/tools/index.html">টুলস</a><a href="../../../bn/labs/index.html">ল্যাব</a><a href="../../../bn/about/index.html">পরিচিতি</a></nav>
+<nav class="langs" aria-label="ভাষা"><a href="../../../learn/capacitor/index.html" hreflang="en" lang="en" title="English">EN</a><a href="../../../de/learn/capacitor/index.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../../../bn/learn/capacitor/index.html" hreflang="bn" lang="bn" title="বাংলা" aria-current="true">বাংলা</a></nav>
+</div></header>
+<main>
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="../../../bn/learn/index.html">শিখুন</a> / Basic Electronics / অধ্যায় ৩</div>
+<h1>ক্যাপাসিটর</h1>
+<p class="lead">ক্যাপাসিটর শক্তি জমাতে পারে, মুহূর্তে তা ছেড়ে দিতে পারে, আর ভুলভাবে ব্যবহার করলে ফেটেও যেতে পারে। এটা ক্যামেরার ফ্ল্যাশ জ্বালায়, ডিফিব্রিলেটরে পালস দেয়, আর স্মার্টফোনের ভেতরে ভোল্টেজ স্থির রাখে।</p>
+<div class="meta"><span>Basic Electronics · অধ্যায় ৩</span><span>পড়তে প্রায় ২০ মিনিট</span><span>লেখক: মো. সোহেল</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>এই অধ্যায়টা SIMVA7 চ্যানেলের <b>Basic Electronics সিরিজের পর্ব ৩</b>-এর সাথে। <a href="https://www.youtube.com/watch?v=a44r9Yj5rSs">ইউটিউবে “Why Capacitors Can Burst (and How They Store Energy)” দেখুন</a></div></div>
+
+<div class="goals"><h2>এই অধ্যায়ে যা শিখবেন</h2><ul>
+<li>কোনো ইলেকট্রন অন্তরক পার না হলেও ক্যাপাসিটর কীভাবে শক্তি জমায়</li>
+<li>কেন ক্যাপাসিটর স্থির ডিসি আটকায় কিন্তু এসি যেতে দেয়</li>
+<li>ক্যাপাসিটর আর ব্যাটারির পার্থক্য কোথায়</li>
+<li>ক্যাপাসিটর কোথা থেকে এল, লেইডেন জার থেকে সুপারক্যাপাসিটর পর্যন্ত</li>
+<li>প্রধান ধরনগুলো আর কখন কোনটা ব্যবহার করবেন</li>
+<li>ক্যাপাসিট্যান্স, শক্তি, কারেন্ট, টাইম কনস্ট্যান্ট, সিরিজ, প্যারালাল আর রিঅ্যাক্ট্যান্সের সূত্র</li>
+<li>ক্যাপাসিটরের গায়ের লেখা পড়া আর নিরাপদে ব্যবহারের নিয়ম</li></ul></div>
+
+<nav class="toc" aria-label="সূচিপত্র"><h2>সূচিপত্র</h2><ol>
+<li><a href="#what">ক্যাপাসিটর কী</a></li><li><a href="#inside">চার্জ আর ডিসচার্জ কীভাবে হয়</a></li><li><a href="#ac">ক্যাপাসিটর ও এসি</a></li>
+<li><a href="#battery">ক্যাপাসিটর না ব্যাটারি?</a></li><li><a href="#history">ইতিহাস</a></li><li><a href="#types">ক্যাপাসিটরের প্রকারভেদ</a></li>
+<li><a href="#formulas">সূত্র ও সমাধান করা উদাহরণ</a></li><li><a href="#safety">রেটিং ও নিরাপত্তা</a></li><li><a href="#codes">গায়ের লেখা পড়া</a></li>
+<li><a href="#summary">সারসংক্ষেপ ও অনুশীলনী</a></li><li><a href="#sources">উৎস</a></li></ol></nav>
+
+<h2 id="what">১. ক্যাপাসিটর কী</h2>
+<p><b>ক্যাপাসিটর</b> এমন একটা উপাদান, যা বিদ্যুৎ শক্তি জমা রাখে একটা <b>বৈদ্যুতিক ক্ষেত্রে</b>। এর সবচেয়ে গুরুত্বপূর্ণ বৈশিষ্ট্য <b>ক্যাপাসিট্যান্স</b>, মাপা হয় ফ্যারাড (F)-এ: প্রতি ভোল্টে এটা কতটা আলাদা করা চার্জ ধরে রাখে। আকার আর গঠন অনুযায়ী ক্যাপাসিটর পাওয়ার সাপ্লাই মসৃণ করতে পারে, সিগন্যাল ফিল্টার করতে পারে, সময়ের ব্যবধান ঠিক করতে পারে, বা অল্প সময়ে একঝলক শক্তি দিতে পারে।</p>
+
+<h2 id="inside">২. চার্জ আর ডিসচার্জ কীভাবে হয়</h2>
+<figure><svg viewBox="0 0 760 270" role="img" aria-label="রেজিস্টরের মাধ্যমে 9 V ব্যাটারি দিয়ে চার্জ হওয়া প্যারালাল-প্লেট ক্যাপাসিটর; ইলেকট্রন চলে বাইরের তারে, বৈদ্যুতিক ক্ষেত্র প্লেটের মাঝে">
+<g fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 120V40H250M330 40H470V70M470 230V250H120V160"/>
+<path d="M250 40L256 28 268 52 280 28 292 52 304 28 316 52 322 40H330"/>
+<path d="M98 130H142M108 140H132M98 150H142M108 160H132" stroke-width="2.4"/></g>
+<rect x="380" y="70" width="180" height="14" rx="3" fill="#c96b3c"/><rect x="380" y="216" width="180" height="14" rx="3" fill="#3c7ec9"/>
+<rect x="380" y="84" width="180" height="132" fill="var(--panel)"/>
+<g stroke="var(--cu)" stroke-width="1.6" fill="var(--cu)"><path d="M410 92V206M440 92V206M470 92V206M500 92V206M530 92V206" fill="none" stroke-dasharray="5 4"/><path d="M405 200l5 9 5-9zM435 200l5 9 5-9zM465 200l5 9 5-9zM495 200l5 9 5-9zM525 200l5 9 5-9z" stroke="none"/></g>
+<path d="M470 230V250" stroke="var(--ink)" stroke-width="2.6"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink">
+<text x="60" y="150">9 V</text><text x="152" y="128" font-weight="700">+</text><text x="290" y="22" text-anchor="middle">R</text>
+<g font-weight="700" fill="#c96b3c"><text x="392" y="66">+ + + + + + + + +</text></g><g font-weight="700" fill="#3c7ec9"><text x="392" y="246">− − − − − − − − −</text></g>
+<text x="575" y="80">প্লেট (+Q)</text><text x="575" y="228">প্লেট (−Q)</text><text x="575" y="148">ডাইইলেকট্রিক</text><text x="575" y="166" class="mut" font-size="13">(অন্তরক), ভেতরে ক্ষেত্র E</text>
+<text x="200" y="270" class="mut" font-size="13">ইলেকট্রন চলে শুধু বাইরের তার দিয়ে</text></g>
+</svg><figcaption>চার্জ বাইরের সার্কিট ঘুরে চলে। শেষে প্লেট দুটোতে সমান ও বিপরীত চার্জ জমে, আর শক্তি থাকে এদের মাঝের বৈদ্যুতিক ক্ষেত্রে।</figcaption></figure>
+<p>সবচেয়ে সাধারণ ক্যাপাসিটরে থাকে দুটো পরিবাহী <b>প্লেট</b>, মাঝে একটা <b>ডাইইলেকট্রিক</b>, অর্থাৎ সিরামিক, প্লাস্টিক ফিল্ম বা অক্সাইড স্তরের মতো অন্তরক পদার্থ। টার্মিনাল দিয়ে প্লেটগুলো সার্কিটে যুক্ত হয়।</p>
+<p>একটা রেজিস্টরের মাধ্যমে এটাকে 9 V ব্যাটারিতে লাগান। ব্যাটারি বাইরের তার দিয়ে ইলেকট্রন সরায়: একটা প্লেট ইলেকট্রন পায়, অন্যটা ঠিক ততগুলো হারায়। এখন প্লেট দুটোতে সমান ও বিপরীত চার্জ, আর ডাইইলেকট্রিকের মধ্যে একটা বৈদ্যুতিক ক্ষেত্র তৈরি হয়। <b>এই ক্ষেত্রেই শক্তি জমা থাকে।</b></p>
+<div class="note"><span class="lbl">মূল কথা</span>আদর্শ ক্যাপাসিটরে কোনো ইলেকট্রন অন্তরকের ফাঁক পার হয় না। চার্জ সরে বাইরের সার্কিট দিয়ে।</div>
+<p>ক্যাপাসিটর চার্জ হতে থাকলে এর ভোল্টেজ বাড়ে আর ব্যাটারির ভোল্টেজের কাছে পৌঁছায়। ভোল্টেজ বদলানো থামলে আদর্শ ক্যাপাসিটর আর কোনো স্থির কারেন্ট নেয় না। এখন ব্যাটারি খুলে একটা লোড লাগালে চার্জ বাইরের সার্কিট দিয়ে ফিরে যায়, ভোল্টেজ কমে, আর জমানো শক্তি লোডে যায়।</p>
+<p>এ থেকে সরাসরি একটা নিয়ম আসে: <b>ক্যাপাসিটরের ভোল্টেজ মুহূর্তে লাফ দিয়ে বদলাতে পারে না</b>। বদলাতে চার্জ লাগে, আর চার্জ সরাতে সময় লাগে; ব্যতিক্রম শুধু অসীম বড় আর অসীম ছোট সময়ের কারেন্ট পালস, যা কেবল আদর্শ মডেলেই আছে।</p>
+
+<h2 id="ac">৩. ক্যাপাসিটর ও এসি</h2>
+<p>এসি ভোল্টেজ অনবরত বাড়ে, কমে আর দিক বদলায়। ক্যাপাসিটরও বারবার চার্জ-ডিসচার্জ হয়ে তাল মেলায়, ফলে বাইরের সার্কিটে কারেন্ট চলতেই থাকে। ডাইইলেকট্রিকের ভেতর দিয়ে কোনো চার্জ যায় না, কিন্তু পরিবর্তনশীল বৈদ্যুতিক ক্ষেত্র কারেন্টের মতো আচরণ করে: জেমস ক্লার্ক ম্যাক্সওয়েল একে বলেছিলেন <b>ডিসপ্লেসমেন্ট কারেন্ট</b>। তিনি এটা চালু করেন ১৮৬১ সালে, আর ১৮৬৫ সালে তাঁর তড়িৎচুম্বকীয় ক্ষেত্রের তত্ত্বে ব্যবহার করেন [1]।</p>
+<p>এ কারণেই ইঞ্জিনিয়াররা বলেন ক্যাপাসিটর "ডিসি আটকায়, এসি যেতে দেয়"। আরও সঠিকভাবে: চার্জ হওয়ার পর ক্যাপাসিটর সামান্য লিকেজ ছাড়া স্থির ডিসি আটকায়, আর এসি-র প্রতি এর বাধা, অর্থাৎ <b>রিঅ্যাক্ট্যান্স</b>, ফ্রিকোয়েন্সি বাড়লে কমে (অংশ ৭.৭)।</p>
+
+<h2 id="battery">৪. ক্যাপাসিটর না ব্যাটারি?</h2>
+<p>ক্যাপাসিটর যদি শক্তি জমায়, তাহলে ব্যাটারির বদলে এটাই কেন ব্যবহার করি না? একজন ম্যারাথন দৌড়বিদ আর একজন স্প্রিন্টারের কথা ভাবুন।</p>
+<ul><li><b>ব্যাটারি হলো ম্যারাথন দৌড়বিদ।</b> এটা রাসায়নিক আকারে অনেক বেশি শক্তি জমায়, আর লম্বা সময় ধরে সরবরাহ করে।</li>
+<li><b>ক্যাপাসিটর হলো স্প্রিন্টার।</b> সাধারণ ক্যাপাসিটর অনেক কম শক্তি জমায়, কিন্তু খুব দ্রুত নিতে আর দিতে পারে। ক্যামেরার ফ্ল্যাশ কয়েক সেকেন্ড ধরে একটা ক্যাপাসিটর চার্জ করে, তারপর এক মিলিসেকেন্ডেরও কম সময়ে খালি করে দেয়।</li></ul>
+<p>বাস্তবে পারফরম্যান্স নির্ভর করে উপাদানের ওপর: ব্যাটারিও বড় কারেন্ট দিতে পারে, আর <b>সুপারক্যাপাসিটর</b> সাধারণ ক্যাপাসিটর আর ব্যাটারির মাঝামাঝি। দুটো প্রযুক্তি আলাদা সমস্যার সমাধান করে, আর প্রায়ই একই যন্ত্রে একসাথে কাজ করে।</p>
+
+<h2 id="history">৫. ইতিহাস</h2>
+<h3>লেইডেন জার (১৭৪৫–১৭৪৬)</h3>
+<p>১৭৪৫ সালের ১১ অক্টোবর পোমেরানিয়ার কামিনের (এখন পোল্যান্ডের কামিয়েন পোমোরস্কি) ক্যাথেড্রালের ডিন এভাল্ড গেয়র্গ ফন ক্লাইস্ট ছিপিতে পেরেক গাঁথা একটা ছোট ওষুধের বোতল চার্জ করেন, আর ছুঁতেই জোরালো শক খান [2][3]। অন্য বিজ্ঞানীদের কাছে তাঁর বর্ণনায় একটা জরুরি তথ্য বাদ পড়েছিল, বোতলটা হাতে ধরে রাখতে হয়, তাই খুব কম জনই পরীক্ষাটা আবার করতে পেরেছিলেন। ১৭৪৬ সালের শুরুতে নেদারল্যান্ডসের লেইডেনে পিটার ফান মুসেনব্রুক আর তাঁর সহকর্মী আন্দ্রেয়াস কুনেউস আলাদাভাবে একই আবিষ্কার করেন এবং পরিষ্কারভাবে বর্ণনা করেন [3]। যন্ত্রটা পরিচিত হয় <b>লেইডেন জার</b> নামে, এটাই প্রথম ক্যাপাসিটর।</p>
+<p>শুরুর জারগুলোতে ভেতরের পানি ছিল একটা পরিবাহী, বাইরে পরীক্ষকের হাত ছিল অন্যটা, আর কাচ ছিল অন্তরক। পরের নকশাগুলোতে ভেতরে-বাইরে ধাতব পাতের আস্তরণ দেওয়া হয়।</p>
+<h3>ফ্র্যাংকলিনের "ব্যাটারি" (১৭৪০-এর দশক)</h3>
+<p>বেঞ্জামিন ফ্র্যাংকলিন ফিলাডেলফিয়ায় লেইডেন জার নিয়ে গবেষণা করেন, দেখান যে চার্জ পানিতে নয়, কাচে থাকে, আর কয়েকটা জার একসাথে জুড়ে দেন। এই ব্যবস্থার নাম দেন <b>electrical battery</b>, শব্দটা নেন একসারি কামানের নাম থেকে [4]। পরে শব্দটা ইলেকট্রোকেমিক্যাল সেলের জন্য ব্যবহার হতে থাকে।</p>
+<h3>ফ্যারাডে ও ডাইইলেকট্রিক (১৮৩৭)</h3>
+<p>১৮৩৭ সালে মাইকেল ফ্যারাডে দেখান যে প্লেটের মাঝের অন্তরক পদার্থ ঠিক করে ক্যাপাসিটর কতটা চার্জ ধরবে। কাচ, শেল্যাক, সালফার আর অন্যান্য পদার্থের জন্য তিনি এই "স্পেসিফিক ইনডাকটিভ ক্যাপাসিটি" মাপেন, যাকে আজ বলি রিলেটিভ পারমিটিভিটি [5]। ক্যাপাসিট্যান্সের একক <b>ফ্যারাড</b> তাঁর নামে।</p>
+<h3>জার থেকে চিপে</h3>
+<p>ভারী জারের জায়গায় এল কাগজ-ফয়েল আর মাইকা ক্যাপাসিটর, তারপর ইলেকট্রোলাইটিক ক্যাপাসিটর (চার্লস পোলাক ১৮৯৭ সালে অ্যালুমিনিয়াম ইলেকট্রোলাইটিক ক্যাপাসিটরের পেটেন্ট পান [6]), প্লাস্টিক ফিল্ম আর সিরামিক ক্যাপাসিটর। এখন একটা <b>মাল্টিলেয়ার সিরামিক ক্যাপাসিটর (MLCC)</b> চালের দানার চেয়েও ছোট প্যাকেজে শত শত পাতলা পরিবাহী আর অন্তরক স্তর সাজিয়ে রাখে। <b>সুপারক্যাপাসিটর</b> এসেছে অন্য পথে: জেনারেল ইলেকট্রিকের হাওয়ার্ড বেকার ১৯৫৭ সালে ছিদ্রযুক্ত কার্বন ইলেকট্রোডের একটা ক্যাপাসিটরের পেটেন্ট পান, যা প্রথম ডাবল-লেয়ার ডিভাইস [7]।</p>
+
+<h2 id="types">৬. ক্যাপাসিটরের প্রকারভেদ</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>ধরন</th><th>শক্তির দিক</th><th>সাধারণ ব্যবহার</th><th>সাবধানতা</th></tr></thead><tbody>
+<tr><td><b>সিরামিক (MLCC)</b></td><td>খুব ছোট, সস্তা, উচ্চ ফ্রিকোয়েন্সিতে চমৎকার</td><td>চিপের পাশে ডিকাপলিং, হাই-ফ্রিকোয়েন্সি ফিল্টার</td><td>কিছু ধরনের ক্যাপাসিট্যান্স ডিসি ভোল্টেজ আর তাপমাত্রায় কমে যায়</td></tr>
+<tr><td><b>অ্যালুমিনিয়াম ইলেকট্রোলাইটিক</b></td><td>কম খরচে বেশি ক্যাপাসিট্যান্স</td><td>পাওয়ার সাপ্লাইয়ের আউটপুট মসৃণ করা</td><td><b>বেশিরভাগেরই পোলারিটি আছে</b>; উচ্চ তাপমাত্রায় আয়ু কম</td></tr>
+<tr><td><b>ফিল্ম</b></td><td>স্থিতিশীল, কম লস, পালস ভালো সামলায়</td><td>পাওয়ার ইলেকট্রনিক্স, স্নাবার, অডিও, মোটর-রান ক্যাপাসিটর</td><td>একই ক্যাপাসিট্যান্সে আকারে বড়</td></tr>
+<tr><td><b>সুপারক্যাপাসিটর</b></td><td>অনেক বেশি ক্যাপাসিট্যান্স, দ্রুত চার্জ-ডিসচার্জ, দীর্ঘ সাইকেল আয়ু</td><td>ব্যাকআপ পাওয়ার, শক্তি পুনরুদ্ধার, পিক পাওয়ার</td><td>প্রতি সেলে ভোল্টেজ কম (প্রায় 2.5–3 V)</td></tr>
+</tbody></table></div>
+<p>সুপারক্যাপাসিটর চার্জ জমায় ছিদ্রযুক্ত ইলেকট্রোডের পৃষ্ঠে একটা বৈদ্যুতিক ডাবল লেয়ারে; কিছু ধরনে দ্রুত ইলেকট্রোকেমিক্যাল বিক্রিয়াও কাজে লাগে (সিউডোক্যাপাসিট্যান্স)। কোনো একটা প্রযুক্তি সব সার্কিটের জন্য সেরা নয়। ইঞ্জিনিয়াররা বাছাই করেন ভোল্টেজ, ক্যাপাসিট্যান্স, লস, তাপমাত্রা আর কাজের ধরন দেখে।</p>
+
+<h2 id="formulas">৭. সূত্র ও সমাধান করা উদাহরণ</h2>
+<h3>৭.১ ক্যাপাসিট্যান্স</h3>
+<div class="eq"><i>C</i> = <span class="fr"><span><i>Q</i></span><span><i>V</i></span></span><small>C ক্যাপাসিট্যান্স (F) · Q এক প্লেটের চার্জ (C) · V প্লেট দুটোর মধ্যে ভোল্টেজ (V)</small></div>
+<p>ক্যাপাসিট্যান্স বেশি মানে একই ভোল্টেজে বেশি চার্জ।</p>
+
+<h3>৭.২ প্যারালাল-প্লেট ক্যাপাসিটর</h3>
+<div class="eq"><i>C</i> = <i>ε</i><sub>0</sub> <i>ε</i><sub>r</sub> <span class="fr"><span><i>A</i></span><span><i>d</i></span></span><small>ε₀ = 8.854 × 10⁻¹² F/m (শূন্যস্থানের পারমিটিভিটি) · εr ডাইইলেকট্রিকের রিলেটিভ পারমিটিভিটি · A প্লেটের মুখোমুখি ক্ষেত্রফল (m²) · d দূরত্ব (m)</small></div>
+<p>বড় প্লেট, কম দূরত্ব আর বেশি পারমিটিভিটির ডাইইলেকট্রিক, সবই ক্যাপাসিট্যান্স বাড়ায়। MLCC ঠিক এভাবেই ছোট্ট জায়গায় অনেক ক্যাপাসিট্যান্স ভরে: অনেকগুলো স্তর, প্রতিটা খুব পাতলা।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>দুটো 1 cm² (10<sup>−4</sup> m²) প্লেট 0.1 mm দূরে, মাঝে ε<sub>r</sub> = 4 ডাইইলেকট্রিক। <i>C</i> = 8.854 × 10<sup>−12</sup> × 4 × 10<sup>−4</sup> / 10<sup>−4</sup> ≈ <b>35 pF</b>। খুবই ছোট মান, তাই বাস্তব ক্যাপাসিটরে লাগে বড় ক্ষেত্রফল, পাতলা স্তর বা বিশেষ পদার্থ।</div>
+
+<h3>৭.৩ জমা শক্তি</h3>
+<div class="eq"><i>E</i> = ½ <i>C V</i><sup>2</sup><small>E শক্তি (J)</small></div>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>10 V-এ চার্জ করা 1000 µF ক্যাপাসিটর জমায় <i>E</i> = ½ × 1000 × 10<sup>−6</sup> × 10<sup>2</sup> = <b>0.05 J</b>। 20 V-এ জমায় 0.2 J, চার গুণ, কারণ শক্তি ভোল্টেজের বর্গের সাথে বাড়ে। ভোল্টেজ সবসময় ক্যাপাসিটরের রেটিংয়ের মধ্যে রাখতে হবে।</div>
+
+<h3>৭.৪ কারেন্ট ও পরিবর্তনশীল ভোল্টেজ</h3>
+<div class="eq"><i>i</i> = <i>C</i> <span class="fr"><span>d<i>v</i></span><span>d<i>t</i></span></span><small>i কারেন্ট (A) · dv/dt ভোল্টেজ বদলানোর হার (V/s)</small></div>
+<p>ভোল্টেজ যত দ্রুত বদলায়, তত বেশি কারেন্ট লাগে। পাওয়ার ইলেকট্রনিক্সে, যেখানে ভোল্টেজ মাইক্রোসেকেন্ডে সুইচ হয়, এই সম্পর্কটাই কেন্দ্রে।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা 100 nF ক্যাপাসিটরের ভোল্টেজ 1 µs-এ 10 V বাড়ল। কারেন্ট <i>i</i> = 100 × 10<sup>−9</sup> × 10 / 10<sup>−6</sup> = <b>1 A</b>, শুধু ওই এক মাইক্রোসেকেন্ডের জন্য।</div>
+
+<h3>৭.৫ রেজিস্টরের মাধ্যমে চার্জ: টাইম কনস্ট্যান্ট</h3>
+<figure><svg viewBox="0 0 760 240" role="img" aria-label="ক্যাপাসিটরের ভোল্টেজ সাপ্লাই ভোল্টেজের দিকে বাড়ছে: এক টাইম কনস্ট্যান্টে ৬৩.২ শতাংশ, পাঁচটায় ৯৯.৩ শতাংশ">
+<line x1="60" y1="200" x2="700" y2="200" stroke="var(--ink)" stroke-width="1.5"/><line x1="60" y1="200" x2="60" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="60" y1="50" x2="700" y2="50" stroke="var(--line)" stroke-dasharray="5 4"/>
+<polyline fill="none" stroke="var(--cu)" stroke-width="3" points="60,200.0 84,172.8 108,150.5 132,132.3 156,117.4 180,105.2 204,95.2 228,87.0 252,80.3 276,74.8 300,70.3 324,66.6 348,63.6 372,61.1 396,59.1 420,57.5 444,56.1 468,55.0 492,54.1 516,53.4 540,52.7 564,52.2 588,51.8 612,51.5 636,51.2 660,51.0"/>
+<g stroke="var(--mute)" stroke-dasharray="3 3"><line x1="180" y1="200" x2="180" y2="105"/><line x1="60" y1="105" x2="180" y2="105"/><line x1="660" y1="200" x2="660" y2="51"/></g>
+<circle cx="180" cy="105.2" r="5" fill="var(--cu)"/><circle cx="660" cy="51" r="5" fill="var(--cu)"/>
+<g font-family="Inter,sans-serif" font-size="13" class="ink"><text x="54" y="54" text-anchor="end">V</text><text x="54" y="109" text-anchor="end">0.632 V</text><text x="54" y="204" text-anchor="end">0</text>
+<text x="180" y="218" text-anchor="middle">τ = RC</text><text x="300" y="218" text-anchor="middle" class="mut">2τ</text><text x="420" y="218" text-anchor="middle" class="mut">3τ</text><text x="540" y="218" text-anchor="middle" class="mut">4τ</text><text x="660" y="218" text-anchor="middle">5τ</text>
+<text x="192" y="126">63.2 %</text><text x="600" y="40">99.3 %</text><text x="700" y="234" text-anchor="end" class="mut">সময় →</text></g>
+</svg><figcaption>রেজিস্টরের মাধ্যমে চার্জ হওয়া শুরুতে খালি ক্যাপাসিটরের ভোল্টেজ।</figcaption></figure>
+<div class="eq"><i>τ</i> = <i>R C</i> &nbsp;&nbsp;&nbsp; <i>v</i>(<i>t</i>) = <i>V</i> (1 − e<sup>−<i>t</i>/<i>τ</i></sup>)<small>τ টাইম কনস্ট্যান্ট (s) · R রেজিস্ট্যান্স (Ω) · C ক্যাপাসিট্যান্স (F)</small></div>
+<p>এক টাইম কনস্ট্যান্ট পরে শুরুতে খালি ক্যাপাসিটর তার চূড়ান্ত ভোল্টেজের প্রায় <b>৬৩.২%</b>-এ পৌঁছায় (1 − e<sup>−1</sup>)। পাঁচ টাইম কনস্ট্যান্ট পরে পৌঁছায় প্রায় <b>৯৯.৩%</b>-এ, আর বাস্তবে তখন একে পুরো চার্জড ধরা হয় [8]।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা 100 µF ক্যাপাসিটর 10 kΩ দিয়ে চার্জ হচ্ছে। τ = 10 000 × 100 × 10<sup>−6</sup> = <b>1 s</b>; প্রায় <b>5 s</b> পরে এটা কার্যত পুরো ভরে যায়।</div>
+<div class="try"><a class="btn pri" href="../../../tools/circuit-simulator/index.html">নিজে করে দেখুন: সার্কিট সিমুলেটরে RC উদাহরণ</a></div>
+
+<h3>৭.৬ সিরিজ ও প্যারালাল</h3>
+<p>ক্যাপাসিটর রেজিস্টরের উল্টোভাবে যুক্ত হয়। <b>প্যারালালে</b> ক্যাপাসিট্যান্স যোগ হয়, কারণ কার্যত প্লেটের ক্ষেত্রফল বাড়ে:</p>
+<div class="eq"><i>C</i><sub>eq</sub> = <i>C</i><sub>1</sub> + <i>C</i><sub>2</sub> + …</div>
+<p><b>সিরিজে</b> বিপরীত মানগুলো যোগ হয়, তাই মোট মান সবচেয়ে ছোট ক্যাপাসিটরটার চেয়েও কম:</p>
+<div class="eq"><span class="fr"><span>1</span><span><i>C</i><sub>eq</sub></span></span> = <span class="fr"><span>1</span><span><i>C</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>C</i><sub>2</sub></span></span> + …</div>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>দুটো 10 µF ক্যাপাসিটর প্যারালালে দেয় <b>20 µF</b>, আর সিরিজে <b>5 µF</b>।</div>
+
+<h3>৭.৭ ক্যাপাসিটিভ রিঅ্যাক্ট্যান্স</h3>
+<div class="eq"><i>X</i><sub>C</sub> = <span class="fr"><span>1</span><span>2π <i>f C</i></span></span><small>X_C রিঅ্যাক্ট্যান্স (Ω) · f ফ্রিকোয়েন্সি (Hz)</small></div>
+<p>ফ্রিকোয়েন্সি বাড়লে রিঅ্যাক্ট্যান্স কমে। এ কারণেই উচ্চ ফ্রিকোয়েন্সির নয়েজ ছেঁকে ফেলতে, আর ডিসি আটকে রেখে এক ধাপ থেকে আরেক ধাপে এসি সিগন্যাল পাঠাতে ক্যাপাসিটর ব্যবহার হয়।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা 100 nF ক্যাপাসিটরের <i>X</i><sub>C</sub> 50 Hz-এ ≈ <b>31.8 kΩ</b>, কিন্তু 50 kHz-এ মাত্র ≈ <b>31.8 Ω</b>: হাজার গুণ বেশি ফ্রিকোয়েন্সি, হাজার গুণ কম বাধা।</div>
+<p>সব সূত্র একবারে মুখস্থ করার দরকার নেই। ভৌত চিত্রটা বুঝুন, প্লেট, চার্জ আর ক্ষেত্র, তাহলে সমীকরণগুলো নিজে থেকেই অর্থবহ হয়ে উঠবে।</p>
+
+<h2 id="safety">৮. রেটিং ও নিরাপত্তা</h2>
+<p>ক্যাপাসিট্যান্স গল্পের একটা অংশ মাত্র। প্রতিটা ক্যাপাসিটরের একটা <b>ভোল্টেজ রেটিংও</b> থাকে, আর সেই সীমা গুরুত্বপূর্ণ।</p>
+<ul><li><b>পোলারিটি।</b> বেশিরভাগ অ্যালুমিনিয়াম ইলেকট্রোলাইটিক ক্যাপাসিটরের পোলারিটি আছে। উল্টো লাগালে, বা ভোল্টেজ, কারেন্ট বা তাপমাত্রার সীমা ছাড়ালে এগুলো গরম হয়, গ্যাস তৈরি হয়, ভেতরে চাপ বাড়ে। ওপরের সেফটি ভেন্ট খুলে যেতে পারে, আর গুরুতর ক্ষেত্রে ক্যাপাসিটর ফেটে যেতে পারে। এটা পরীক্ষা হিসেবে করে দেখবেন না।</li>
+<li><b>জমে থাকা চার্জ।</b> পাওয়ার বন্ধ করার পরও ক্যাপাসিটরে চার্জ থেকে যেতে পারে, কখনো বিপজ্জনক ভোল্টেজে। সার্কিট ছোঁয়ার আগে সঠিক নিয়মে ডিসচার্জ করুন।</li>
+<li><b>মার্জিন।</b> ক্যাপাসিটর যত সর্বোচ্চ ভোল্টেজ পাবে, তার চেয়ে যথেষ্ট বেশি ভোল্টেজ রেটিং বেছে নিন।</li></ul>
+
+<h2 id="codes">৯. গায়ের লেখা পড়া</h2>
+<p><b>ইলেকট্রোলাইটিক ক্যাপাসিটরের</b> গায়ে সাধারণত মান সরাসরি লেখা থাকে, যেমন <b>1000 µF 25 V</b>। অ্যালুমিনিয়াম ইলেকট্রোলাইটিকে একটা দাগ, প্রায়ই মাইনাস চিহ্নসহ, <b>নেগেটিভ</b> টার্মিনাল বোঝায়; নেগেটিভ পা-টাও সাধারণত ছোট।</p>
+<p><b>সিরামিক আর ফিল্ম ক্যাপাসিটরে</b> প্রায়ই <b>পিকোফ্যারাডে</b> (pF) তিন অঙ্কের কোড থাকে: প্রথম দুটো অঙ্ক মান, তৃতীয়টা শূন্যের সংখ্যা [9]।</p>
+<div class="tw"><table class="tbl"><thead><tr><th>কোড</th><th>অর্থ</th><th>মান</th></tr></thead><tbody>
+<tr><td><b>104</b></td><td>10 + 0000 pF</td><td>100 000 pF = 100 nF = 0.1 µF</td></tr>
+<tr><td><b>103</b></td><td>10 + 000 pF</td><td>10 000 pF = 10 nF</td></tr>
+<tr><td><b>222</b></td><td>22 + 00 pF</td><td>2200 pF = 2.2 nF</td></tr>
+</tbody></table></div>
+<p>অনেক ছোট সারফেস-মাউন্ট সিরামিক ক্যাপাসিটরের গায়ে কিছুই লেখা থাকে না; এদের মান থাকে শুধু রিলের লেবেলে বা সার্কিটের ডকুমেন্টে।</p>
+
+<h2 id="summary">১০. সারসংক্ষেপ ও অনুশীলনী</h2>
+<ul>
+<li>ক্যাপাসিটর ডাইইলেকট্রিক দিয়ে আলাদা দুটো প্লেটের মাঝের বৈদ্যুতিক ক্ষেত্রে শক্তি জমায়; চার্জ চলে শুধু বাইরের সার্কিট দিয়ে।</li>
+<li>এটা স্থির ডিসি আটকায় (লিকেজ ছাড়া), আর ফ্রিকোয়েন্সি যত বাড়ে এসি তত সহজে যেতে দেয়।</li>
+<li>ক্যাপাসিটর স্প্রিন্টার, ব্যাটারি ম্যারাথন দৌড়বিদ।</li>
+<li>১৭৪৫ সালের লেইডেন জার থেকে MLCC আর সুপারক্যাপাসিটর পর্যন্ত লক্ষ্য একই: চার্জ আর শক্তি নিয়ন্ত্রণ করা।</li>
+<li>মূল সূত্র: <i>C</i> = <i>Q</i>/<i>V</i>, <i>C</i> = <i>ε</i><sub>0</sub><i>ε</i><sub>r</sub><i>A</i>/<i>d</i>, <i>E</i> = ½<i>CV</i><sup>2</sup>, <i>i</i> = <i>C</i> d<i>v</i>/d<i>t</i>, τ = <i>RC</i>, <i>X</i><sub>C</sub> = 1/(2π<i>fC</i>).</li>
+<li>পোলারিটি আর ভোল্টেজ রেটিং মেনে চলুন, আর সার্কিট ছোঁয়ার আগে ক্যাপাসিটর ডিসচার্জ করুন।</li></ul>
+<h3>অনুশীলনী</h3>
+<details><summary>১. একটা ক্যাপাসিটরের গায়ে লেখা 1000 µF 25 V। রেটেড ভোল্টেজে এটা কত শক্তি ধরে?</summary><p><i>E</i> = ½ × 1000 × 10<sup>−6</sup> × 25<sup>2</sup> ≈ <b>0.31 J</b>।</p></details>
+<details><summary>২. গায়ে 473 লেখা সিরামিক ক্যাপাসিটরের মান কত?</summary><p>47 আর পরে তিনটা শূন্য = 47 000 pF = <b>47 nF</b>।</p></details>
+<details><summary>৩. একটা 4.7 kΩ রেজিস্টর একটা 100 µF ক্যাপাসিটর চার্জ করছে। টাইম কনস্ট্যান্ট কত, আর মোটামুটি কখন পুরো চার্জ হবে?</summary><p>τ = 4700 × 100 × 10<sup>−6</sup> = <b>0.47 s</b>; প্রায় 5τ ≈ <b>2.4 s</b>।</p></details>
+<details><summary>৪. দুটো 22 µF ক্যাপাসিটর সিরিজে জোড়া। মোট কত?</summary><p>একটার অর্ধেক: <b>11 µF</b>।</p></details>
+<details><summary>৫. ফ্রিকোয়েন্সি বাড়লে ক্যাপাসিটরের রিঅ্যাক্ট্যান্স কমে কেন?</summary><p>বেশি ফ্রিকোয়েন্সিতে ভোল্টেজ দ্রুত বদলায়, তাই <i>i</i> = <i>C</i> d<i>v</i>/d<i>t</i> অনুযায়ী একই ভোল্টেজ অ্যাম্প্লিটিউডে বেশি কারেন্ট চলে। একই ভোল্টেজে বেশি কারেন্ট মানে কম বাধা: <i>X</i><sub>C</sub> = 1/(2π<i>fC</i>)।</p></details>
+<p>পরের অধ্যায়: <b>ইন্ডাক্টর</b>: একটা সাধারণ তারের কয়েল কীভাবে চৌম্বক ক্ষেত্রে শক্তি জমায়, কারেন্টের হঠাৎ পরিবর্তনে বাধা দেয়, আর পাওয়ার ইলেকট্রনিক্সে গুরুত্বপূর্ণ ভূমিকা রাখে।</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">১১. উৎস</h2><ol>
+<li>J. C. Maxwell, "A dynamical theory of the electromagnetic field," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 155, pp. 459–512, 1865. <a href="https://doi.org/10.1098/rstl.1865.0008">doi:10.1098/rstl.1865.0008</a>. Displacement current was first introduced in his 1861–1862 paper "On physical lines of force."</li>
+<li>Linda Hall Library, "Scientist of the Day: Ewald Jürgen von Kleist." <a href="https://www.lindahall.org/about/news/scientist-of-the-day/ewald-jurgen-von-kleist/">lindahall.org</a>; J. Sawicki, "Kleist vs. Musschenbroek: a difficult way to truth," <i>Studia Historiae Scientiarum</i>, vol. 17, 2018. <a href="https://doi.org/10.4467/2543702XSHS.18.011.9331">doi:10.4467/2543702XSHS.18.011.9331</a></li>
+<li>J. L. Heilbron, "Kleist, Ewald Georg von," <i>Complete Dictionary of Scientific Biography</i>. <a href="https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/kleist-ewald-georg-von">encyclopedia.com</a></li>
+<li>B. Franklin, <i>Experiments and Observations on Electricity, made at Philadelphia in America</i>, letters to Peter Collinson, London, 1751. <a href="https://founders.archives.gov/documents/Franklin/01-04-02-0039">Founders Online, National Archives</a>; S. J. Schechner, "The Art of Making Leyden Jars and Batteries According to Benjamin Franklin," Harvard University.</li>
+<li>M. Faraday, "Experimental Researches in Electricity. Eleventh Series" (on induction; specific inductive capacity), <i>Philosophical Transactions of the Royal Society of London</i>, vol. 128, pp. 1–40, 1838. Read 21 December 1837. <a href="https://archive.org/details/oninduction00fara">archive.org</a></li>
+<li>J. Ho, T. R. Jow and S. Boggs, "Historical introduction to capacitor technology," <i>IEEE Electrical Insulation Magazine</i>, vol. 26, no. 1, pp. 20–25, 2010. <a href="https://doi.org/10.1109/MEI.2010.5383924">doi:10.1109/MEI.2010.5383924</a></li>
+<li>H. I. Becker, "Low voltage electrolytic capacitor," US Patent 2,800,616, filed 14 April 1954, granted 23 July 1957. <a href="https://patents.google.com/patent/US2800616A">Google Patents</a></li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>. McGraw-Hill, ch. 6 "Capacitors and Inductors" and ch. 7 "First-Order Circuits."</li>
+<li>IEC 60062:2016, <i>Marking codes for resistors and capacitors</i>. International Electrotechnical Commission.</li>
+<li>D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed. Cambridge University Press, ch. 2.5 (capacitors) and ch. 7.3 (displacement current).</li>
+</ol></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div>© 2026 SimvaTech · হাতে-কলমে ইলেকট্রনিক্স ও পাওয়ার ইঞ্জিনিয়ারিং শিখুন</div>
+<nav aria-label="Footer"><a href="../../../bn/about/index.html">পরিচিতি</a><a href="../../../terms/index.html">ব্যবহারের শর্তাবলি</a><a href="../../../datenschutz/index.html">গোপনীয়তা নীতি (Datenschutz)</a><a href="../../../impressum/index.html">আইনি তথ্য (Impressum)</a></nav>
+</div></footer>
+<script>{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}</script>
+
+</body>
+</html>
