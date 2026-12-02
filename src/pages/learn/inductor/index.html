@@ -1,0 +1,206 @@
+<!--
+title: The Inductor: Self-Induction, Formulas, Types and Codes · SimvaTech
+description: A complete chapter on the inductor: why a coil opposes changes in current, where the switch-off spark comes from, inductor versus capacitor, history from Oersted to Henry, types, six formula groups with worked examples, safety and how to read inductor markings.
+nav: learn
+css: article
+-->
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="{{ROOT}}learn/index.html">Learn</a> / Basic Electronics / Chapter 4</div>
+<h1>The inductor</h1>
+<p class="lead">A car battery gives only 12 volts, yet with the help of a coil the ignition system makes a spark of thousands of volts. Coils also work inside laptop chargers, wireless chargers and smartphones. How can a simple coil of copper wire do all this?</p>
+<div class="meta"><span>Basic Electronics · Chapter 4</span><span>About 20 minutes to read</span><span>By Md. Sohel</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>This chapter goes with <b>Episode 4 of the Basic Electronics series</b> on the SIMVA7 channel. <a href="https://www.youtube.com/watch?v=0HUvWC8w450">Watch “How a Simple Coil Turns 12 V Into Thousands of Volts” on YouTube</a></div></div>
+
+<div class="goals"><h2>In this chapter you will learn</h2><ul>
+<li>what an inductor is and what is inside it</li>
+<li>why a coil opposes changes in current, and where the switch-off spark comes from</li>
+<li>how an inductor mirrors the capacitor</li>
+<li>how the inductor was discovered, from Oersted's compass to the unit henry</li>
+<li>the main inductor types and where each is used</li>
+<li>six formula groups with worked examples</li>
+<li>how to use inductors safely and read their markings</li></ul></div>
+
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol>
+<li><a href="#what">What an inductor is</a></li><li><a href="#inside">Inside the coil: switching on and off</a></li><li><a href="#ac">Inductors and AC</a></li>
+<li><a href="#twins">Inductor and capacitor: mirror twins</a></li><li><a href="#history">History</a></li><li><a href="#types">Types of inductors</a></li>
+<li><a href="#formulas">Formulas and worked examples</a></li><li><a href="#uses">Where inductors work</a></li><li><a href="#safety">Ratings and safety</a></li>
+<li><a href="#codes">Reading inductor markings</a></li><li><a href="#summary">Summary and practice</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+
+<h2 id="what">1. What an inductor is</h2>
+<p>An <b>inductor</b> is a component that stores energy in a <b>magnetic field</b> when current flows through it. In its simplest form it is insulated wire wound into a coil, and its circuit symbol is a row of small loops.</p>
+<p>Its key property is <b>inductance</b>, written <i>L</i> and measured in henries (H). Practical values are often in millihenries (mH) and microhenries (µH).</p>
+<div class="note"><span class="lbl">Electrical inertia</span>Think of a heavy flywheel: it is hard to start and hard to stop. An inductor behaves the same way for electric current. It does not oppose current itself, it opposes <b>changes</b> in current.</div>
+
+<h2 id="inside">2. Inside the coil: switching on and off</h2>
+<p>An inductor has three main parts:</p>
+<ul><li><b>A coil of copper wire</b>, coated with a thin insulating layer of enamel so that neighbouring turns do not touch electrically.</li>
+<li><b>A core</b> inside the coil. It can be air, or a magnetic material such as ferrite or iron. A magnetic core concentrates the field and gives much more inductance for the same coil.</li>
+<li><b>Two terminals</b> that connect it to the circuit.</li></ul>
+<figure><svg viewBox="0 0 760 260" role="img" aria-label="12 V battery, resistor, switch and inductor in series, with a flyback diode across the inductor">
+<g fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 105V40H220M300 40H360M420 40H560V70M560 200V225H120V150"/>
+<path d="M220 40L228 26 244 54 260 26 276 54 292 26 300 40"/>
+<path d="M360 40L414 18"/><path d="M98 112H142M108 122H132M98 132H142M108 142H132"/>
+<path d="M560 70C584 70 584 96 560 96C584 96 584 122 560 122C584 122 584 148 560 148C584 148 584 174 560 174C584 174 584 200 560 200"/>
+<path d="M560 60H650V105M650 165V210H560" stroke="var(--sch)"/></g>
+<circle cx="360" cy="40" r="4" fill="var(--ink)"/><circle cx="420" cy="40" r="4" fill="var(--ink)"/>
+<path d="M630 160L650 115 670 160Z" fill="var(--sch)" stroke="var(--sch)" stroke-width="2" stroke-linejoin="round"/><path d="M630 115H670" stroke="var(--sch)" stroke-width="2.6"/><path d="M650 105V115M650 160V165" stroke="var(--sch)" stroke-width="2.6"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink">
+<text x="40" y="132">12 V</text><text x="152" y="108" font-weight="700">+</text><text x="260" y="78" text-anchor="middle">R</text><text x="390" y="70" text-anchor="middle">switch</text>
+<text x="520" y="140" text-anchor="end">L</text><text x="684" y="140" fill="var(--sch)">flyback</text><text x="684" y="158" fill="var(--sch)">diode</text>
+<text x="330" y="252" text-anchor="middle" class="mut" font-size="13">cathode (bar) towards +: blocks in normal operation, conducts only after the switch opens</text></g>
+</svg><figcaption>An inductor switched from a 12 V battery. The blue flyback diode is the protection discussed in section 9.</figcaption></figure>
+
+<h3>Switching on</h3>
+<p>Close the switch. Current starts to flow and builds a magnetic field around the turns. This growing field passes through the coil's own turns, and a <b>changing</b> magnetic field induces a voltage. This is <b>self-induction</b>. By Lenz's law the induced voltage pushes against the change that caused it, so the current cannot jump. It rises smoothly instead [1][3][4].</p>
+<p>After a while the current stops changing. The field is steady, the induced voltage disappears and an ideal inductor behaves like a plain wire. The energy now sits in the magnetic field. A real coil still has some copper resistance, so a small voltage drop and some heat remain.</p>
+
+<h3>Switching off: where the spark comes from</h3>
+<p>Now open the switch. The current tries to drop to zero instantly, but the field still holds energy. As it collapses, the coil produces a voltage that tries to keep the current flowing in the same direction. If the current has no other path, this voltage can become very high and jump across the opening switch contacts as an arc or spark.</p>
+<div class="note"><span class="lbl">Key rule</span>The current through an ideal inductor cannot change instantly. The spark is the coil refusing a sudden change in current, and releasing the energy stored in its magnetic field.</div>
+
+<h2 id="ac">3. Inductors and AC</h2>
+<p>A direct current settles to a constant value, after which an ideal inductor offers no opposition. An alternating current never stops changing, so the inductor opposes it all the time. The higher the frequency, the faster the current changes and the stronger the opposition. This opposition is the <b>inductive reactance</b> (section 7.6). So inductors pass steady DC easily but resist AC more and more as the frequency rises, within the frequency range the coil is designed for.</p>
+
+<h2 id="twins">4. Inductor and capacitor: mirror twins</h2>
+<div class="tw"><table class="tbl"><thead><tr><th></th><th>Capacitor (<a href="{{ROOT}}learn/capacitor/index.html">Chapter 3</a>)</th><th>Inductor</th></tr></thead><tbody>
+<tr><td><b>Stores energy in</b></td><td>an electric field</td><td>a magnetic field</td></tr>
+<tr><td><b>Resists sudden changes in</b></td><td>voltage</td><td>current</td></tr>
+<tr><td><b>With steady DC (ideal)</b></td><td>acts like an open circuit</td><td>acts like a wire</td></tr>
+<tr><td><b>As frequency rises</b></td><td>reactance falls</td><td>reactance rises</td></tr>
+<tr><td><b>Energy</b></td><td>½ <i>C V</i><sup>2</sup></td><td>½ <i>L I</i><sup>2</sup></td></tr>
+</tbody></table></div>
+<p>Opposites make a good team. Connected together, a capacitor and an inductor swap energy back and forth between the electric and magnetic field at one particular frequency, the <b>resonant frequency</b>. That is how a radio tunes to one station, and the same pair forms the filters that clean the output of power supplies.</p>
+
+<h2 id="history">5. History</h2>
+<figure><svg viewBox="0 0 760 170" role="img" aria-label="Timeline from 1820 to around 1900">
+<line x1="30" y1="80" x2="740" y2="80" stroke="var(--line)" stroke-width="4"/>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<g><circle cx="60" cy="80" r="8" fill="var(--cu)"/><text x="60" y="58" font-weight="700" font-size="15" class="ink">1820</text><text x="60" y="108" font-size="13" class="mut">Oersted:</text><text x="60" y="124" font-size="13" class="mut">current moves</text><text x="60" y="140" font-size="13" class="mut">a compass</text></g>
+<g><circle cx="190" cy="80" r="8" fill="var(--cu)"/><text x="190" y="58" font-weight="700" font-size="15" class="ink">1831</text><text x="190" y="108" font-size="13" class="mut">Faraday:</text><text x="190" y="124" font-size="13" class="mut">induction</text></g>
+<g><circle cx="310" cy="80" r="8" fill="var(--cu)"/><text x="310" y="58" font-weight="700" font-size="15" class="ink">1832</text><text x="310" y="108" font-size="13" class="mut">Henry:</text><text x="310" y="124" font-size="13" class="mut">self-induction</text></g>
+<g><circle cx="430" cy="80" r="8" fill="var(--cu)"/><text x="430" y="58" font-weight="700" font-size="15" class="ink">1834</text><text x="430" y="108" font-size="13" class="mut">Lenz:</text><text x="430" y="124" font-size="13" class="mut">direction rule</text></g>
+<g><circle cx="550" cy="80" r="8" fill="var(--cu)"/><text x="550" y="58" font-weight="700" font-size="15" class="ink">1880s</text><text x="550" y="108" font-size="13" class="mut">Heaviside:</text><text x="550" y="124" font-size="13" class="mut">"inductance"</text></g>
+<g><circle cx="680" cy="80" r="8" fill="var(--cu)"/><text x="680" y="58" font-weight="700" font-size="15" class="ink">1893</text><text x="680" y="108" font-size="13" class="mut">unit named</text><text x="680" y="124" font-size="13" class="mut">the henry</text></g>
+</g></svg><figcaption>From a twitching compass needle to a unit of measurement.</figcaption></figure>
+<h3>Electricity makes magnetism (1820)</h3>
+<p>In 1820 in Copenhagen, the Danish physicist Hans Christian Oersted noticed that an electric current made a nearby compass needle move. He announced the discovery on 21 July 1820 in a four-page Latin pamphlet, <i>Experimenta circa effectum conflictus electrici in acum magneticam</i> [5]. Electricity and magnetism were linked.</p>
+<h3>Magnetism makes electricity (1831)</h3>
+<p>Could magnetism create electricity? On 29 August 1831 in London, Michael Faraday wound two separate coils on an iron ring. When he switched the current in one coil on or off, a brief current appeared in the other. A steady magnetic field did nothing; only a <b>changing</b> field produced a current. This is <b>electromagnetic induction</b>, published in 1832 [6].</p>
+<h3>A coil acts on itself (1832) and the direction rule (1834)</h3>
+<p>In July 1832 the American physicist Joseph Henry published that a long coiled wire gives a much stronger spark when the circuit is broken than a straight wire of the same length: the coil was acting on itself [7][8]. This <b>self-induction</b> is the heart of every inductor. In 1834 Heinrich Friedrich Emil Lenz gave the rule for the direction: an induced current always opposes the change that produces it [4].</p>
+<h3>A name and a unit</h3>
+<p>In the mid-1880s Oliver Heaviside, writing in the journal <i>The Electrician</i>, coined the word <b>inductance</b>, together with "impedance" [9]. In August 1893 the International Electrical Congress in Chicago named the unit of inductance the <b>henry</b>, after Joseph Henry; it was the only one of the eight units adopted there that was named after an American [10].</p>
+<h3>From telephone lines to smartphones</h3>
+<p>Heaviside had predicted that adding inductance to long lines would reduce distortion. Around 1900, George Campbell at AT&amp;T and Michael Pupin at Columbia University put this into practice with <b>loading coils</b> placed at intervals along telephone lines, letting voices travel much farther; Campbell built the first loaded test line in 1899, and Pupin's patent won priority [11][12]. Later, ferrite cores made inductors smaller and suitable for higher frequencies. Today tiny inductors sit right beside the chips inside phones and laptops.</p>
+
+<h2 id="types">6. Types of inductors</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>Type</th><th>How it is built</th><th>Typical use</th></tr></thead><tbody>
+<tr><td><b>Air core</b></td><td>Coil without a magnetic core; small inductance, but no core losses and no core saturation</td><td>Radio and other high-frequency circuits</td></tr>
+<tr><td><b>Ferrite core</b></td><td>Coil on ferrite, a ceramic magnetic material</td><td>Switching power supplies</td></tr>
+<tr><td><b>Toroid</b></td><td>Coil on a ring-shaped core that keeps most of the field inside the ring</td><td>Power supplies, filters, low stray field</td></tr>
+<tr><td><b>Ferrite bead</b></td><td>A ferrite sleeve or chip around a conductor</td><td>Suppressing high-frequency noise on cables and supply lines</td></tr>
+<tr><td><b>Iron core (choke)</b></td><td>Coil on stacked, insulated iron sheets for large inductance</td><td>50 or 60 Hz mains power, e.g. lamp ballasts and filters</td></tr>
+<tr><td><b>SMD power inductor</b></td><td>Small, often shielded block soldered on the board surface</td><td>Next to processors in phones and laptops, inside the converters that step voltage down</td></tr>
+<tr><td><b>Variable inductor</b></td><td>Coil with an adjustable core that can be screwed in or out</td><td>Tuning circuits</td></tr>
+</tbody></table></div>
+<p>Two coils that share one magnetic field form a <b>transformer</b>, covered in the Basic Electricity series. Engineers choose an inductor by inductance, current rating, resistance, frequency range, size and heat, while setting the number of turns, the core material and the coil dimensions.</p>
+
+<h2 id="formulas">7. Formulas and worked examples</h2>
+<h3>7.1 The basic rule: inductor voltage</h3>
+<div class="eq"><i>v</i> = <i>L</i> <span class="fr"><span>d<i>i</i></span><span>d<i>t</i></span></span><small>v voltage across the inductor (V) · L inductance (H) · di/dt rate of change of current (A/s)</small></div>
+<div class="ex"><span class="lbl">Worked example</span>The current in a 10 mH inductor rises by 1 A in 1 ms: <i>v</i> = 0.010 × 1 / 0.001 = <b>10 V</b>. Now switch the same 1 A off in 1 µs: <i>v</i> = 0.010 × 1 / 10<sup>−6</sup> = <b>10 000 V</b> in the ideal model. That is the switch-off spike. A faster change in current means a larger voltage.</div>
+
+<h3>7.2 Stored energy</h3>
+<div class="eq"><i>E</i> = ½ <i>L I</i><sup>2</sup><small>E energy (J) · I current (A)</small></div>
+<div class="ex"><span class="lbl">Worked example</span>A 10 mH inductor carrying 2 A stores <i>E</i> = ½ × 0.010 × 2<sup>2</sup> = <b>0.02 J</b>. If the current doubles to 4 A, the stored energy becomes four times larger, 0.08 J.</div>
+
+<h3>7.3 The coil's shape: a long solenoid</h3>
+<div class="eq"><i>L</i> = <span class="fr"><span><i>μ</i><sub>0</sub> <i>μ</i><sub>r</sub> <i>N</i><sup>2</sup> <i>A</i></span><span><i>l</i></span></span><small>μ₀ = 4π × 10⁻⁷ H/m (permeability of free space) · μr relative permeability of the core · N number of turns · A cross-sectional area (m²) · l coil length (m)</small></div>
+<p>This idealised formula holds for a coil that is long compared with its diameter. Inductance grows with the square of the number of turns: double the turns and, everything else equal, the inductance becomes about four times larger [13].</p>
+<div class="ex"><span class="lbl">Worked example</span>An air-core coil has 100 turns, a cross-section of 1 cm² (10<sup>−4</sup> m²) and a length of 5 cm. <i>L</i> = 4π × 10<sup>−7</sup> × 1 × 100<sup>2</sup> × 10<sup>−4</sup> / 0.05 ≈ <b>25 µH</b>. With 200 turns it would be about 100 µH.</div>
+
+<h3>7.4 The time constant</h3>
+<figure><svg viewBox="0 0 760 240" role="img" aria-label="Current in a resistor-inductor circuit rising towards its final value: 63.2 percent after one time constant, 99.3 percent after five">
+<line x1="60" y1="200" x2="700" y2="200" stroke="var(--ink)" stroke-width="1.5"/><line x1="60" y1="200" x2="60" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="60" y1="50" x2="700" y2="50" stroke="var(--line)" stroke-dasharray="5 4"/>
+<polyline fill="none" stroke="var(--sch)" stroke-width="3" points="60,200.0 84,172.8 108,150.5 132,132.3 156,117.4 180,105.2 204,95.2 228,87.0 252,80.3 276,74.8 300,70.3 324,66.6 348,63.6 372,61.1 396,59.1 420,57.5 444,56.1 468,55.0 492,54.1 516,53.4 540,52.7 564,52.2 588,51.8 612,51.5 636,51.2 660,51.0"/>
+<g stroke="var(--mute)" stroke-dasharray="3 3"><line x1="180" y1="200" x2="180" y2="105"/><line x1="60" y1="105" x2="180" y2="105"/><line x1="660" y1="200" x2="660" y2="51"/></g>
+<circle cx="180" cy="105.2" r="5" fill="var(--sch)"/><circle cx="660" cy="51" r="5" fill="var(--sch)"/>
+<g font-family="Inter,sans-serif" font-size="13" class="ink"><text x="54" y="54" text-anchor="end">I = V/R</text><text x="54" y="109" text-anchor="end">0.632 I</text><text x="54" y="204" text-anchor="end">0</text>
+<text x="180" y="218" text-anchor="middle">τ = L/R</text><text x="300" y="218" text-anchor="middle" class="mut">2τ</text><text x="420" y="218" text-anchor="middle" class="mut">3τ</text><text x="540" y="218" text-anchor="middle" class="mut">4τ</text><text x="660" y="218" text-anchor="middle">5τ</text>
+<text x="192" y="126">63.2 %</text><text x="600" y="40">99.3 %</text><text x="700" y="234" text-anchor="end" class="mut">time →</text></g>
+</svg><figcaption>Current after closing the switch in a series resistor-inductor circuit.</figcaption></figure>
+<div class="eq"><i>τ</i> = <span class="fr"><span><i>L</i></span><span><i>R</i></span></span> &nbsp;&nbsp;&nbsp; <i>i</i>(<i>t</i>) = <span class="fr"><span><i>V</i></span><span><i>R</i></span></span> (1 − e<sup>−<i>t</i>/<i>τ</i></sup>)<small>τ time constant (s) · R total series resistance (Ω)</small></div>
+<p>After one time constant the current reaches about <b>63.2 %</b> of its final value; after five time constants about <b>99.3 %</b> [14].</p>
+<div class="ex"><span class="lbl">Worked example</span>10 mH in series with 10 Ω: τ = 0.010 / 10 = <b>1 ms</b>. The current is practically at its final value after about 5 ms.</div>
+
+<h3>7.5 Series and parallel</h3>
+<p>For inductors that do <b>not</b> share magnetic flux, the rules are the same as for resistors:</p>
+<div class="eq"><i>L</i><sub>series</sub> = <i>L</i><sub>1</sub> + <i>L</i><sub>2</sub> + … &nbsp;&nbsp;&nbsp; <span class="fr"><span>1</span><span><i>L</i><sub>parallel</sub></span></span> = <span class="fr"><span>1</span><span><i>L</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>L</i><sub>2</sub></span></span> + …</div>
+<div class="ex"><span class="lbl">Worked example</span>Two 10 mH inductors give <b>20 mH</b> in series and <b>5 mH</b> in parallel. If the coils are close enough to share flux, their <b>mutual inductance</b> also counts and these simple rules no longer apply.</div>
+
+<h3>7.6 Inductive reactance</h3>
+<div class="eq"><i>X</i><sub>L</sub> = 2π <i>f L</i><small>X_L reactance (Ω) · f frequency (Hz), for a sinusoidal current</small></div>
+<div class="ex"><span class="lbl">Worked example</span>A 10 mH inductor has <i>X</i><sub>L</sub> ≈ <b>3.14 Ω</b> at 50 Hz, ≈ <b>62.8 Ω</b> at 1 kHz and ≈ <b>3.14 kΩ</b> at 50 kHz. Higher frequency, higher reactance: exactly the opposite of the capacitor.</div>
+<p>You do not need to memorise everything. Remember one idea: <b>an inductor resists changes in current</b>, and a changing current produces an induced voltage.</p>
+<div class="try"><a class="btn pri" href="{{ROOT}}tools/circuit-simulator/index.html">Try it: the RL example in the Circuit simulator</a></div>
+
+<h2 id="uses">8. Where inductors work</h2>
+<ul>
+<li><b>Power converters.</b> A buck converter uses an inductor to produce a lower output voltage, a boost converter a higher one. Both also need switching transistors, diodes or synchronous switches, capacitors and a control circuit; the coil cannot do the job alone.</li>
+<li><b>Smoothing and filtering.</b> Inductors smooth the current in power supplies, and together with capacitors they form filters.</li>
+<li><b>Coupled coils.</b> Two coils sharing a field transfer energy in transformers and wireless chargers. In a car ignition coil, a rapidly interrupted current in one winding and a second winding with many more turns produce the high voltage for the spark plug.</li>
+<li><b>Noise suppression and tuning.</b> Ferrite beads stop interference; inductors with capacitors tune radio circuits.</li></ul>
+
+<h2 id="safety">9. Ratings and safety</h2>
+<ul>
+<li><b>Current rating and saturation.</b> Every inductor has current limits. Copper resistance causes heating, so datasheets give a heating (rated) current. In inductors with a magnetic core, too much current also <b>saturates</b> the core: it cannot carry more magnetic flux, the inductance drops, the current rises quickly and the part overheats. Datasheets therefore also give a saturation current. Check both.</li>
+<li><b>The switch-off spike.</b> Relays and motors are coils too. If a transistor suddenly stops their current, the spike can destroy it. A common fix for DC coils is a <b>flyback diode</b> across the coil, connected so that it does not conduct in normal operation. When the switch opens, it gives the coil current a safe path while the field fades and limits the voltage spike [15]. Other circuits use other protection, such as RC snubbers or suppressor diodes.</li>
+<li><b>High voltage.</b> Large coils can produce dangerous voltages. Never touch a coil's terminals while it is being switched, follow electrical safety rules, and do not try to produce sparks as a home experiment.</li></ul>
+
+<h2 id="codes">10. Reading inductor markings</h2>
+<p>Larger inductors usually print the value directly, for example <b>100 µH 3 A</b>; that current rating matters as much as the inductance. Many small inductors use a code in <b>microhenries</b> (µH):</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Marking</th><th>Meaning</th><th>Value</th></tr></thead><tbody>
+<tr><td><b>101</b></td><td>10 + one zero</td><td>100 µH</td></tr>
+<tr><td><b>100</b></td><td>10 + no zeros</td><td>10 µH</td></tr>
+<tr><td><b>4R7</b></td><td>R marks the decimal point</td><td>4.7 µH</td></tr>
+<tr><td><span class="sw" style="background:#7b3f1d"></span><span class="sw" style="background:#111"></span><span class="sw" style="background:#111"></span> brown, black, black</td><td>colour bands like the <a href="{{ROOT}}learn/resistor/index.html#codes">resistor code</a>: 1, 0, × 1</td><td>10 µH</td></tr>
+</tbody></table></div>
+<p>Not every manufacturer follows the same convention, and many tiny inductors carry no marking at all. For a real repair or design, check the manufacturer's datasheet or measure the part with an LCR meter.</p>
+
+<h2 id="summary">11. Summary and practice</h2>
+<ul>
+<li>An inductor stores energy in a magnetic field and opposes changes in current, not current itself.</li>
+<li>The switch-off spark is the coil releasing its stored energy when its current is interrupted.</li>
+<li>Inductor and capacitor are mirror twins: magnetic versus electric field, current versus voltage, reactance rising versus falling with frequency.</li>
+<li>Oersted (1820), Faraday (1831), Henry (1832) and Lenz (1834) laid the foundations; the unit henry was named in 1893.</li>
+<li>Key formulas: <i>v</i> = <i>L</i> d<i>i</i>/d<i>t</i>, <i>E</i> = ½<i>LI</i><sup>2</sup>, <i>L</i> = <i>μ</i><sub>0</sub><i>μ</i><sub>r</sub><i>N</i><sup>2</sup><i>A</i>/<i>l</i>, τ = <i>L</i>/<i>R</i>, series and parallel like resistors, <i>X</i><sub>L</sub> = 2π<i>fL</i>.</li>
+<li>Respect current and saturation ratings, and protect switches with a flyback diode or other suppression.</li></ul>
+<h3>Practice questions</h3>
+<details><summary>1. The current in a 47 µH inductor changes by 2 A in 10 µs. What voltage appears across it?</summary><p><i>v</i> = 47 × 10<sup>−6</sup> × 2 / (10 × 10<sup>−6</sup>) = <b>9.4 V</b>.</p></details>
+<details><summary>2. How much energy does a 100 µH inductor store at 3 A?</summary><p><i>E</i> = ½ × 100 × 10<sup>−6</sup> × 3<sup>2</sup> = <b>0.45 mJ</b>.</p></details>
+<details><summary>3. A 22 mH inductor is in series with 220 Ω. What is the time constant, and when is the current practically at its final value?</summary><p>τ = 0.022 / 220 = <b>0.1 ms</b>; after about 5τ = <b>0.5 ms</b>.</p></details>
+<details><summary>4. What do the markings 220 and 3R3 mean on small inductors?</summary><p>220 = 22 followed by no zeros = <b>22 µH</b>; 3R3 = <b>3.3 µH</b>.</p></details>
+<details><summary>5. Why does a relay coil driven by a transistor need a flyback diode?</summary><p>When the transistor switches off, the coil current cannot stop instantly, and without a path it produces a high voltage spike that can destroy the transistor. The diode gives the current a path until the stored energy has faded, limiting the voltage.</p></details>
+<p>Next chapter: <b>the diode</b>, a one-way valve for electric current, how rectifiers turn AC into DC, and why a diode protects circuits from the coil spike you met here.</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">12. Sources</h2><ol>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>. McGraw-Hill, ch. 6 "Capacitors and Inductors" and ch. 7 "First-Order Circuits."</li>
+<li>P. Horowitz and W. Hill, <i>The Art of Electronics</i>, 3rd ed. Cambridge University Press, 2015, ch. 1 (inductors, inductive kick) and ch. 9 (switching converters).</li>
+<li>D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed. Cambridge University Press, ch. 7 (Faraday's law, inductance, energy in magnetic fields).</li>
+<li>H. F. E. Lenz, "Ueber die Bestimmung der Richtung der durch elektrodynamische Vertheilung erregten galvanischen Ströme," <i>Annalen der Physik</i>, vol. 31 (107), pp. 483–494, 1834. <a href="http://gallica.bnf.fr/ark:/12148/bpt6k151161/f499.image">Gallica (BnF) scan</a></li>
+<li>H. C. Ørsted, <i>Experimenta circa effectum conflictus electrici in acum magneticam</i>. Copenhagen, 21 July 1820. <a href="https://library.si.edu/digital-library/book/experimentacirc00orst">Smithsonian Libraries</a>; Linda Hall Library, "Scientist of the Day: Hans Christian Oersted." <a href="https://www.lindahall.org/about/news/scientist-of-the-day/hans-christian-oersted/">lindahall.org</a></li>
+<li>M. Faraday, "Experimental Researches in Electricity," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 122, pp. 125–162, 1832. <a href="https://doi.org/10.1098/rstl.1832.0006">doi:10.1098/rstl.1832.0006</a></li>
+<li>J. Henry, "On the Production of Currents and Sparks of Electricity from Magnetism," <i>American Journal of Science and Arts</i>, vol. 22, pp. 403–408, July 1832. <a href="https://www.biodiversitylibrary.org/page/9077342">Biodiversity Heritage Library</a></li>
+<li>Princeton University, The Joseph Henry Project, "Self Inductance." <a href="https://commons.princeton.edu/josephhenry/joseph-henry/self-inductance/">commons.princeton.edu</a></li>
+<li>"Heaviside, Oliver," <i>Complete Dictionary of Scientific Biography</i> (on his coining of "inductance" and "impedance"). <a href="https://www.encyclopedia.com/people/science-and-technology/physics-biographies/oliver-heaviside">encyclopedia.com</a>; B. J. Hunt, "Oliver Heaviside: A first-rate oddity," <i>Physics Today</i>, vol. 65, no. 11, 2012. <a href="https://doi.org/10.1063/PT.3.1788">doi:10.1063/PT.3.1788</a></li>
+<li>Smithsonian Institution Archives, "Unit of Inductance Named the 'Henry'" (International Congress of Electricians, Chicago, August 1893). <a href="https://siarchives.si.edu/collections/siris_sic_12595">siarchives.si.edu</a></li>
+<li>"Telephone: Problems of interference and attenuation," <i>Encyclopaedia Britannica</i> (loading coils, Pupin and Campbell). <a href="https://www.britannica.com/technology/telephone/Transmission">britannica.com</a></li>
+<li>"The Collected Papers of George Ashley Campbell" (review), <i>Nature</i>, vol. 142, p. 591, 1938. <a href="https://www.nature.com/articles/142591a0.pdf">nature.com</a>; National Inventors Hall of Fame, "Michael Pupin." <a href="https://www.invent.org/inductees/michael-pupin">invent.org</a></li>
+<li>R. A. Serway and J. W. Jewett, <i>Physics for Scientists and Engineers</i>, chapter "Inductance" (inductance of a solenoid, RL circuits, energy in a magnetic field). Cengage.</li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>, ch. 7 "The Source-Free RL Circuit" and "Step Response of an RL Circuit."</li>
+<li>P. Horowitz and W. Hill, <i>The Art of Electronics</i>, 3rd ed., ch. 1, "inductive kick" and its suppression with a diode across the coil.</li>
+</ol></section>
+</article></div>
