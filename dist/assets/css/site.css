@@ -119,3 +119,6 @@ html[lang=bn] .lbl{font-size:14px}
 @media(min-width:1700px){html{zoom:1.15}}
 @media(min-width:2200px){html{zoom:1.4}}
 @media(min-width:3000px){html{zoom:1.75}}
+/* "coming soon" items */
+.soon{cursor:pointer}.card.soon{opacity:.85}.btn.soon small{font-weight:500;color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:14px;box-shadow:0 18px 40px -18px #0008;font-size:15px;line-height:1.5}
