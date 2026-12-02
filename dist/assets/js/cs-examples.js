@@ -31,6 +31,16 @@ ex.xfmr={title:"Transformer: 230 V to 23 V",stop:0.04,step:2e-5,
  comps:[P("vac","V1",120,140,90,{Vp:"325",f:"50",ph:"0"}),P("xfmr","T1",280,140,0,{n:"10"}),P("R","RL",440,140,90,{R:"100"}),P("ground","GND",120,280),P("ground","GND2",360,280),P("vm","VM1",40,140,90,{plot:"1"}),P("vm","VM2",540,140,90,{plot:"2"})],
  wires:[...W([120,140],[120,100],[280,100],[280,140]),...W([120,220],[120,280]),...W([280,220],[280,260],[120,260]),...W([360,140],[360,100],[440,100],[440,140]),...W([360,220],[360,280]),...W([440,220],[440,260],[360,260]),...W([120,100],[40,100],[40,140]),...W([40,220],[40,260],[120,260]),...W([440,100],[540,100],[540,140]),...W([540,220],[540,260],[440,260])]};
 
+ex.spike={title:"Inductor switch-off spike (no protection)",stop:0.008,step:5e-8,
+ note:"12 V drives 1.2 A through R1 = 10 Ω and a 10 mH coil (τ = L/R = 1 ms). At 6 ms the switch opens. The coil keeps pushing its current, and the only path left is R2 = 10 kΩ, which stands for stray leakage and insulation. The voltage across the opening switch (Scope 1) jumps to roughly 11 000 V (ideally 1.2 A × 10 kΩ = 12 000 V; the finite time step rounds off the extremely fast peak). In a real circuit this is the spark, or a destroyed transistor. Scope 2 shows the coil current.",
+ comps:[P("vdc","V1",120,140,90,{V:"12"}),P("R","R1",160,100,0,{R:"10"}),P("sw","S1",280,100,0,{closed:"1",t:"6m"}),P("am","AM1",560,100,90,{plot:"2"}),P("L","L1",560,180,90,{L:"10m"}),P("R","R2",780,140,90,{R:"10k"}),P("ground","GND",120,300),P("vm","VM1",280,220,0,{plot:"1"})],
+ wires:[...W([120,140],[120,100],[160,100]),...W([240,100],[280,100]),...W([360,100],[780,100],[780,140]),...W([120,220],[120,300]),...W([560,260],[560,300]),...W([780,220],[780,300],[120,300]),...W([280,220],[280,100]),...W([360,220],[360,100])]};
+
+ex.flyback={title:"Inductor switch-off with a flyback diode",stop:0.03,step:2e-6,
+ note:"The same circuit with a flyback diode D1 across the coil, cathode towards the positive side. While the switch is closed the diode blocks. When the switch opens at 6 ms, the coil current (Scope 2) keeps flowing through the diode and fades away instead of stopping instantly, so the switch (Scope 1) only sees 12 V plus one diode drop instead of thousands of volts.",
+ comps:[P("vdc","V1",120,140,90,{V:"12"}),P("R","R1",160,100,0,{R:"10"}),P("sw","S1",280,100,0,{closed:"1",t:"6m"}),P("am","AM1",560,100,90,{plot:"2"}),P("L","L1",560,180,90,{L:"10m"}),P("D","D1",640,260,270,{Is:"1n",n:"1.8"}),P("R","R2",780,140,90,{R:"10k"}),P("ground","GND",120,300),P("vm","VM1",280,220,0,{plot:"1"})],
+ wires:[...W([120,140],[120,100],[160,100]),...W([240,100],[280,100]),...W([360,100],[780,100],[780,140]),...W([640,100],[640,180]),...W([120,220],[120,300]),...W([560,260],[560,300]),...W([640,260],[640,300]),...W([780,220],[780,300],[120,300]),...W([280,220],[280,100]),...W([360,220],[360,100])]};
+
 ex.bridge={title:"Full-wave bridge rectifier with smoothing capacitor",stop:0.1,step:2e-5,
  note:"A 20 : 1 transformer gives 16 V peak. Four diodes turn both half-waves positive, and a 1000 µF capacitor smooths the voltage across the 100 Ω load. The ripple repeats at 100 Hz, and the output sits about two diode drops below the secondary peak.",
  comps:[P("vac","V1",80,160,90,{Vp:"325",f:"50",ph:"0"}),P("xfmr","T1",200,160,0,{n:"20"}),

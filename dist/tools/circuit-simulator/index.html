@@ -223,7 +223,7 @@ function draw(){
   if(c.type!=="ground"){const [cx,cy]=center(c),vert=(c.rot||0)%180!==0,big=c.type==="xfmr"||c.type==="nmos"||c.type==="npn";
    const lx=big?cx+(c.type==="xfmr"?(vert?0:52):30):vert?cx+22:cx,ly=big?cy+(c.type==="xfmr"?(vert?52:-48):-6):vert?cy-4:cy-24,anc=vert||big?"start":"middle";
    g+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" class="cl" pointer-events="none">${esc(c.name)}</text><text x="${lx}" y="${ly+15}" text-anchor="${anc}" class="cv" pointer-events="none">${esc(valueText(c))}</text>`;
-   if(res&&res.ok&&res.meters[c.id]){const m=res.meters[c.id],u=c.type==="vm"?"V":"A";g+=`<text x="${lx}" y="${ly+30}" text-anchor="${anc}" class="cm" pointer-events="none">avg ${esc(SI(m.mean,u))} · rms ${esc(SI(m.rms,u))}</text>`}}}
+   if(res&&res.ok&&res.meters[c.id]){const m=res.meters[c.id],u=c.type==="vm"?"V":"A";g+=`<text x="${lx}" y="${!vert&&!big?cy+36:ly+30}" text-anchor="${anc}" class="cm" pointer-events="none">avg ${esc(SI(m.mean,u))} · rms ${esc(SI(m.rms,u))}</text>`}}}
  // pins: open = hollow, joined = small, junctions (3+) = filled dot
  for(const c of sc.comps)for(const [px,py] of pinsOf(c)){const n=NL.count.get(NL.rootOf([px,py]))||0;g+=`<circle data-pin="1" cx="${px}" cy="${py}" r="${n>1?3:6}" fill="${n>1?"var(--sch)":"var(--bg)"}" stroke="${n>1?"var(--sch)":"var(--ink)"}" stroke-width="2" style="cursor:crosshair"/>`}
  const seen=new Set();for(const w of sc.wires)for(const p of [[w.x1,w.y1],[w.x2,w.y2]]){const k=p.join(","),n=NL.count.get(NL.rootOf(p))||0;
@@ -346,12 +346,13 @@ $("open").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f
 
 /* ---------- start ---------- */
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.comps))sc=s}catch(e){}
+{const h=/^#ex=(\w+)$/.exec(location.hash);if(h&&Object.hasOwn(CS_EXAMPLES,h[1])){const e=clone(CS_EXAMPLES[h[1]]);sc={comps:e.comps,wires:e.wires,stop:e.stop,step:e.step,note:e.note,title:e.title}}}
 if(!sc){const e=clone(CS_EXAMPLES.rc);sc={comps:e.comps,wires:e.wires,stop:e.stop,step:e.step,note:e.note,title:e.title}}
 $("undo").disabled=true;setTimes();note();setMode("select");panel();toolState();run();
 
 /* ---------- verification ---------- */
 {const E=CS_EXAMPLES,sim=k=>CS.simulate(E[k],E[k]),m=(r,n)=>Object.values(r.meters).find(x=>x.name===n),at=(r,n,t)=>{const i=r.t.findIndex(v=>v>=t-1e-12);return m(r,n).data[i]};
- const rc=sim("rc"),dv=sim("divider"),rl=sim("rl"),rlc=sim("rlc"),xf=sim("xfmr"),bk=sim("buck");
+ const rc=sim("rc"),dv=sim("divider"),rl=sim("rl"),rlc=sim("rlc"),xf=sim("xfmr"),bk=sim("buck"),sp=sim("spike"),fb=sim("flyback");
  // diode: 5 V through 1 kΩ, exact solution of 5 = 1000·I + n·VT·ln(I/Is + 1) by bisection
  const dsc={comps:[{id:"v",type:"vdc",name:"V",x:100,y:100,rot:90,p:{V:"5"}},{id:"r",type:"R",name:"R",x:100,y:100,rot:0,p:{R:"1k"}},{id:"d",type:"D",name:"D",x:180,y:100,rot:90,p:{Is:"1n",n:"1.8"}},{id:"vm",type:"vm",name:"VD",x:180,y:100,rot:90,p:{plot:"1"}},{id:"g",type:"ground",name:"GND",x:100,y:180,rot:0,p:{}}],wires:[{x1:180,y1:180,x2:100,y2:180}]};
  const dr=CS.simulate(dsc,{stop:1e-4,step:1e-6});let lo=0,hi=0.005;for(let i=0;i<100;i++){const I=(lo+hi)/2;const f=5-1000*I-1.8*0.025852*Math.log(I/1e-9+1);if(f>0)lo=I;else hi=I}const VDx=1.8*0.025852*Math.log(lo/1e-9+1);
@@ -363,7 +364,9 @@ $("undo").disabled=true;setTimes();note();setMode("select");panel();toolState();
  {name:"RLC: peak = 1 + e^(−ζπ/√(1−ζ²)), ζ = 0.1",expected:1+Math.exp(-0.1*Math.PI/Math.sqrt(0.99)),got:m(rlc,"VM1").max,unit:"V",tol:1e-3},
  {name:"Transformer 10 : 1: secondary peak",expected:32.5,got:m(xf,"VM2").max,unit:"V",tol:1e-4},
  {name:"Diode (Shockley): forward voltage at about 4.3 mA",expected:VDx,got:m(dr,"VD").mean,unit:"V",tol:1e-4},
- {name:"Buck: output within 5% of duty × 24 V",expected:12,got:m(bk,"VM1").mean,unit:"V",tol:0.05}
+ {name:"Buck: output within 5% of duty × 24 V",expected:12,got:m(bk,"VM1").mean,unit:"V",tol:0.05},
+ {name:"Inductor switch-off, no protection: spike ≈ 1.2 A × 10 kΩ",expected:12000,got:m(sp,"VM1").max,unit:"V",tol:0.1},
+ {name:"Flyback diode: switch sees only 12 V + diode drop at 1.2 A",expected:12+1.8*0.025852*Math.log(1.2/1e-9+1),got:m(fb,"VM1").max,unit:"V",tol:0.01}
  ]);}
 }
 </script>
