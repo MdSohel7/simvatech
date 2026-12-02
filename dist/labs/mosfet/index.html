@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>MOSFET Lab: Characteristic Curves and Operating Regions · SimvaTech</title>
 <meta name="description" content="Interactive n-channel MOSFET simulation: output and transfer characteristics, cut-off, ohmic and saturation regions, and the channel pinching off inside the transistor.">
 <link rel="canonical" href="https://simvatech.com/labs/mosfet/">
@@ -22,8 +23,8 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#5b6168,#9aa1a9);
 --line:light-dark(#e2e5e9,#2a2e34);--panel:light-dark(#f3f5f7,#1b1e23);--cu:#c4622d;--sch:light-dark(#1f5fa8,#7fb0ec);
---si:light-dark(#d9dde3,#3a3f47);--nplus:light-dark(#9cc0ea,#2f5a8c);--ox:light-dark(#f2e3a6,#8a7a3c);--metal:light-dark(#8b9098,#a9aeb5);
---tri:light-dark(#eaf1fa,#1a2533);--sat:light-dark(#fbefe8,#2e211b)}
+--si:light-dark(#d9dde3,#3a3f47);--nplus:light-dark(#7fa9df,#2f5a8c);--ox:light-dark(#f2e3a6,#8a7a3c);--metal:light-dark(#8b9098,#a9aeb5);
+--tri:light-dark(#dce8f6,#1a2533);--sat:light-dark(#f8e2d4,#2e211b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -46,10 +47,10 @@ h2{font-size:20px;margin:0 0 8px}
 .read span{display:block;font-size:13px;color:var(--mute)}
 .read strong{font:700 24px "Space Grotesk",sans-serif;white-space:nowrap}
 .region{font:700 26px "Space Grotesk",sans-serif}
-.r-cut{color:var(--mute)}.r-tri{color:var(--sch)}.r-sat{color:var(--cu)}
+.r-cut{color:var(--mute)}.r-tri{color:var(--sch)}.r-sat{color:var(--cu-ink)}
 .ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;margin-top:20px}
 .ctrl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;margin-bottom:2px}
-.ctrl output{font-family:"Space Grotesk",sans-serif;color:var(--cu);white-space:nowrap}
+.ctrl output{font-family:"Space Grotesk",sans-serif;color:var(--cu-ink);white-space:nowrap}
 input[type=range]{width:100%;height:44px;accent-color:var(--cu)}
 input:focus-visible,button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
 details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -73,6 +74,7 @@ footer{color:var(--mute);font-size:13px}
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../learn/index.html">Learn</a><a href="../../tools/index.html">Tools</a><a href="../../labs/index.html" aria-current="page">Labs</a><a href="../../about/index.html">About</a></nav>
 <nav class="langs" aria-label="Language"><a href="../../labs/mosfet/index.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="../../de/index.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../../bn/index.html" hreflang="bn" lang="bn" title="বাংলা">বাংলা</a></nav>
+<button class="theme-btn" type="button" aria-label="Colour theme" title="Colour theme"></button>
 </div></header>
 <main>
 <div class="wrap">
@@ -146,6 +148,7 @@ footer{color:var(--mute);font-size:13px}
 <nav aria-label="Footer"><a href="../../about/index.html">About</a><a href="../../terms/index.html">Terms of use</a><a href="../../datenschutz/index.html">Privacy policy (Datenschutz)</a><a href="../../impressum/index.html">Legal notice (Impressum)</a></nav>
 </div></footer>
 <script src="../../assets/js/units.js"></script>
+<script>{const tb=document.querySelector('.theme-btn'),R=document.documentElement,I={auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'},L={auto:'auto',light:'light',dark:'dark'};const show=()=>{const t=R.dataset.theme||'auto';tb.innerHTML=I[t];tb.dataset.state=t;tb.title=tb.getAttribute('aria-label').split(':')[0]+': '+L[t]};show();tb.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'}[R.dataset.theme||'auto'];if(n==='auto')delete R.dataset.theme;else R.dataset.theme=n;try{n==='auto'?localStorage.removeItem('st-theme'):localStorage.setItem('st-theme',n)}catch(e){};show()})}</script>
 <script>{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}</script>
 <script>
 {
@@ -165,10 +168,10 @@ const nice=m=>{const e=10**Math.floor(Math.log10(m));const f=m/e;return (f<=1?1:
 function axes(W,H,m,xmax,ymax,xl,yl,nar){
  const x=v=>m.l+(v/xmax)*(W-m.l-m.r),y=v=>H-m.b-(v/ymax)*(H-m.t-m.b);
  let g="";const xs=nice(xmax/(nar?4:8)),ys=nice(ymax/5);
- for(let v=0;v<=ymax+1e-9;v+=ys){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${+v.toFixed(3)}</text>`}
- for(let v=0;v<=xmax+1e-9;v+=xs){g+=`<text x="${x(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${+v.toFixed(2)}</text>`}
+ for(let v=0;v<=ymax+1e-9;v+=ys){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="14" fill="var(--mute)">${+v.toFixed(3)}</text>`}
+ for(let v=0;v<=xmax+1e-9;v+=xs){g+=`<text x="${x(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="14" fill="var(--mute)">${+v.toFixed(2)}</text>`}
  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--mute)"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)"/>`;
- g+=`<text x="${W-m.r}" y="${H-6}" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">${xl}</text><text x="${m.l}" y="${m.t-10}" font-size="13" font-weight="600" fill="var(--ink)">${yl}</text>`;
+ g+=`<text x="${W-m.r}" y="${H-6}" text-anchor="end" font-size="14" font-weight="600" fill="var(--ink)">${xl}</text><text x="${m.l}" y="${m.t-10}" font-size="14" font-weight="600" fill="var(--ink)">${yl}</text>`;
  return {g,x,y};
 }
 
@@ -184,22 +187,22 @@ function drawOut(p){
  g=`<path d="${tri}" fill="var(--tri)"/>`+g;
  // boundary
  let bd="";for(let v=0;v<=VGSMAX-p.vth+1e-9;v+=0.1){const yv=p.k/2*v*v*(1+p.lam*v);if(yv>ymax)break;bd+=(bd?" L":"M")+A.x(v)+" "+A.y(yv)}
- g+=`<path d="${bd}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+ g+=`<path d="${bd}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/>`;
  // curves
  vgsList.forEach(vg=>{let d="";for(let i=0;i<=200;i++){const vd=VDSMAX*i/200;d+=(i?" L":"M")+A.x(vd).toFixed(1)+" "+A.y(idOf(vg,vd,p)).toFixed(1)}
   const sel=Math.abs(vg-p.vgs)<0.05;
-  g+=`<path d="${d}" fill="none" stroke="var(--sch)" stroke-width="${sel?3:1.6}" opacity="${sel?1:.75}"/>`;
-  if(!nar){const ye=A.y(idOf(vg,VDSMAX,p));if(ye>m.t-2)g+=`<text x="${W-m.r+6}" y="${ye+4}" font-size="12" fill="var(--mute)">${vg} V</text>`}});
+  g+=`<path d="${d}" fill="none" stroke="var(--sch)" stroke-width="${sel?3.5:2.2}" opacity="${sel?1:.85}"/>`;
+  if(!nar){const ye=A.y(idOf(vg,VDSMAX,p));if(ye>m.t-2)g+=`<text x="${W-m.r+6}" y="${ye+4}" font-size="14" fill="var(--mute)">${vg} V</text>`}});
  // current VGS curve (if not integer)
  if(!vgsList.some(v=>Math.abs(v-p.vgs)<0.05)&&p.vgs>p.vth){let d="";for(let i=0;i<=200;i++){const vd=VDSMAX*i/200;d+=(i?" L":"M")+A.x(vd).toFixed(1)+" "+A.y(idOf(p.vgs,vd,p)).toFixed(1)}g+=`<path d="${d}" fill="none" stroke="var(--cu)" stroke-width="2.5" stroke-dasharray="2 4"/>`}
  // region labels
- g+=`<text x="${A.x(VDSMAX*0.03)+6}" y="${m.t+16}" font-size="13" font-weight="600" fill="var(--sch)">Ohmic</text><text x="${A.x(VDSMAX*0.55)}" y="${m.t+16}" font-size="13" font-weight="600" fill="var(--cu)">Saturation</text>`;
+ g+=`<text x="${A.x(VDSMAX*0.03)+6}" y="${m.t+16}" font-size="14" font-weight="600" fill="var(--sch)">Ohmic</text><text x="${A.x(VDSMAX*0.55)}" y="${m.t+16}" font-size="14" font-weight="600" fill="var(--cu-ink)">Saturation</text>`;
  // operating point
  const idv=idOf(p.vgs,p.vds,p),cy=A.y(Math.min(idv,ymax));
  g+=`<line x1="${A.x(p.vds)}" x2="${A.x(p.vds)}" y1="${H-m.b}" y2="${cy}" stroke="var(--cu)" stroke-dasharray="3 3"/><line x1="${m.l}" x2="${A.x(p.vds)}" y1="${cy}" y2="${cy}" stroke="var(--cu)" stroke-dasharray="3 3"/>`;
  g+=`<circle cx="${A.x(p.vds)}" cy="${cy}" r="8" fill="var(--cu)" stroke="var(--bg)" stroke-width="3"/>`;
  const lx=A.x(p.vds)>W*0.7?A.x(p.vds)-14:A.x(p.vds)+14,anc=A.x(p.vds)>W*0.7?"end":"start";
- g+=`<text x="${lx}" y="${Math.max(cy-12,m.t+34)}" text-anchor="${anc}" font-size="14" font-weight="700" fill="var(--cu)" font-family="Space Grotesk, sans-serif">${fA(idv)}</text>`;
+ g+=`<text x="${lx}" y="${Math.max(cy-12,m.t+34)}" text-anchor="${anc}" font-size="14" font-weight="700" fill="var(--cu-ink)" font-family="Space Grotesk, sans-serif">${fA(idv)}</text>`;
  s.innerHTML=`<g font-family="Inter, sans-serif">${g}</g>`;
 }
 
@@ -210,7 +213,7 @@ function drawTr(p){
  const A=axes(W,H,m,VGSMAX,ymax,"V_GS (V)","I_D (A)",nar);let g=A.g;
  let d="";for(let i=0;i<=200;i++){const vg=VGSMAX*i/200;d+=(i?" L":"M")+A.x(vg).toFixed(1)+" "+A.y(idOf(vg,p.vds,p)).toFixed(1)}
  g+=`<path d="${d}" fill="none" stroke="var(--sch)" stroke-width="2.5"/>`;
- g+=`<line x1="${A.x(p.vth)}" x2="${A.x(p.vth)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${A.x(p.vth)+5}" y="${m.t+14}" font-size="12" fill="var(--mute)">V_th = ${p.vth} V</text>`;
+ g+=`<line x1="${A.x(p.vth)}" x2="${A.x(p.vth)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${A.x(p.vth)+5}" y="${m.t+14}" font-size="14" fill="var(--mute)">V_th = ${p.vth} V</text>`;
  const idv=idOf(p.vgs,p.vds,p);g+=`<circle cx="${A.x(p.vgs)}" cy="${A.y(Math.min(idv,ymax))}" r="7" fill="var(--cu)" stroke="var(--bg)" stroke-width="3"/>`;
  s.innerHTML=`<g font-family="Inter, sans-serif">${g}</g>`;
 }
@@ -222,10 +225,10 @@ function drawXs(p){
  const vov=p.vgs-p.vth,r=region(p);
  const tmax=H*0.09;
  let g=`<rect x="${x0}" y="${top}" width="${x1-x0}" height="${bot-top}" rx="6" fill="var(--si)"/>`;
- g+=`<text x="${(x0+x1)/2}" y="${bot-10}" text-anchor="middle" font-size="12" fill="var(--mute)">p-type substrate (body)</text>`;
+ g+=`<text x="${(x0+x1)/2}" y="${bot-10}" text-anchor="middle" font-size="14" fill="var(--mute)">p-type substrate (body)</text>`;
  g+=`<path d="M${x0} ${top} H${cs+8} Q${cs+8} ${top+H*0.16} ${x0} ${top+H*0.16}Z" fill="var(--nplus)"/>`;
  g+=`<path d="M${x1} ${top} H${ce-8} Q${ce-8} ${top+H*0.16} ${x1} ${top+H*0.16}Z" fill="var(--nplus)"/>`;
- g+=`<text x="${x0+wN*0.45}" y="${top+H*0.10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">n+</text><text x="${x1-wN*0.45}" y="${top+H*0.10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">n+</text>`;
+ g+=`<text x="${x0+wN*0.45}" y="${top+H*0.10}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">n+</text><text x="${x1-wN*0.45}" y="${top+H*0.10}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">n+</text>`;
  // channel: thickness ∝ local overdrive vov - V(x)
  if(vov>0){
   const vdsEff=Math.min(p.vds,vov);const N=60;let up="",dn=[];
@@ -236,15 +239,15 @@ function drawXs(p){
    const x=cs+(ce-cs)*f;dn.push([x,top+th])}
   let d=`M${cs} ${top}`;dn.forEach(([x,y])=>d+=` L${x} ${y}`);d+=` L${ce} ${top} Z`;
   g+=`<path d="${d}" fill="var(--sch)" opacity=".85"/>`;
-  if(r==="sat"){g+=`<text x="${ce-4}" y="${top+tmax*1.9+16}" text-anchor="end" font-size="12" font-weight="600" fill="var(--cu)">pinch-off</text>`}
+  if(r==="sat"){g+=`<text x="${ce-4}" y="${top+tmax*1.9+16}" text-anchor="end" font-size="14" font-weight="600" fill="var(--cu-ink)">pinch-off</text>`}
   // electrons flow
-  g+=`<text x="${(cs+ce)/2}" y="${top+tmax*2.6+22}" text-anchor="middle" font-size="12" fill="var(--sch)">electron channel →</text>`;
+  g+=`<text x="${(cs+ce)/2}" y="${top+tmax*2.6+22}" text-anchor="middle" font-size="14" fill="var(--sch)">electron channel →</text>`;
  }
  // oxide + gate
  g+=`<rect x="${cs-4}" y="${top-H*0.05}" width="${ce-cs+8}" height="${H*0.05}" fill="var(--ox)"/>`;
  g+=`<rect x="${cs-4}" y="${top-H*0.14}" width="${ce-cs+8}" height="${H*0.09}" rx="3" fill="var(--metal)"/>`;
  g+=`<rect x="${x0+wN*0.15}" y="${top-H*0.07}" width="${wN*0.6}" height="${H*0.07}" rx="3" fill="var(--metal)"/><rect x="${x1-wN*0.75}" y="${top-H*0.07}" width="${wN*0.6}" height="${H*0.07}" rx="3" fill="var(--metal)"/>`;
- const lbl=(x,y,t,v)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${t}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="12" fill="var(--cu)">${v}</text>`;
+ const lbl=(x,y,t,v)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${t}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="14" fill="var(--cu-ink)">${v}</text>`;
  g+=lbl(x0+wN*0.45,top-H*0.07-26,"Source","0 V")+lbl((cs+ce)/2,top-H*0.14-24,"Gate",p.vgs.toFixed(1)+" V")+lbl(x1-wN*0.45,top-H*0.07-26,"Drain",p.vds.toFixed(1)+" V");
  s.innerHTML=`<g font-family="Inter, sans-serif">${g}</g>`;
  $("xsdesc").textContent=r==="cut"?"Below threshold there are not enough electrons under the gate to form a channel, so no current flows between source and drain.":

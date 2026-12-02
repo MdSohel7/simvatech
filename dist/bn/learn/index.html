@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>শিখুন: অধ্যায় ধরে ইলেকট্রনিক্স ও পাওয়ার ইঞ্জিনিয়ারিং · SimvaTech</title>
 <meta name="description" content="SIMVA7-এর ভিডিও সিরিজের সাথে পড়ার মতো অধ্যায়: ইতিহাস, পার্টসের ভেতরের গঠন, সূত্র, সমাধান করা উদাহরণ আর অনুশীলনী, সাথে উৎস।">
 <link rel="canonical" href="https://simvatech.com/bn/learn/">
@@ -24,6 +25,7 @@
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">মেনু</button>
 <nav class="nav" id="nav" aria-label="Main"><a href="../../bn/index.html">হোম</a><a href="../../bn/learn/index.html" aria-current="page">শিখুন</a><a href="../../bn/tools/index.html">টুলস</a><a href="../../bn/labs/index.html">ল্যাব</a><a href="../../bn/about/index.html">পরিচিতি</a></nav>
 <nav class="langs" aria-label="ভাষা"><a href="../../learn/index.html" hreflang="en" lang="en" title="English">EN</a><a href="../../de/learn/index.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../../bn/learn/index.html" hreflang="bn" lang="bn" title="বাংলা" aria-current="true">বাংলা</a></nav>
+<button class="theme-btn" type="button" aria-label="রঙের থিম" title="রঙের থিম"></button>
 </div></header>
 <main>
 <div class="wrap">
@@ -41,6 +43,7 @@
 <div>© 2026 SimvaTech · হাতে-কলমে ইলেকট্রনিক্স ও পাওয়ার ইঞ্জিনিয়ারিং শিখুন</div>
 <nav aria-label="Footer"><a href="../../bn/about/index.html">পরিচিতি</a><a href="../../terms/index.html">ব্যবহারের শর্তাবলি</a><a href="../../datenschutz/index.html">গোপনীয়তা নীতি (Datenschutz)</a><a href="../../impressum/index.html">আইনি তথ্য (Impressum)</a></nav>
 </div></footer>
+<script>{const tb=document.querySelector('.theme-btn'),R=document.documentElement,I={auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'},L={auto:'auto',light:'light',dark:'dark'};const show=()=>{const t=R.dataset.theme||'auto';tb.innerHTML=I[t];tb.dataset.state=t;tb.title=tb.getAttribute('aria-label').split(':')[0]+': '+L[t]};show();tb.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'}[R.dataset.theme||'auto'];if(n==='auto')delete R.dataset.theme;else R.dataset.theme=n;try{n==='auto'?localStorage.removeItem('st-theme'):localStorage.setItem('st-theme',n)}catch(e){};show()})}</script>
 <script>{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}</script>
 
 </body>
