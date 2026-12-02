@@ -15,8 +15,8 @@ js: units,circuitsim,cs-examples
 .tb{display:inline-flex;align-items:center;gap:6px;font:600 14px Inter,sans-serif;min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .tb svg{width:18px;height:18px}
 .tb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tb:disabled{opacity:.45;cursor:default}
-.tb.run{background:var(--cu);border-color:var(--cu);color:#fff;font-size:16px;padding:0 20px}
+.tb:disabled{opacity:.6;cursor:default}
+.tb.run{background:var(--cu-btn);border-color:var(--cu-btn);color:#fff;font-size:16px;padding:0 20px}
 .tset{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
 .tset input{width:96px;min-height:42px;font-size:15px;padding:6px 10px}
 .sep{width:1px;height:30px;background:var(--line)}
@@ -63,7 +63,7 @@ js: units,circuitsim,cs-examples
 <div class="quick" aria-label="Quick start">
 <div><svg viewBox="0 0 120 46"><rect x="4" y="8" width="44" height="30" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><path d="M10 23h6l3-7 5 14 5-14 5 14 3-7h4" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M54 23h26" stroke="var(--cu)" stroke-width="2" stroke-dasharray="4 3"/><path d="M78 18l8 5-8 5z" fill="var(--cu)"/><path d="M92 23h4l3-7 5 14 5-14 3 7h4" fill="none" stroke="var(--ink)" stroke-width="2"/></svg><b>1 · Place parts</b>Click a part in the library, then click on the sheet. Press R to rotate.</div>
 <div><svg viewBox="0 0 120 46"><circle cx="14" cy="14" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M14 14H80V36" fill="none" stroke="var(--cu)" stroke-width="2.5"/><circle cx="80" cy="36" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M92 30l10 8 3-9z" fill="var(--ink)"/></svg><b>2 · Draw wires</b>Drag from a part's end dot to another end dot. Wires bend at right angles.</div>
-<div><svg viewBox="0 0 120 46"><rect x="20" y="10" width="80" height="28" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="60" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="var(--cu)">1 kΩ</text></svg><b>3 · Set values</b>Double-click a part. Write 1k, 10m, 100u for kilo, milli, micro.</div>
+<div><svg viewBox="0 0 120 46"><rect x="20" y="10" width="80" height="28" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="60" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="var(--cu-ink)">1 kΩ</text></svg><b>3 · Set values</b>Double-click a part. Write 1k, 10m, 100u for kilo, milli, micro.</div>
 <div><svg viewBox="0 0 120 46"><circle cx="60" cy="23" r="16" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="60" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">V</text><path d="M10 23h34M76 23h34" stroke="var(--ink)" stroke-width="2"/></svg><b>4 · Add meters</b>A voltmeter or ammeter decides what appears on the scope. Add a Ground.</div>
 <div><svg viewBox="0 0 120 46"><rect x="4" y="4" width="112" height="38" rx="6" fill="#14181d"/><path d="M10 34C26 34 30 10 46 10S66 34 82 34 102 10 112 10" fill="none" stroke="#e88a55" stroke-width="2.5"/></svg><b>5 · Run</b>Press Run and read the waveforms. Hover a plot for exact values.</div>
 </div>

@@ -32,11 +32,11 @@ h2{font-size:22px;margin:0 0 10px}
 .ok{color:var(--sch)}.bad{color:var(--bad)}
 .ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 22px;margin-top:20px}
 .ctrl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;margin-bottom:4px}
-.ctrl output{font-family:"Space Grotesk",sans-serif;color:var(--cu);white-space:nowrap}
+.ctrl output{font-family:"Space Grotesk",sans-serif;color:var(--cu-ink);white-space:nowrap}
 input[type=range]{width:100%;height:44px;accent-color:var(--cu)}
 input[type=number]{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.btn.pri{background:var(--cu);border-color:var(--cu);color:#fff}
+.btn.pri{background:var(--cu-btn);border-color:var(--cu-btn);color:#fff}
 button:focus-visible,input:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px;margin-top:22px}
@@ -223,7 +223,7 @@ function draw(s){
    const P=Math.abs(fwd?f.Pij:f.Pji),Q=fwd?f.Qij:f.Qji;
    const nx=-uy/L,ny=ux/L;const cx=(pos[0][0]+pos[1][0]+pos[2][0])/3,cy=(pos[0][1]+pos[1][1]+pos[2][1])/3;const side=((mx-cx)*nx+(my-cy)*ny)>=0?1:-1;
    const tx=mx+nx*side*(nar?40:50),ty=my+ny*side*(nar?40:50);
-   g+=`<text x="${tx}" y="${ty-2}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--cu)">${P.toFixed(1)} MW</text><text x="${tx}" y="${ty+fs+1}" text-anchor="middle" font-size="${fs-1}" fill="var(--mute)">${Q.toFixed(1)} Mvar</text>`}
+   g+=`<text x="${tx}" y="${ty-2}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--cu-ink)">${P.toFixed(1)} MW</text><text x="${tx}" y="${ty+fs+1}" text-anchor="middle" font-size="${fs-1}" fill="var(--mute)">${Q.toFixed(1)} Mvar</text>`}
  });
  // buses
  pos.forEach(([x,y],i)=>{

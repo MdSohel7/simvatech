@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#5b6168,#9aa1a9);
 --line:light-dark(#e2e5e9,#2a2e34);--panel:light-dark(#f3f5f7,#1b1e23);--cu:#c4622d;--cu-ink:light-dark(#a94f1f,#e88a55);
---sch:light-dark(#1f5fa8,#7fb0ec);--bad:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1f7a4a,#7fd4a2)}
+--sch:light-dark(#1f5fa8,#7fb0ec);--cu-btn:#b3561f;--bad:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1f7a4a,#7fd4a2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -49,7 +49,7 @@ p{margin:0 0 12px}
 /* buttons, cards */
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer}
 .btn:hover{border-color:var(--ink);color:var(--ink)}
-.btn.pri{background:var(--cu);border-color:var(--cu);color:#fff}.btn.pri:hover{background:#ad5426;color:#fff}
+.btn.pri{background:var(--cu-btn);border-color:var(--cu-btn);color:#fff}.btn.pri:hover{background:#9a4719;border-color:#9a4719;color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
@@ -106,7 +106,16 @@ html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3{font-family:"Space Grotesk","
 .langs{display:flex;gap:2px;margin-left:8px;border:1.5px solid var(--line);border-radius:10px;padding:2px}
 .langs a{font:600 13px Inter,"Noto Sans Bengali",sans-serif;color:var(--mute);text-decoration:none;padding:6px 9px;border-radius:8px;min-height:32px;display:flex;align-items:center}
 .langs a:hover{color:var(--ink);background:var(--panel)}
-.langs a[aria-current=true]{color:#fff;background:var(--ink)}
+.langs a[aria-current=true]{color:var(--cu-ink);background:color-mix(in srgb,var(--cu) 16%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--cu) 55%,transparent)}
 @media(max-width:720px){.langs{margin-left:auto}}
 html[lang=bn] .lbl,html[lang=bn] .tag{letter-spacing:0;text-transform:none}
 html[lang=bn] .lbl{font-size:14px}
+
+/* theme switch */
+.theme-btn{display:flex;align-items:center;justify-content:center;width:40px;min-height:38px;margin-left:6px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn:hover{background:var(--panel)}
+/* big screens (TV, projector): scale the whole page up */
+@media(min-width:1700px){html{zoom:1.15}}
+@media(min-width:2200px){html{zoom:1.4}}
+@media(min-width:3000px){html{zoom:1.75}}
