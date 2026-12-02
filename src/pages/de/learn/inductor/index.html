@@ -1,0 +1,207 @@
+<!--
+title: Die Spule: Selbstinduktion, Formeln, Bauarten und Kennzeichnung · SimvaTech
+description: Ein vollständiges Kapitel über die Spule: warum sie Stromänderungen entgegenwirkt, woher der Abschaltfunke kommt, Spule und Kondensator im Vergleich, Geschichte von Oersted bis Henry, Bauarten, sechs Formelgruppen mit Rechenbeispielen, Sicherheit und Kennzeichnung.
+lang: de
+nav: learn
+css: article
+-->
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="{{ROOT}}de/learn/index.html">Lernen</a> / Basic Electronics / Kapitel 4</div>
+<h1>Die Spule</h1>
+<p class="lead">Eine Autobatterie liefert nur 12 Volt, und doch erzeugt die Zündanlage mithilfe einer Spule einen Funken von Tausenden Volt. Spulen arbeiten auch in Laptop-Netzteilen, kabellosen Ladegeräten und Smartphones. Wie kann ein einfacher Kupferdraht so viel leisten?</p>
+<div class="meta"><span>Basic Electronics · Kapitel 4</span><span>Lesezeit etwa 20 Minuten</span><span>Von Md. Sohel</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>Dieses Kapitel gehört zu <b>Folge 4 der Serie Basic Electronics</b> auf dem Kanal SIMVA7. <a href="https://www.youtube.com/watch?v=0HUvWC8w450">„How a Simple Coil Turns 12 V Into Thousands of Volts“ auf YouTube ansehen</a></div></div>
+
+<div class="goals"><h2>In diesem Kapitel lernst du</h2><ul>
+<li>was eine Spule ist und was in ihr steckt</li>
+<li>warum eine Spule Stromänderungen entgegenwirkt und woher der Abschaltfunke kommt</li>
+<li>wie die Spule das Spiegelbild des Kondensators ist</li>
+<li>wie die Induktion entdeckt wurde, von Oersteds Kompass bis zur Einheit Henry</li>
+<li>die wichtigsten Bauarten und wo sie eingesetzt werden</li>
+<li>sechs Formelgruppen mit Rechenbeispielen</li>
+<li>wie man Spulen sicher einsetzt und ihre Kennzeichnung liest</li></ul></div>
+
+<nav class="toc" aria-label="Inhalt"><h2>Inhalt</h2><ol>
+<li><a href="#what">Was eine Spule ist</a></li><li><a href="#inside">In der Spule: Ein- und Ausschalten</a></li><li><a href="#ac">Spulen und Wechselstrom</a></li>
+<li><a href="#twins">Spule und Kondensator: Spiegelzwillinge</a></li><li><a href="#history">Geschichte</a></li><li><a href="#types">Bauarten</a></li>
+<li><a href="#formulas">Formeln und Rechenbeispiele</a></li><li><a href="#uses">Wo Spulen arbeiten</a></li><li><a href="#safety">Grenzwerte und Sicherheit</a></li>
+<li><a href="#codes">Kennzeichnung lesen</a></li><li><a href="#summary">Zusammenfassung und Übungen</a></li><li><a href="#sources">Quellen</a></li></ol></nav>
+
+<h2 id="what">1. Was eine Spule ist</h2>
+<p>Eine <b>Spule</b> (Induktivität) ist ein Bauteil, das Energie in einem <b>Magnetfeld</b> speichert, wenn Strom durch sie fließt. In der einfachsten Form ist sie ein zu einer Wicklung gewickelter isolierter Draht, ihr Schaltzeichen ist eine Reihe kleiner Bögen.</p>
+<p>Ihre wichtigste Eigenschaft ist die <b>Induktivität</b>, geschrieben <i>L</i> und gemessen in Henry (H). Praktische Werte liegen oft im Millihenry- (mH) und Mikrohenry-Bereich (µH).</p>
+<div class="note"><span class="lbl">Elektrische Trägheit</span>Denk an ein schweres Schwungrad: Es lässt sich schwer anwerfen und schwer anhalten. Eine Spule verhält sich beim elektrischen Strom genauso. Sie wirkt nicht dem Strom selbst entgegen, sondern seinen <b>Änderungen</b>.</div>
+
+<h2 id="inside">2. In der Spule: Ein- und Ausschalten</h2>
+<p>Eine Spule hat drei Hauptteile:</p>
+<ul><li><b>Eine Wicklung aus Kupferdraht</b>, mit einer dünnen Lackschicht isoliert, damit sich benachbarte Windungen elektrisch nicht berühren.</li>
+<li><b>Einen Kern</b> in der Wicklung. Er kann aus Luft bestehen oder aus einem magnetischen Material wie Ferrit oder Eisen. Ein magnetischer Kern bündelt das Feld und ergibt bei gleicher Wicklung eine viel höhere Induktivität.</li>
+<li><b>Zwei Anschlüsse</b>, die sie mit der Schaltung verbinden.</li></ul>
+<figure><svg viewBox="0 0 760 260" role="img" aria-label="12-V-Batterie, Widerstand, Schalter und Spule in Reihe, mit einer Freilaufdiode parallel zur Spule">
+<g fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 105V40H220M300 40H360M420 40H560V70M560 200V225H120V150"/>
+<path d="M220 40L228 26 244 54 260 26 276 54 292 26 300 40"/>
+<path d="M360 40L414 18"/><path d="M98 112H142M108 122H132M98 132H142M108 142H132"/>
+<path d="M560 70C584 70 584 96 560 96C584 96 584 122 560 122C584 122 584 148 560 148C584 148 584 174 560 174C584 174 584 200 560 200"/>
+<path d="M560 60H650V105M650 165V210H560" stroke="var(--sch)"/></g>
+<circle cx="360" cy="40" r="4" fill="var(--ink)"/><circle cx="420" cy="40" r="4" fill="var(--ink)"/>
+<path d="M630 160L650 115 670 160Z" fill="var(--sch)" stroke="var(--sch)" stroke-width="2" stroke-linejoin="round"/><path d="M630 115H670" stroke="var(--sch)" stroke-width="2.6"/><path d="M650 105V115M650 160V165" stroke="var(--sch)" stroke-width="2.6"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink">
+<text x="40" y="132">12 V</text><text x="152" y="108" font-weight="700">+</text><text x="260" y="78" text-anchor="middle">R</text><text x="390" y="70" text-anchor="middle">Schalter</text>
+<text x="520" y="140" text-anchor="end">L</text><text x="684" y="140" fill="var(--sch)">Freilauf-</text><text x="684" y="158" fill="var(--sch)">diode</text>
+<text x="330" y="252" text-anchor="middle" class="mut" font-size="13">Kathode (Strich) zu +: sperrt im Normalbetrieb, leitet erst nach dem Öffnen des Schalters</text></g>
+</svg><figcaption>Eine Spule an einer 12-V-Batterie. Die blaue Freilaufdiode ist der Schutz aus Abschnitt 9.</figcaption></figure>
+
+<h3>Einschalten</h3>
+<p>Schließe den Schalter. Strom beginnt zu fließen und baut um die Windungen ein Magnetfeld auf. Dieses wachsende Feld durchsetzt die eigenen Windungen der Spule, und ein sich <b>änderndes</b> Magnetfeld induziert eine Spannung. Das ist die <b>Selbstinduktion</b>. Nach der lenzschen Regel wirkt die induzierte Spannung der Änderung entgegen, die sie verursacht, deshalb kann der Strom nicht springen. Er steigt stattdessen gleichmäßig an [1][3][4].</p>
+<p>Nach einer Weile ändert sich der Strom nicht mehr. Das Feld ist konstant, die induzierte Spannung verschwindet und eine ideale Spule verhält sich wie ein einfacher Draht. Die Energie steckt jetzt im Magnetfeld. Eine reale Spule hat noch den Widerstand des Kupfers, deshalb bleiben ein kleiner Spannungsabfall und etwas Wärme.</p>
+
+<h3>Ausschalten: woher der Funke kommt</h3>
+<p>Öffne nun den Schalter. Der Strom soll sofort auf null fallen, doch das Feld enthält noch Energie. Während es zusammenbricht, erzeugt die Spule eine Spannung, die den Strom in derselben Richtung weitertreiben will. Hat der Strom keinen anderen Weg, kann diese Spannung sehr hoch werden und als Lichtbogen oder Funke über die sich öffnenden Schaltkontakte springen.</p>
+<div class="note"><span class="lbl">Grundregel</span>Der Strom durch eine ideale Spule kann sich nicht sprunghaft ändern. Der Funke entsteht, weil die Spule eine plötzliche Stromänderung verweigert und die in ihrem Magnetfeld gespeicherte Energie abgibt.</div>
+
+<h2 id="ac">3. Spulen und Wechselstrom</h2>
+<p>Ein Gleichstrom stellt sich auf einen festen Wert ein, danach setzt ihm eine ideale Spule keinen Widerstand mehr entgegen. Ein Wechselstrom ändert sich ständig, deshalb wirkt die Spule ihm dauernd entgegen. Je höher die Frequenz, desto schneller ändert sich der Strom und desto stärker der Widerstand. Dieser Widerstand ist der <b>induktive Blindwiderstand</b> (Abschnitt 7.6). Spulen lassen also Gleichstrom leicht durch, hemmen Wechselstrom aber umso mehr, je höher die Frequenz ist, innerhalb des Frequenzbereichs, für den die Spule gebaut ist.</p>
+
+<h2 id="twins">4. Spule und Kondensator: Spiegelzwillinge</h2>
+<div class="tw"><table class="tbl"><thead><tr><th></th><th>Kondensator (<a href="{{ROOT}}de/learn/capacitor/index.html">Kapitel 3</a>)</th><th>Spule</th></tr></thead><tbody>
+<tr><td><b>Speichert Energie im</b></td><td>elektrischen Feld</td><td>Magnetfeld</td></tr>
+<tr><td><b>Wirkt plötzlichen Änderungen entgegen bei</b></td><td>Spannung</td><td>Strom</td></tr>
+<tr><td><b>Bei Gleichstrom (ideal)</b></td><td>wie eine Unterbrechung</td><td>wie ein Draht</td></tr>
+<tr><td><b>Mit steigender Frequenz</b></td><td>Blindwiderstand sinkt</td><td>Blindwiderstand steigt</td></tr>
+<tr><td><b>Energie</b></td><td>½ <i>C V</i><sup>2</sup></td><td>½ <i>L I</i><sup>2</sup></td></tr>
+</tbody></table></div>
+<p>Gegensätze ergänzen sich gut. Zusammengeschaltet tauschen Kondensator und Spule bei einer bestimmten Frequenz, der <b>Resonanzfrequenz</b>, Energie zwischen elektrischem und magnetischem Feld hin und her. So stellt ein Radio einen Sender ein, und dasselbe Paar bildet die Filter, die die Ausgangsspannung von Netzteilen glätten.</p>
+
+<h2 id="history">5. Geschichte</h2>
+<figure><svg viewBox="0 0 760 170" role="img" aria-label="Zeitleiste von 1820 bis etwa 1900">
+<line x1="30" y1="80" x2="740" y2="80" stroke="var(--line)" stroke-width="4"/>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<g><circle cx="60" cy="80" r="8" fill="var(--cu)"/><text x="60" y="58" font-weight="700" font-size="15" class="ink">1820</text><text x="60" y="108" font-size="13" class="mut">Oersted:</text><text x="60" y="124" font-size="13" class="mut">Strom bewegt</text><text x="60" y="140" font-size="13" class="mut">den Kompass</text></g>
+<g><circle cx="190" cy="80" r="8" fill="var(--cu)"/><text x="190" y="58" font-weight="700" font-size="15" class="ink">1831</text><text x="190" y="108" font-size="13" class="mut">Faraday:</text><text x="190" y="124" font-size="13" class="mut">Induktion</text></g>
+<g><circle cx="310" cy="80" r="8" fill="var(--cu)"/><text x="310" y="58" font-weight="700" font-size="15" class="ink">1832</text><text x="310" y="108" font-size="13" class="mut">Henry:</text><text x="310" y="124" font-size="13" class="mut">Selbstinduktion</text></g>
+<g><circle cx="430" cy="80" r="8" fill="var(--cu)"/><text x="430" y="58" font-weight="700" font-size="15" class="ink">1834</text><text x="430" y="108" font-size="13" class="mut">Lenz:</text><text x="430" y="124" font-size="13" class="mut">Richtungsregel</text></g>
+<g><circle cx="550" cy="80" r="8" fill="var(--cu)"/><text x="550" y="58" font-weight="700" font-size="15" class="ink">1880s</text><text x="550" y="108" font-size="13" class="mut">Heaviside:</text><text x="550" y="124" font-size="13" class="mut">"inductance"</text></g>
+<g><circle cx="680" cy="80" r="8" fill="var(--cu)"/><text x="680" y="58" font-weight="700" font-size="15" class="ink">1893</text><text x="680" y="108" font-size="13" class="mut">Einheit</text><text x="680" y="124" font-size="13" class="mut">Henry</text></g>
+</g></svg><figcaption>Von einer zuckenden Kompassnadel zu einer Maßeinheit.</figcaption></figure>
+<h3>Elektrizität erzeugt Magnetismus (1820)</h3>
+<p>1820 bemerkte der dänische Physiker Hans Christian Oersted in Kopenhagen, dass ein elektrischer Strom eine nahe Kompassnadel bewegte. Er gab die Entdeckung am 21. Juli 1820 in einer vierseitigen lateinischen Schrift bekannt, <i>Experimenta circa effectum conflictus electrici in acum magneticam</i> [5]. Elektrizität und Magnetismus hingen zusammen.</p>
+<h3>Magnetismus erzeugt Elektrizität (1831)</h3>
+<p>Konnte Magnetismus Elektrizität erzeugen? Am 29. August 1831 wickelte Michael Faraday in London zwei getrennte Spulen auf einen Eisenring. Schaltete er den Strom in einer Spule ein oder aus, floss in der anderen kurz ein Strom. Ein konstantes Magnetfeld bewirkte nichts; nur ein sich <b>änderndes</b> Feld erzeugte Strom. Das ist die <b>elektromagnetische Induktion</b>, veröffentlicht 1832 [6].</p>
+<h3>Eine Spule wirkt auf sich selbst (1832) und die Richtungsregel (1834)</h3>
+<p>Im Juli 1832 veröffentlichte der amerikanische Physiker Joseph Henry, dass ein langer, gewickelter Draht beim Unterbrechen des Kreises einen viel stärkeren Funken gibt als ein gerader Draht gleicher Länge: Die Spule wirkte auf sich selbst [7][8]. Diese <b>Selbstinduktion</b> ist das Herzstück jeder Spule. 1834 formulierte Heinrich Friedrich Emil Lenz die Regel für die Richtung: Ein induzierter Strom wirkt stets der Änderung entgegen, die ihn hervorruft [4].</p>
+<h3>Ein Name und eine Einheit</h3>
+<p>Mitte der 1880er-Jahre prägte Oliver Heaviside in der Zeitschrift <i>The Electrician</i> das Wort <b>inductance</b> (Induktivität), zusammen mit „impedance“ (Impedanz) [9]. Im August 1893 benannte der Internationale Elektrikerkongress in Chicago die Einheit der Induktivität nach Joseph Henry <b>Henry</b>; sie war die einzige der acht dort beschlossenen Einheiten, die nach einem Amerikaner benannt wurde [10].</p>
+<h3>Von Telefonleitungen zum Smartphone</h3>
+<p>Heaviside hatte vorhergesagt, dass zusätzliche Induktivität auf langen Leitungen die Verzerrung verringert. Um 1900 setzten George Campbell bei AT&amp;T und Michael Pupin an der Columbia University dies mit <b>Pupinspulen</b> (Belastungsspulen) um, die in Abständen in Telefonleitungen eingebaut wurden, sodass Stimmen viel weiter übertragen werden konnten; Campbell baute 1899 die erste bespulte Versuchsleitung, Pupins Patent erhielt die Priorität [11][12]. Später machten Ferritkerne Spulen kleiner und für höhere Frequenzen geeignet. Heute sitzen winzige Spulen direkt neben den Chips in Handys und Laptops.</p>
+
+<h2 id="types">6. Bauarten</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>Bauart</th><th>Aufbau</th><th>Typischer Einsatz</th></tr></thead><tbody>
+<tr><td><b>Luftspule</b></td><td>Wicklung ohne magnetischen Kern; kleine Induktivität, aber keine Kernverluste und keine Kernsättigung</td><td>Funk- und andere Hochfrequenzschaltungen</td></tr>
+<tr><td><b>Ferritkern</b></td><td>Wicklung auf Ferrit, einem keramischen Magnetwerkstoff</td><td>Schaltnetzteile</td></tr>
+<tr><td><b>Ringkern</b></td><td>Wicklung auf einem ringförmigen Kern, der den Großteil des Feldes im Ring hält</td><td>Netzteile, Filter, geringes Streufeld</td></tr>
+<tr><td><b>Ferritperle</b></td><td>Eine Ferrithülse oder ein Ferritchip um einen Leiter</td><td>Unterdrückung hochfrequenter Störungen auf Kabeln und Versorgungsleitungen</td></tr>
+<tr><td><b>Eisenkern (Drossel)</b></td><td>Wicklung auf geschichteten, isolierten Eisenblechen für große Induktivität</td><td>Netzfrequenz 50 oder 60 Hz, z. B. Vorschaltgeräte und Filter</td></tr>
+<tr><td><b>SMD-Leistungsinduktivität</b></td><td>Kleiner, oft geschirmter Block, auf die Platinenoberfläche gelötet</td><td>Neben Prozessoren in Handys und Laptops, in den Wandlern, die die Spannung absenken</td></tr>
+<tr><td><b>Variable Spule</b></td><td>Wicklung mit verstellbarem Kern, der hinein- oder herausgeschraubt werden kann</td><td>Abstimmkreise</td></tr>
+</tbody></table></div>
+<p>Zwei Spulen mit gemeinsamem Magnetfeld bilden einen <b>Transformator</b>, der in der Serie Basic Electricity behandelt wird. Ingenieure wählen eine Spule nach Induktivität, Nennstrom, Widerstand, Frequenzbereich, Größe und Wärme und legen dafür Windungszahl, Kernmaterial und Abmessungen fest.</p>
+
+<h2 id="formulas">7. Formeln und Rechenbeispiele</h2>
+<h3>7.1 Die Grundregel: Spannung an der Spule</h3>
+<div class="eq"><i>v</i> = <i>L</i> <span class="fr"><span>d<i>i</i></span><span>d<i>t</i></span></span><small>v Spannung an der Spule (V) · L Induktivität (H) · di/dt Änderungsgeschwindigkeit des Stroms (A/s)</small></div>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Der Strom in einer 10-mH-Spule steigt in 1 ms um 1 A: <i>v</i> = 0,010 × 1 / 0,001 = <b>10 V</b>. Schalte nun dieselben 1 A in 1 µs ab: <i>v</i> = 0,010 × 1 / 10<sup>−6</sup> = <b>10 000 V</b> im idealen Modell. Das ist die Abschaltspitze. Eine schnellere Stromänderung bedeutet eine höhere Spannung.</div>
+
+<h3>7.2 Gespeicherte Energie</h3>
+<div class="eq"><i>E</i> = ½ <i>L I</i><sup>2</sup><small>E Energie (J) · I Strom (A)</small></div>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Eine 10-mH-Spule mit 2 A speichert <i>E</i> = ½ × 0,010 × 2<sup>2</sup> = <b>0,02 J</b>. Verdoppelt sich der Strom auf 4 A, wird die gespeicherte Energie viermal so groß, 0,08 J.</div>
+
+<h3>7.3 Die Form der Spule: eine lange Zylinderspule</h3>
+<div class="eq"><i>L</i> = <span class="fr"><span><i>μ</i><sub>0</sub> <i>μ</i><sub>r</sub> <i>N</i><sup>2</sup> <i>A</i></span><span><i>l</i></span></span><small>μ₀ = 4π × 10⁻⁷ H/m (magnetische Feldkonstante) · μr relative Permeabilität des Kerns · N Windungszahl · A Querschnittsfläche (m²) · l Spulenlänge (m)</small></div>
+<p>Diese idealisierte Formel gilt für eine Spule, die lang im Vergleich zu ihrem Durchmesser ist. Die Induktivität wächst mit dem Quadrat der Windungszahl: Bei doppelter Windungszahl und sonst gleichen Größen wird sie etwa viermal so groß [13].</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Eine Luftspule hat 100 Windungen, einen Querschnitt von 1 cm² (10<sup>−4</sup> m²) und eine Länge von 5 cm. <i>L</i> = 4π × 10<sup>−7</sup> × 1 × 100<sup>2</sup> × 10<sup>−4</sup> / 0,05 ≈ <b>25 µH</b>. Mit 200 Windungen wären es etwa 100 µH.</div>
+
+<h3>7.4 Die Zeitkonstante</h3>
+<figure><svg viewBox="0 0 760 240" role="img" aria-label="Strom in einem RL-Kreis steigt zum Endwert: 63,2 Prozent nach einer Zeitkonstante, 99,3 Prozent nach fünf">
+<line x1="60" y1="200" x2="700" y2="200" stroke="var(--ink)" stroke-width="1.5"/><line x1="60" y1="200" x2="60" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="60" y1="50" x2="700" y2="50" stroke="var(--line)" stroke-dasharray="5 4"/>
+<polyline fill="none" stroke="var(--sch)" stroke-width="3" points="60,200.0 84,172.8 108,150.5 132,132.3 156,117.4 180,105.2 204,95.2 228,87.0 252,80.3 276,74.8 300,70.3 324,66.6 348,63.6 372,61.1 396,59.1 420,57.5 444,56.1 468,55.0 492,54.1 516,53.4 540,52.7 564,52.2 588,51.8 612,51.5 636,51.2 660,51.0"/>
+<g stroke="var(--mute)" stroke-dasharray="3 3"><line x1="180" y1="200" x2="180" y2="105"/><line x1="60" y1="105" x2="180" y2="105"/><line x1="660" y1="200" x2="660" y2="51"/></g>
+<circle cx="180" cy="105.2" r="5" fill="var(--sch)"/><circle cx="660" cy="51" r="5" fill="var(--sch)"/>
+<g font-family="Inter,sans-serif" font-size="13" class="ink"><text x="54" y="54" text-anchor="end">I = V/R</text><text x="54" y="109" text-anchor="end">0.632 I</text><text x="54" y="204" text-anchor="end">0</text>
+<text x="180" y="218" text-anchor="middle">τ = L/R</text><text x="300" y="218" text-anchor="middle" class="mut">2τ</text><text x="420" y="218" text-anchor="middle" class="mut">3τ</text><text x="540" y="218" text-anchor="middle" class="mut">4τ</text><text x="660" y="218" text-anchor="middle">5τ</text>
+<text x="192" y="126">63.2 %</text><text x="600" y="40">99.3 %</text><text x="700" y="234" text-anchor="end" class="mut">Zeit →</text></g>
+</svg><figcaption>Strom nach dem Schließen des Schalters in einer Reihenschaltung aus Widerstand und Spule.</figcaption></figure>
+<div class="eq"><i>τ</i> = <span class="fr"><span><i>L</i></span><span><i>R</i></span></span> &nbsp;&nbsp;&nbsp; <i>i</i>(<i>t</i>) = <span class="fr"><span><i>V</i></span><span><i>R</i></span></span> (1 − e<sup>−<i>t</i>/<i>τ</i></sup>)<small>τ Zeitkonstante (s) · R gesamter Reihenwiderstand (Ω)</small></div>
+<p>Nach einer Zeitkonstante erreicht der Strom etwa <b>63,2 %</b> seines Endwerts, nach fünf Zeitkonstanten etwa <b>99,3 %</b> [14].</p>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>10 mH in Reihe mit 10 Ω: τ = 0,010 / 10 = <b>1 ms</b>. Nach etwa 5 ms hat der Strom praktisch seinen Endwert erreicht.</div>
+
+<h3>7.5 Reihe und Parallel</h3>
+<p>Für Spulen, die <b>keinen</b> gemeinsamen magnetischen Fluss haben, gelten dieselben Regeln wie für Widerstände:</p>
+<div class="eq"><i>L</i><sub>series</sub> = <i>L</i><sub>1</sub> + <i>L</i><sub>2</sub> + … &nbsp;&nbsp;&nbsp; <span class="fr"><span>1</span><span><i>L</i><sub>parallel</sub></span></span> = <span class="fr"><span>1</span><span><i>L</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>L</i><sub>2</sub></span></span> + …</div>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Zwei 10-mH-Spulen ergeben in Reihe <b>20 mH</b> und parallel <b>5 mH</b>. Liegen die Spulen so nah beieinander, dass sie Fluss teilen, zählt auch ihre <b>Gegeninduktivität</b>, und diese einfachen Regeln gelten nicht mehr.</div>
+
+<h3>7.6 Induktiver Blindwiderstand</h3>
+<div class="eq"><i>X</i><sub>L</sub> = 2π <i>f L</i><small>X_L Blindwiderstand (Ω) · f Frequenz (Hz), für sinusförmigen Strom</small></div>
+<div class="ex"><span class="lbl">Rechenbeispiel</span>Eine 10-mH-Spule hat <i>X</i><sub>L</sub> ≈ <b>3,14 Ω</b> bei 50 Hz, ≈ <b>62,8 Ω</b> bei 1 kHz und ≈ <b>3,14 kΩ</b> bei 50 kHz. Höhere Frequenz, höherer Blindwiderstand: genau das Gegenteil des Kondensators.</div>
+<p>Du musst nicht alles auswendig lernen. Merke dir eine Idee: <b>Eine Spule wirkt Stromänderungen entgegen</b>, und ein sich ändernder Strom erzeugt eine induzierte Spannung.</p>
+<div class="try"><a class="btn pri" href="{{ROOT}}tools/circuit-simulator/index.html#ex=spike">Ausprobieren: Abschaltspitze im Schaltungssimulator</a></div>
+
+<h2 id="uses">8. Wo Spulen arbeiten</h2>
+<ul>
+<li><b>Leistungswandler.</b> Ein Tiefsetzsteller nutzt eine Spule, um eine niedrigere Ausgangsspannung zu erzeugen, ein Hochsetzsteller eine höhere. Beide brauchen außerdem Schalttransistoren, Dioden oder Synchronschalter, Kondensatoren und eine Regelung; die Spule allein kann das nicht.</li>
+<li><b>Glätten und Filtern.</b> Spulen glätten den Strom in Netzteilen und bilden zusammen mit Kondensatoren Filter.</li>
+<li><b>Gekoppelte Spulen.</b> Zwei Spulen mit gemeinsamem Feld übertragen Energie in Transformatoren und kabellosen Ladegeräten. In einer Zündspule erzeugen ein schnell unterbrochener Strom in einer Wicklung und eine zweite Wicklung mit viel mehr Windungen die Hochspannung für die Zündkerze.</li>
+<li><b>Entstören und Abstimmen.</b> Ferritperlen unterdrücken Störungen; Spulen mit Kondensatoren stimmen Funkschaltungen ab.</li></ul>
+
+<h2 id="safety">9. Grenzwerte und Sicherheit</h2>
+<ul>
+<li><b>Nennstrom und Sättigung.</b> Jede Spule hat Stromgrenzen. Der Kupferwiderstand verursacht Erwärmung, deshalb nennen Datenblätter einen Erwärmungs- bzw. Nennstrom. Bei Spulen mit magnetischem Kern <b>sättigt</b> zu viel Strom außerdem den Kern: Er kann keinen weiteren Fluss aufnehmen, die Induktivität sinkt, der Strom steigt schnell und das Bauteil überhitzt. Datenblätter nennen deshalb auch einen Sättigungsstrom. Prüfe beide.</li>
+<li><b>Die Abschaltspitze.</b> Relais und Motoren sind ebenfalls Spulen. Unterbricht ein Transistor ihren Strom plötzlich, kann die Spannungsspitze ihn zerstören. Eine übliche Lösung bei Gleichstromspulen ist eine <b>Freilaufdiode</b> parallel zur Spule, so angeschlossen, dass sie im Normalbetrieb nicht leitet. Öffnet der Schalter, gibt sie dem Spulenstrom einen sicheren Weg, während das Feld abklingt, und begrenzt die Spannungsspitze [15]. Andere Schaltungen nutzen andere Schutzmaßnahmen, etwa RC-Snubber oder Suppressordioden.</li>
+<li><b>Hochspannung.</b> Große Spulen können gefährliche Spannungen erzeugen. Berühre nie die Anschlüsse einer Spule, während sie geschaltet wird, beachte die Regeln der elektrischen Sicherheit und erzeuge keine Funken als Heimexperiment.</li></ul>
+
+<h2 id="codes">10. Kennzeichnung lesen</h2>
+<p>Größere Spulen tragen ihren Wert meist direkt, zum Beispiel <b>100 µH 3 A</b>; der Nennstrom ist dabei genauso wichtig wie die Induktivität. Viele kleine Spulen nutzen einen Code in <b>Mikrohenry</b> (µH):</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Aufdruck</th><th>Bedeutung</th><th>Wert</th></tr></thead><tbody>
+<tr><td><b>101</b></td><td>10 und eine Null</td><td>100 µH</td></tr>
+<tr><td><b>100</b></td><td>10 ohne Nullen</td><td>10 µH</td></tr>
+<tr><td><b>4R7</b></td><td>R markiert das Komma</td><td>4,7 µH</td></tr>
+<tr><td><span class="sw" style="background:#7b3f1d"></span><span class="sw" style="background:#111"></span><span class="sw" style="background:#111"></span> Braun, Schwarz, Schwarz</td><td>Farbringe wie beim <a href="{{ROOT}}de/learn/resistor/index.html#codes">Widerstandscode</a>: 1, 0, × 1</td><td>10 µH</td></tr>
+</tbody></table></div>
+<p>Nicht jeder Hersteller folgt derselben Konvention, und viele winzige Spulen tragen gar keine Beschriftung. Für eine echte Reparatur oder Entwicklung prüfe das Datenblatt des Herstellers oder miss das Bauteil mit einem LCR-Messgerät.</p>
+
+<h2 id="summary">11. Zusammenfassung und Übungen</h2>
+<ul>
+<li>Eine Spule speichert Energie im Magnetfeld und wirkt Stromänderungen entgegen, nicht dem Strom selbst.</li>
+<li>Der Abschaltfunke ist die Spule, die ihre gespeicherte Energie abgibt, wenn ihr Strom unterbrochen wird.</li>
+<li>Spule und Kondensator sind Spiegelzwillinge: Magnetfeld gegen elektrisches Feld, Strom gegen Spannung, mit der Frequenz steigender gegen fallender Blindwiderstand.</li>
+<li>Oersted (1820), Faraday (1831), Henry (1832) und Lenz (1834) legten die Grundlagen; die Einheit Henry erhielt 1893 ihren Namen.</li>
+<li>Wichtige Formeln: <i>v</i> = <i>L</i> d<i>i</i>/d<i>t</i>, <i>E</i> = ½<i>LI</i><sup>2</sup>, <i>L</i> = <i>μ</i><sub>0</sub><i>μ</i><sub>r</sub><i>N</i><sup>2</sup><i>A</i>/<i>l</i>, τ = <i>L</i>/<i>R</i>, Reihe und Parallel wie bei Widerständen, <i>X</i><sub>L</sub> = 2π<i>fL</i>.</li>
+<li>Beachte Nenn- und Sättigungsstrom und schütze Schalter mit einer Freilaufdiode oder anderer Beschaltung.</li></ul>
+<h3>Übungsaufgaben</h3>
+<details><summary>1. Der Strom in einer 47-µH-Spule ändert sich in 10 µs um 2 A. Welche Spannung tritt an ihr auf?</summary><p><i>v</i> = 47 × 10<sup>−6</sup> × 2 / (10 × 10<sup>−6</sup>) = <b>9,4 V</b>.</p></details>
+<details><summary>2. Wie viel Energie speichert eine 100-µH-Spule bei 3 A?</summary><p><i>E</i> = ½ × 100 × 10<sup>−6</sup> × 3<sup>2</sup> = <b>0,45 mJ</b>.</p></details>
+<details><summary>3. Eine 22-mH-Spule liegt in Reihe mit 220 Ω. Wie groß ist die Zeitkonstante, und wann hat der Strom praktisch seinen Endwert?</summary><p>τ = 0,022 / 220 = <b>0,1 ms</b>; nach etwa 5τ = <b>0,5 ms</b>.</p></details>
+<details><summary>4. Was bedeuten die Aufdrucke 220 und 3R3 auf kleinen Spulen?</summary><p>220 = 22 ohne Nullen = <b>22 µH</b>; 3R3 = <b>3,3 µH</b>.</p></details>
+<details><summary>5. Warum braucht eine von einem Transistor geschaltete Relaisspule eine Freilaufdiode?</summary><p>Schaltet der Transistor ab, kann der Spulenstrom nicht sofort aufhören, und ohne Weg erzeugt er eine hohe Spannungsspitze, die den Transistor zerstören kann. Die Diode gibt dem Strom einen Weg, bis die gespeicherte Energie abgeklungen ist, und begrenzt so die Spannung.</p></details>
+<p>Nächstes Kapitel: <b>die Diode</b>, ein Einwegventil für den elektrischen Strom, wie Gleichrichter Wechsel- in Gleichspannung umwandeln und warum eine Diode Schaltungen vor der Spulenspitze schützt, die du hier kennengelernt hast.</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">12. Quellen</h2><ol>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>. McGraw-Hill, ch. 6 "Capacitors and Inductors" and ch. 7 "First-Order Circuits."</li>
+<li>P. Horowitz and W. Hill, <i>The Art of Electronics</i>, 3rd ed. Cambridge University Press, 2015, ch. 1 (inductors, inductive kick) and ch. 9 (switching converters).</li>
+<li>D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed. Cambridge University Press, ch. 7 (Faraday's law, inductance, energy in magnetic fields).</li>
+<li>H. F. E. Lenz, "Ueber die Bestimmung der Richtung der durch elektrodynamische Vertheilung erregten galvanischen Ströme," <i>Annalen der Physik</i>, vol. 31 (107), pp. 483–494, 1834. <a href="http://gallica.bnf.fr/ark:/12148/bpt6k151161/f499.image">Gallica (BnF) scan</a></li>
+<li>H. C. Ørsted, <i>Experimenta circa effectum conflictus electrici in acum magneticam</i>. Copenhagen, 21 July 1820. <a href="https://library.si.edu/digital-library/book/experimentacirc00orst">Smithsonian Libraries</a>; Linda Hall Library, "Scientist of the Day: Hans Christian Oersted." <a href="https://www.lindahall.org/about/news/scientist-of-the-day/hans-christian-oersted/">lindahall.org</a></li>
+<li>M. Faraday, "Experimental Researches in Electricity," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 122, pp. 125–162, 1832. <a href="https://doi.org/10.1098/rstl.1832.0006">doi:10.1098/rstl.1832.0006</a></li>
+<li>J. Henry, "On the Production of Currents and Sparks of Electricity from Magnetism," <i>American Journal of Science and Arts</i>, vol. 22, pp. 403–408, July 1832. <a href="https://www.biodiversitylibrary.org/page/9077342">Biodiversity Heritage Library</a></li>
+<li>Princeton University, The Joseph Henry Project, "Self Inductance." <a href="https://commons.princeton.edu/josephhenry/joseph-henry/self-inductance/">commons.princeton.edu</a></li>
+<li>"Heaviside, Oliver," <i>Complete Dictionary of Scientific Biography</i> (on his coining of "inductance" and "impedance"). <a href="https://www.encyclopedia.com/people/science-and-technology/physics-biographies/oliver-heaviside">encyclopedia.com</a>; B. J. Hunt, "Oliver Heaviside: A first-rate oddity," <i>Physics Today</i>, vol. 65, no. 11, 2012. <a href="https://doi.org/10.1063/PT.3.1788">doi:10.1063/PT.3.1788</a></li>
+<li>Smithsonian Institution Archives, "Unit of Inductance Named the 'Henry'" (International Congress of Electricians, Chicago, August 1893). <a href="https://siarchives.si.edu/collections/siris_sic_12595">siarchives.si.edu</a></li>
+<li>"Telephone: Problems of interference and attenuation," <i>Encyclopaedia Britannica</i> (loading coils, Pupin and Campbell). <a href="https://www.britannica.com/technology/telephone/Transmission">britannica.com</a></li>
+<li>"The Collected Papers of George Ashley Campbell" (review), <i>Nature</i>, vol. 142, p. 591, 1938. <a href="https://www.nature.com/articles/142591a0.pdf">nature.com</a>; National Inventors Hall of Fame, "Michael Pupin." <a href="https://www.invent.org/inductees/michael-pupin">invent.org</a></li>
+<li>R. A. Serway and J. W. Jewett, <i>Physics for Scientists and Engineers</i>, chapter "Inductance" (inductance of a solenoid, RL circuits, energy in a magnetic field). Cengage.</li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>, ch. 7 "The Source-Free RL Circuit" and "Step Response of an RL Circuit."</li>
+<li>P. Horowitz and W. Hill, <i>The Art of Electronics</i>, 3rd ed., ch. 1, "inductive kick" and its suppression with a diode across the coil.</li>
+</ol></section>
+</article></div>

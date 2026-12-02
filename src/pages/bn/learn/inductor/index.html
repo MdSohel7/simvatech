@@ -1,0 +1,207 @@
+<!--
+title: ইন্ডাক্টর: সেলফ-ইন্ডাকশন, সূত্র, প্রকারভেদ ও কোড · SimvaTech
+description: ইন্ডাক্টর নিয়ে পূর্ণাঙ্গ অধ্যায়: কেন কয়েল কারেন্টের পরিবর্তনে বাধা দেয়, সুইচ বন্ধের স্পার্ক কোথা থেকে আসে, ইন্ডাক্টর বনাম ক্যাপাসিটর, ওরস্টেড থেকে হেনরি পর্যন্ত ইতিহাস, প্রকারভেদ, উদাহরণসহ ছয়টা সূত্র, নিরাপত্তা আর গায়ের লেখা পড়া।
+lang: bn
+nav: learn
+css: article
+-->
+<div class="wrap"><article class="art">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="{{ROOT}}bn/learn/index.html">শিখুন</a> / Basic Electronics / অধ্যায় ৪</div>
+<h1>ইন্ডাক্টর</h1>
+<p class="lead">গাড়ির ব্যাটারি দেয় মাত্র ১২ ভোল্ট, তবু একটা কয়েলের সাহায্যে ইগনিশন সিস্টেম হাজার হাজার ভোল্টের স্পার্ক তৈরি করে। ল্যাপটপ চার্জার, ওয়্যারলেস চার্জার আর স্মার্টফোনেও কয়েল কাজ করে। সামান্য তামার তারের একটা কয়েল কীভাবে এত কিছু করতে পারে?</p>
+<div class="meta"><span>Basic Electronics · অধ্যায় ৪</span><span>পড়তে প্রায় ২০ মিনিট</span><span>লেখক: মো. সোহেল</span></div></div>
+
+<div class="watch"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#e0533d"/><path d="M16 8l10 6-10 6z" fill="#fff"/></svg><div>এই অধ্যায়টা SIMVA7 চ্যানেলের <b>Basic Electronics সিরিজের পর্ব ৪</b>-এর সাথে। <a href="https://www.youtube.com/watch?v=0HUvWC8w450">ইউটিউবে “How a Simple Coil Turns 12 V Into Thousands of Volts” দেখুন</a></div></div>
+
+<div class="goals"><h2>এই অধ্যায়ে যা শিখবেন</h2><ul>
+<li>ইন্ডাক্টর কী আর এর ভেতরে কী থাকে</li>
+<li>কেন কয়েল কারেন্টের পরিবর্তনে বাধা দেয়, আর সুইচ বন্ধের স্পার্ক কোথা থেকে আসে</li>
+<li>ইন্ডাক্টর কীভাবে ক্যাপাসিটরের আয়নার প্রতিচ্ছবি</li>
+<li>ইন্ডাক্টর কীভাবে আবিষ্কৃত হলো, ওরস্টেডের কম্পাস থেকে হেনরি একক পর্যন্ত</li>
+<li>প্রধান ধরনগুলো আর কোনটা কোথায় ব্যবহৃত হয়</li>
+<li>উদাহরণসহ ছয়টা সূত্র</li>
+<li>নিরাপদে ইন্ডাক্টর ব্যবহার আর গায়ের লেখা পড়ার নিয়ম</li></ul></div>
+
+<nav class="toc" aria-label="সূচিপত্র"><h2>সূচিপত্র</h2><ol>
+<li><a href="#what">ইন্ডাক্টর কী</a></li><li><a href="#inside">কয়েলের ভেতরে: সুইচ চালু ও বন্ধ</a></li><li><a href="#ac">ইন্ডাক্টর ও এসি</a></li>
+<li><a href="#twins">ইন্ডাক্টর ও ক্যাপাসিটর: আয়নার যমজ</a></li><li><a href="#history">ইতিহাস</a></li><li><a href="#types">ইন্ডাক্টরের প্রকারভেদ</a></li>
+<li><a href="#formulas">সূত্র ও সমাধান করা উদাহরণ</a></li><li><a href="#uses">ইন্ডাক্টর কোথায় কাজ করে</a></li><li><a href="#safety">রেটিং ও নিরাপত্তা</a></li>
+<li><a href="#codes">গায়ের লেখা পড়া</a></li><li><a href="#summary">সারসংক্ষেপ ও অনুশীলনী</a></li><li><a href="#sources">উৎস</a></li></ol></nav>
+
+<h2 id="what">১. ইন্ডাক্টর কী</h2>
+<p><b>ইন্ডাক্টর</b> এমন একটা উপাদান, যার মধ্য দিয়ে কারেন্ট গেলে এটা একটা <b>চৌম্বক ক্ষেত্রে</b> শক্তি জমা রাখে। সবচেয়ে সাধারণ রূপে এটা অন্তরক আবরণের তার, কয়েলের মতো করে প্যাঁচানো; এর সার্কিট প্রতীক একসারি ছোট লুপ।</p>
+<p>এর প্রধান বৈশিষ্ট্য <b>ইন্ডাক্ট্যান্স</b>, লেখা হয় <i>L</i>, মাপা হয় হেনরি (H)-তে। বাস্তবের মানগুলো প্রায়ই মিলিহেনরি (mH) আর মাইক্রোহেনরি (µH)-তে।</p>
+<div class="note"><span class="lbl">বৈদ্যুতিক জড়তা</span>একটা ভারী ফ্লাইহুইলের কথা ভাবুন: এটা চালু করাও কঠিন, থামানোও কঠিন। বৈদ্যুতিক কারেন্টের বেলায় ইন্ডাক্টরও এমন আচরণ করে। এটা কারেন্টকে বাধা দেয় না, বাধা দেয় কারেন্টের <b>পরিবর্তনকে</b>।</div>
+
+<h2 id="inside">২. কয়েলের ভেতরে: সুইচ চালু ও বন্ধ</h2>
+<p>ইন্ডাক্টরের তিনটা প্রধান অংশ:</p>
+<ul><li><b>তামার তারের কয়েল</b>, এনামেলের পাতলা অন্তরক আস্তরণে মোড়া, যাতে পাশাপাশি প্যাঁচগুলো বৈদ্যুতিকভাবে ছুঁয়ে না যায়।</li>
+<li><b>কোর</b>, কয়েলের ভেতরে। এটা বাতাস হতে পারে, অথবা ফেরাইট বা লোহার মতো চৌম্বক পদার্থ। চৌম্বক কোর ক্ষেত্রকে ঘনীভূত করে, ফলে একই কয়েলে অনেক বেশি ইন্ডাক্ট্যান্স পাওয়া যায়।</li>
+<li><b>দুটো টার্মিনাল</b>, যা দিয়ে এটা সার্কিটে যুক্ত হয়।</li></ul>
+<figure><svg viewBox="0 0 760 260" role="img" aria-label="সিরিজে 12 V ব্যাটারি, রেজিস্টর, সুইচ আর ইন্ডাক্টর, ইন্ডাক্টরের দুই প্রান্তে একটা ফ্লাইব্যাক ডায়োড">
+<g fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 105V40H220M300 40H360M420 40H560V70M560 200V225H120V150"/>
+<path d="M220 40L228 26 244 54 260 26 276 54 292 26 300 40"/>
+<path d="M360 40L414 18"/><path d="M98 112H142M108 122H132M98 132H142M108 142H132"/>
+<path d="M560 70C584 70 584 96 560 96C584 96 584 122 560 122C584 122 584 148 560 148C584 148 584 174 560 174C584 174 584 200 560 200"/>
+<path d="M560 60H650V105M650 165V210H560" stroke="var(--sch)"/></g>
+<circle cx="360" cy="40" r="4" fill="var(--ink)"/><circle cx="420" cy="40" r="4" fill="var(--ink)"/>
+<path d="M630 160L650 115 670 160Z" fill="var(--sch)" stroke="var(--sch)" stroke-width="2" stroke-linejoin="round"/><path d="M630 115H670" stroke="var(--sch)" stroke-width="2.6"/><path d="M650 105V115M650 160V165" stroke="var(--sch)" stroke-width="2.6"/>
+<g font-family="Inter,sans-serif" font-size="14" class="ink">
+<text x="40" y="132">12 V</text><text x="152" y="108" font-weight="700">+</text><text x="260" y="78" text-anchor="middle">R</text><text x="390" y="70" text-anchor="middle">সুইচ</text>
+<text x="520" y="140" text-anchor="end">L</text><text x="684" y="140" fill="var(--sch)">ফ্লাইব্যাক</text><text x="684" y="158" fill="var(--sch)">ডায়োড</text>
+<text x="330" y="252" text-anchor="middle" class="mut" font-size="13">ক্যাথোড (দাগ) + এর দিকে: স্বাভাবিক অবস্থায় বন্ধ, সুইচ খুললে তবেই কারেন্ট চালায়</text></g>
+</svg><figcaption>12 V ব্যাটারি দিয়ে সুইচ করা একটা ইন্ডাক্টর। নীল ফ্লাইব্যাক ডায়োডটা অংশ ৯-এর সুরক্ষা ব্যবস্থা।</figcaption></figure>
+
+<h3>সুইচ চালু</h3>
+<p>সুইচ বন্ধ করুন। কারেন্ট চলতে শুরু করে আর প্যাঁচগুলোর চারপাশে চৌম্বক ক্ষেত্র তৈরি করে। এই বাড়তে থাকা ক্ষেত্র কয়েলের নিজের প্যাঁচগুলোর মধ্য দিয়েই যায়, আর <b>পরিবর্তনশীল</b> চৌম্বক ক্ষেত্র একটা ভোল্টেজ তৈরি করে। একে বলে <b>সেলফ-ইন্ডাকশন</b>। লেঞ্জের সূত্র অনুযায়ী এই আবিষ্ট ভোল্টেজ যে পরিবর্তনের কারণে তৈরি, তারই বিরুদ্ধে কাজ করে, তাই কারেন্ট লাফ দিতে পারে না। বরং ধীরে ধীরে বাড়ে [1][3][4]।</p>
+<p>কিছুক্ষণ পর কারেন্ট আর বদলায় না। ক্ষেত্র স্থির হয়, আবিষ্ট ভোল্টেজ মিলিয়ে যায়, আর আদর্শ ইন্ডাক্টর সাধারণ তারের মতো আচরণ করে। শক্তি এখন চৌম্বক ক্ষেত্রে জমা। বাস্তব কয়েলে তামার কিছু রেজিস্ট্যান্স থাকে, তাই সামান্য ভোল্টেজ ড্রপ আর কিছু তাপ থেকেই যায়।</p>
+
+<h3>সুইচ বন্ধ: স্পার্ক কোথা থেকে আসে</h3>
+<p>এবার সুইচ খুলুন। কারেন্ট মুহূর্তে শূন্যে নামতে চায়, কিন্তু ক্ষেত্রে তখনো শক্তি জমা। ক্ষেত্র ভেঙে পড়ার সময় কয়েল এমন একটা ভোল্টেজ তৈরি করে, যা কারেন্টকে একই দিকে চালু রাখতে চায়। কারেন্টের অন্য কোনো পথ না থাকলে এই ভোল্টেজ অনেক বেশি হয়ে খুলতে থাকা সুইচের কন্টাক্টের মধ্যে আর্ক বা স্পার্ক হয়ে লাফিয়ে পড়তে পারে।</p>
+<div class="note"><span class="lbl">মূল নিয়ম</span>আদর্শ ইন্ডাক্টরের কারেন্ট মুহূর্তে বদলাতে পারে না। স্পার্ক হলো কয়েলের হঠাৎ কারেন্ট পরিবর্তন মেনে না নেওয়া, আর চৌম্বক ক্ষেত্রে জমানো শক্তি ছেড়ে দেওয়া।</div>
+
+<h2 id="ac">৩. ইন্ডাক্টর ও এসি</h2>
+<p>ডিসি কারেন্ট একটা স্থির মানে থিতু হয়, তারপর আদর্শ ইন্ডাক্টর আর কোনো বাধা দেয় না। এসি কারেন্ট কখনো বদলানো থামায় না, তাই ইন্ডাক্টর সারাক্ষণ বাধা দেয়। ফ্রিকোয়েন্সি যত বেশি, কারেন্ট তত দ্রুত বদলায়, বাধাও তত বেশি। এই বাধাকে বলে <b>ইন্ডাকটিভ রিঅ্যাক্ট্যান্স</b> (অংশ ৭.৬)। তাই ইন্ডাক্টর স্থির ডিসি সহজে যেতে দেয়, কিন্তু ফ্রিকোয়েন্সি বাড়লে এসি-তে বাধা ক্রমশ বাড়ায়, কয়েলটা যে ফ্রিকোয়েন্সি পরিসরের জন্য তৈরি তার মধ্যে।</p>
+
+<h2 id="twins">৪. ইন্ডাক্টর ও ক্যাপাসিটর: আয়নার যমজ</h2>
+<div class="tw"><table class="tbl"><thead><tr><th></th><th>ক্যাপাসিটর (<a href="{{ROOT}}bn/learn/capacitor/index.html">অধ্যায় ৩</a>)</th><th>ইন্ডাক্টর</th></tr></thead><tbody>
+<tr><td><b>শক্তি জমায়</b></td><td>বৈদ্যুতিক ক্ষেত্রে</td><td>চৌম্বক ক্ষেত্রে</td></tr>
+<tr><td><b>হঠাৎ পরিবর্তনে বাধা দেয়</b></td><td>ভোল্টেজের</td><td>কারেন্টের</td></tr>
+<tr><td><b>স্থির ডিসি-তে (আদর্শ)</b></td><td>খোলা সার্কিটের মতো</td><td>তারের মতো</td></tr>
+<tr><td><b>ফ্রিকোয়েন্সি বাড়লে</b></td><td>রিঅ্যাক্ট্যান্স কমে</td><td>রিঅ্যাক্ট্যান্স বাড়ে</td></tr>
+<tr><td><b>শক্তি</b></td><td>½ <i>C V</i><sup>2</sup></td><td>½ <i>L I</i><sup>2</sup></td></tr>
+</tbody></table></div>
+<p>বিপরীতেরা মিলে ভালো জুটি হয়। একসাথে জুড়লে ক্যাপাসিটর আর ইন্ডাক্টর একটা নির্দিষ্ট ফ্রিকোয়েন্সিতে, অর্থাৎ <b>রেজোন্যান্ট ফ্রিকোয়েন্সিতে</b>, বৈদ্যুতিক আর চৌম্বক ক্ষেত্রের মধ্যে শক্তি আদান-প্রদান করে। রেডিও এভাবেই একটা স্টেশন ধরে, আর এই জুটিই পাওয়ার সাপ্লাইয়ের আউটপুট পরিষ্কার করার ফিল্টার বানায়।</p>
+
+<h2 id="history">৫. ইতিহাস</h2>
+<figure><svg viewBox="0 0 760 170" role="img" aria-label="১৮২০ থেকে প্রায় ১৯০০ পর্যন্ত সময়রেখা">
+<line x1="30" y1="80" x2="740" y2="80" stroke="var(--line)" stroke-width="4"/>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<g><circle cx="60" cy="80" r="8" fill="var(--cu)"/><text x="60" y="58" font-weight="700" font-size="15" class="ink">1820</text><text x="60" y="108" font-size="13" class="mut">Oersted:</text><text x="60" y="124" font-size="13" class="mut">কারেন্টে নড়ে</text><text x="60" y="140" font-size="13" class="mut">কম্পাস</text></g>
+<g><circle cx="190" cy="80" r="8" fill="var(--cu)"/><text x="190" y="58" font-weight="700" font-size="15" class="ink">1831</text><text x="190" y="108" font-size="13" class="mut">Faraday:</text><text x="190" y="124" font-size="13" class="mut">ইন্ডাকশন</text></g>
+<g><circle cx="310" cy="80" r="8" fill="var(--cu)"/><text x="310" y="58" font-weight="700" font-size="15" class="ink">1832</text><text x="310" y="108" font-size="13" class="mut">Henry:</text><text x="310" y="124" font-size="13" class="mut">সেলফ-ইন্ডাকশন</text></g>
+<g><circle cx="430" cy="80" r="8" fill="var(--cu)"/><text x="430" y="58" font-weight="700" font-size="15" class="ink">1834</text><text x="430" y="108" font-size="13" class="mut">Lenz:</text><text x="430" y="124" font-size="13" class="mut">দিকের নিয়ম</text></g>
+<g><circle cx="550" cy="80" r="8" fill="var(--cu)"/><text x="550" y="58" font-weight="700" font-size="15" class="ink">1880s</text><text x="550" y="108" font-size="13" class="mut">Heaviside:</text><text x="550" y="124" font-size="13" class="mut">"inductance"</text></g>
+<g><circle cx="680" cy="80" r="8" fill="var(--cu)"/><text x="680" y="58" font-weight="700" font-size="15" class="ink">1893</text><text x="680" y="108" font-size="13" class="mut">একক</text><text x="680" y="124" font-size="13" class="mut">হেনরি</text></g>
+</g></svg><figcaption>কেঁপে ওঠা কম্পাসের কাঁটা থেকে একটা পরিমাপের একক।</figcaption></figure>
+<h3>বিদ্যুৎ থেকে চুম্বকত্ব (১৮২০)</h3>
+<p>১৮২০ সালে কোপেনহেগেনে ডেনিশ পদার্থবিদ হান্স ক্রিশ্চিয়ান ওরস্টেড লক্ষ করেন যে বৈদ্যুতিক কারেন্ট কাছের কম্পাসের কাঁটা নাড়িয়ে দিচ্ছে। ১৮২০ সালের ২১ জুলাই চার পৃষ্ঠার একটা লাতিন পুস্তিকায় তিনি আবিষ্কারটা ঘোষণা করেন, <i>Experimenta circa effectum conflictus electrici in acum magneticam</i> [5]। বিদ্যুৎ আর চুম্বকত্ব যে সম্পর্কিত, তা প্রমাণ হলো।</p>
+<h3>চুম্বকত্ব থেকে বিদ্যুৎ (১৮৩১)</h3>
+<p>চুম্বকত্ব কি বিদ্যুৎ তৈরি করতে পারে? ১৮৩১ সালের ২৯ আগস্ট লন্ডনে মাইকেল ফ্যারাডে একটা লোহার আংটায় দুটো আলাদা কয়েল প্যাঁচান। একটা কয়েলের কারেন্ট চালু বা বন্ধ করলে অন্যটায় ক্ষণিকের জন্য কারেন্ট দেখা দিত। স্থির চৌম্বক ক্ষেত্রে কিছুই হতো না; শুধু <b>পরিবর্তনশীল</b> ক্ষেত্রই কারেন্ট তৈরি করত। এটাই <b>তড়িৎচুম্বকীয় আবেশ</b> (ইলেকট্রোম্যাগনেটিক ইন্ডাকশন), প্রকাশিত হয় ১৮৩২ সালে [6]।</p>
+<h3>কয়েল নিজের ওপরই কাজ করে (১৮৩২), আর দিকের নিয়ম (১৮৩৪)</h3>
+<p>১৮৩২ সালের জুলাইয়ে আমেরিকান পদার্থবিদ জোসেফ হেনরি প্রকাশ করেন যে সার্কিট বিচ্ছিন্ন করার সময় লম্বা প্যাঁচানো তার একই দৈর্ঘ্যের সোজা তারের চেয়ে অনেক জোরালো স্পার্ক দেয়: কয়েলটা নিজের ওপরই প্রভাব ফেলছিল [7][8]। এই <b>সেলফ-ইন্ডাকশনই</b> প্রতিটা ইন্ডাক্টরের প্রাণ। ১৮৩৪ সালে হাইনরিখ ফ্রিডরিখ এমিল লেঞ্জ দিকের নিয়মটা দেন: আবিষ্ট কারেন্ট সবসময় যে পরিবর্তন তাকে তৈরি করেছে তার বিরোধিতা করে [4]।</p>
+<h3>একটা নাম আর একটা একক</h3>
+<p>১৮৮০-এর দশকের মাঝামাঝি অলিভার হেভিসাইড <i>The Electrician</i> পত্রিকায় লেখার সময় <b>inductance</b> শব্দটা চালু করেন, সাথে "impedance" শব্দটাও [9]। ১৮৯৩ সালের আগস্টে শিকাগোর আন্তর্জাতিক ইলেকট্রিক্যাল কংগ্রেস জোসেফ হেনরির নামে ইন্ডাক্ট্যান্সের এককের নাম রাখে <b>হেনরি</b>; সেখানে গৃহীত আটটা এককের মধ্যে এটাই একমাত্র, যা একজন আমেরিকানের নামে [10]।</p>
+<h3>টেলিফোন লাইন থেকে স্মার্টফোন</h3>
+<p>হেভিসাইড আগেই বলেছিলেন যে লম্বা লাইনে ইন্ডাক্ট্যান্স যোগ করলে বিকৃতি কমবে। ১৯০০ সালের দিকে AT&amp;T-র জর্জ ক্যাম্পবেল আর কলাম্বিয়া বিশ্ববিদ্যালয়ের মাইকেল পিউপিন টেলিফোন লাইনে নির্দিষ্ট দূরত্বে <b>লোডিং কয়েল</b> বসিয়ে এটা বাস্তবে করে দেখান, ফলে কণ্ঠস্বর অনেক দূর পর্যন্ত যেতে পারল; ১৮৯৯ সালে ক্যাম্পবেল প্রথম লোডেড পরীক্ষামূলক লাইন বানান, আর পেটেন্টে অগ্রাধিকার পায় পিউপিন [11][12]। পরে ফেরাইট কোর ইন্ডাক্টরকে ছোট আর উচ্চ ফ্রিকোয়েন্সির উপযোগী করে। আজ ফোন আর ল্যাপটপের চিপের ঠিক পাশেই থাকে ছোট্ট ইন্ডাক্টর।</p>
+
+<h2 id="types">৬. ইন্ডাক্টরের প্রকারভেদ</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>ধরন</th><th>কীভাবে তৈরি</th><th>সাধারণ ব্যবহার</th></tr></thead><tbody>
+<tr><td><b>এয়ার কোর</b></td><td>চৌম্বক কোর ছাড়া কয়েল; ইন্ডাক্ট্যান্স কম, কিন্তু কোর লস বা কোর স্যাচুরেশন নেই</td><td>রেডিও আর অন্যান্য উচ্চ ফ্রিকোয়েন্সির সার্কিট</td></tr>
+<tr><td><b>ফেরাইট কোর</b></td><td>ফেরাইট নামের সিরামিক চৌম্বক পদার্থের ওপর কয়েল</td><td>সুইচিং পাওয়ার সাপ্লাই</td></tr>
+<tr><td><b>টরয়েড</b></td><td>আংটির মতো কোরে কয়েল, যা ক্ষেত্রের বেশিরভাগ আংটির ভেতরেই ধরে রাখে</td><td>পাওয়ার সাপ্লাই, ফিল্টার, কম বিক্ষিপ্ত ক্ষেত্র</td></tr>
+<tr><td><b>ফেরাইট বিড</b></td><td>পরিবাহীর চারপাশে ফেরাইটের হাতা বা চিপ</td><td>কেবল আর সাপ্লাই লাইনে উচ্চ ফ্রিকোয়েন্সির নয়েজ দমন</td></tr>
+<tr><td><b>আয়রন কোর (চোক)</b></td><td>বেশি ইন্ডাক্ট্যান্সের জন্য স্তরে স্তরে সাজানো অন্তরক লোহার পাতের ওপর কয়েল</td><td>৫০ বা ৬০ Hz মেইন পাওয়ার, যেমন বাতির ব্যালাস্ট আর ফিল্টার</td></tr>
+<tr><td><b>SMD পাওয়ার ইন্ডাক্টর</b></td><td>ছোট, প্রায়ই শিল্ডেড ব্লক, বোর্ডের ওপরে সোল্ডার করা</td><td>ফোন আর ল্যাপটপে প্রসেসরের পাশে, ভোল্টেজ কমানোর কনভার্টারের ভেতরে</td></tr>
+<tr><td><b>ভ্যারিয়েবল ইন্ডাক্টর</b></td><td>এমন কোরসহ কয়েল, যা স্ক্রু করে ভেতরে-বাইরে সরানো যায়</td><td>টিউনিং সার্কিট</td></tr>
+</tbody></table></div>
+<p>একই চৌম্বক ক্ষেত্র ভাগ করে নেওয়া দুটো কয়েল মিলে হয় <b>ট্রান্সফরমার</b>, যা Basic Electricity সিরিজে আছে। ইঞ্জিনিয়াররা ইন্ডাক্টর বাছাই করেন ইন্ডাক্ট্যান্স, কারেন্ট রেটিং, রেজিস্ট্যান্স, ফ্রিকোয়েন্সি পরিসর, আকার আর তাপ দেখে, আর সেই অনুযায়ী প্যাঁচের সংখ্যা, কোরের পদার্থ আর কয়েলের মাপ ঠিক করেন।</p>
+
+<h2 id="formulas">৭. সূত্র ও সমাধান করা উদাহরণ</h2>
+<h3>৭.১ মূল নিয়ম: ইন্ডাক্টরের ভোল্টেজ</h3>
+<div class="eq"><i>v</i> = <i>L</i> <span class="fr"><span>d<i>i</i></span><span>d<i>t</i></span></span><small>v ইন্ডাক্টরের দুই প্রান্তের ভোল্টেজ (V) · L ইন্ডাক্ট্যান্স (H) · di/dt কারেন্ট বদলানোর হার (A/s)</small></div>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা 10 mH ইন্ডাক্টরে কারেন্ট 1 ms-এ 1 A বাড়ল: <i>v</i> = 0.010 × 1 / 0.001 = <b>10 V</b>। এবার সেই 1 A মাত্র 1 µs-এ বন্ধ করুন: আদর্শ মডেলে <i>v</i> = 0.010 × 1 / 10<sup>−6</sup> = <b>10 000 V</b>। এটাই সুইচ বন্ধের স্পাইক। কারেন্ট যত দ্রুত বদলায়, ভোল্টেজ তত বড় হয়।</div>
+
+<h3>৭.২ জমা শক্তি</h3>
+<div class="eq"><i>E</i> = ½ <i>L I</i><sup>2</sup><small>E শক্তি (J) · I কারেন্ট (A)</small></div>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>2 A কারেন্ট বহনকারী 10 mH ইন্ডাক্টর জমায় <i>E</i> = ½ × 0.010 × 2<sup>2</sup> = <b>0.02 J</b>। কারেন্ট দ্বিগুণ হয়ে 4 A হলে জমা শক্তি চার গুণ হয়, 0.08 J।</div>
+
+<h3>৭.৩ কয়েলের আকার: লম্বা সলিনয়েড</h3>
+<div class="eq"><i>L</i> = <span class="fr"><span><i>μ</i><sub>0</sub> <i>μ</i><sub>r</sub> <i>N</i><sup>2</sup> <i>A</i></span><span><i>l</i></span></span><small>μ₀ = 4π × 10⁻⁷ H/m (শূন্যস্থানের পারমিয়াবিলিটি) · μr কোরের রিলেটিভ পারমিয়াবিলিটি · N প্যাঁচের সংখ্যা · A প্রস্থচ্ছেদের ক্ষেত্রফল (m²) · l কয়েলের দৈর্ঘ্য (m)</small></div>
+<p>এই আদর্শ সূত্রটা খাটে এমন কয়েলে, যা ব্যাসের তুলনায় লম্বা। ইন্ডাক্ট্যান্স প্যাঁচের সংখ্যার বর্গের সাথে বাড়ে: বাকি সব এক রেখে প্যাঁচ দ্বিগুণ করলে ইন্ডাক্ট্যান্স প্রায় চার গুণ হয় [13]।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা এয়ার-কোর কয়েলে 100 প্যাঁচ, প্রস্থচ্ছেদ 1 cm² (10<sup>−4</sup> m²), দৈর্ঘ্য 5 cm। <i>L</i> = 4π × 10<sup>−7</sup> × 1 × 100<sup>2</sup> × 10<sup>−4</sup> / 0.05 ≈ <b>25 µH</b>। 200 প্যাঁচ হলে প্রায় 100 µH।</div>
+
+<h3>৭.৪ টাইম কনস্ট্যান্ট</h3>
+<figure><svg viewBox="0 0 760 240" role="img" aria-label="RL সার্কিটে কারেন্ট চূড়ান্ত মানের দিকে বাড়ছে: এক টাইম কনস্ট্যান্টে ৬৩.২ শতাংশ, পাঁচটায় ৯৯.৩ শতাংশ">
+<line x1="60" y1="200" x2="700" y2="200" stroke="var(--ink)" stroke-width="1.5"/><line x1="60" y1="200" x2="60" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="60" y1="50" x2="700" y2="50" stroke="var(--line)" stroke-dasharray="5 4"/>
+<polyline fill="none" stroke="var(--sch)" stroke-width="3" points="60,200.0 84,172.8 108,150.5 132,132.3 156,117.4 180,105.2 204,95.2 228,87.0 252,80.3 276,74.8 300,70.3 324,66.6 348,63.6 372,61.1 396,59.1 420,57.5 444,56.1 468,55.0 492,54.1 516,53.4 540,52.7 564,52.2 588,51.8 612,51.5 636,51.2 660,51.0"/>
+<g stroke="var(--mute)" stroke-dasharray="3 3"><line x1="180" y1="200" x2="180" y2="105"/><line x1="60" y1="105" x2="180" y2="105"/><line x1="660" y1="200" x2="660" y2="51"/></g>
+<circle cx="180" cy="105.2" r="5" fill="var(--sch)"/><circle cx="660" cy="51" r="5" fill="var(--sch)"/>
+<g font-family="Inter,sans-serif" font-size="13" class="ink"><text x="54" y="54" text-anchor="end">I = V/R</text><text x="54" y="109" text-anchor="end">0.632 I</text><text x="54" y="204" text-anchor="end">0</text>
+<text x="180" y="218" text-anchor="middle">τ = L/R</text><text x="300" y="218" text-anchor="middle" class="mut">2τ</text><text x="420" y="218" text-anchor="middle" class="mut">3τ</text><text x="540" y="218" text-anchor="middle" class="mut">4τ</text><text x="660" y="218" text-anchor="middle">5τ</text>
+<text x="192" y="126">63.2 %</text><text x="600" y="40">99.3 %</text><text x="700" y="234" text-anchor="end" class="mut">সময় →</text></g>
+</svg><figcaption>সিরিজ রেজিস্টর-ইন্ডাক্টর সার্কিটে সুইচ চালুর পর কারেন্ট।</figcaption></figure>
+<div class="eq"><i>τ</i> = <span class="fr"><span><i>L</i></span><span><i>R</i></span></span> &nbsp;&nbsp;&nbsp; <i>i</i>(<i>t</i>) = <span class="fr"><span><i>V</i></span><span><i>R</i></span></span> (1 − e<sup>−<i>t</i>/<i>τ</i></sup>)<small>τ টাইম কনস্ট্যান্ট (s) · R মোট সিরিজ রেজিস্ট্যান্স (Ω)</small></div>
+<p>এক টাইম কনস্ট্যান্ট পরে কারেন্ট চূড়ান্ত মানের প্রায় <b>৬৩.২%</b>-এ পৌঁছায়; পাঁচ টাইম কনস্ট্যান্ট পরে প্রায় <b>৯৯.৩%</b>-এ [14]।</p>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>10 Ω-এর সাথে সিরিজে 10 mH: τ = 0.010 / 10 = <b>1 ms</b>। প্রায় 5 ms পরে কারেন্ট কার্যত চূড়ান্ত মানে পৌঁছায়।</div>
+
+<h3>৭.৫ সিরিজ ও প্যারালাল</h3>
+<p>যেসব ইন্ডাক্টর চৌম্বক ফ্লাক্স ভাগ করে <b>না</b>, তাদের নিয়ম রেজিস্টরের মতোই:</p>
+<div class="eq"><i>L</i><sub>series</sub> = <i>L</i><sub>1</sub> + <i>L</i><sub>2</sub> + … &nbsp;&nbsp;&nbsp; <span class="fr"><span>1</span><span><i>L</i><sub>parallel</sub></span></span> = <span class="fr"><span>1</span><span><i>L</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>L</i><sub>2</sub></span></span> + …</div>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>দুটো 10 mH ইন্ডাক্টর সিরিজে দেয় <b>20 mH</b>, প্যারালালে <b>5 mH</b>। কয়েলগুলো এত কাছে থাকলে যে ফ্লাক্স ভাগ হয়, তখন তাদের <b>মিউচুয়াল ইন্ডাক্ট্যান্সও</b> হিসাবে আসে, আর এই সহজ নিয়ম আর খাটে না।</div>
+
+<h3>৭.৬ ইন্ডাকটিভ রিঅ্যাক্ট্যান্স</h3>
+<div class="eq"><i>X</i><sub>L</sub> = 2π <i>f L</i><small>X_L রিঅ্যাক্ট্যান্স (Ω) · f ফ্রিকোয়েন্সি (Hz), সাইন তরঙ্গের কারেন্টের জন্য</small></div>
+<div class="ex"><span class="lbl">সমাধান করা উদাহরণ</span>একটা 10 mH ইন্ডাক্টরের <i>X</i><sub>L</sub> 50 Hz-এ ≈ <b>3.14 Ω</b>, 1 kHz-এ ≈ <b>62.8 Ω</b>, আর 50 kHz-এ ≈ <b>3.14 kΩ</b>। বেশি ফ্রিকোয়েন্সি, বেশি রিঅ্যাক্ট্যান্স: ক্যাপাসিটরের ঠিক উল্টো।</div>
+<p>সব মুখস্থ করার দরকার নেই। একটা কথা মনে রাখুন: <b>ইন্ডাক্টর কারেন্টের পরিবর্তনে বাধা দেয়</b>, আর পরিবর্তনশীল কারেন্ট একটা আবিষ্ট ভোল্টেজ তৈরি করে।</p>
+<div class="try"><a class="btn pri" href="{{ROOT}}tools/circuit-simulator/index.html#ex=spike">নিজে করে দেখুন: সার্কিট সিমুলেটরে সুইচ বন্ধের স্পাইক</a></div>
+
+<h2 id="uses">৮. ইন্ডাক্টর কোথায় কাজ করে</h2>
+<ul>
+<li><b>পাওয়ার কনভার্টার।</b> বাক কনভার্টার ইন্ডাক্টর দিয়ে কম আউটপুট ভোল্টেজ তৈরি করে, বুস্ট কনভার্টার বেশি। দুটোতেই আরও লাগে সুইচিং ট্রানজিস্টর, ডায়োড বা সিনক্রোনাস সুইচ, ক্যাপাসিটর আর কন্ট্রোল সার্কিট; কয়েল একা এই কাজ পারে না।</li>
+<li><b>মসৃণ করা ও ফিল্টার।</b> ইন্ডাক্টর পাওয়ার সাপ্লাইয়ে কারেন্ট মসৃণ করে, আর ক্যাপাসিটরের সাথে মিলে ফিল্টার বানায়।</li>
+<li><b>যুক্ত কয়েল।</b> একই ক্ষেত্র ভাগ করে নেওয়া দুটো কয়েল ট্রান্সফরমার আর ওয়্যারলেস চার্জারে শক্তি পাঠায়। গাড়ির ইগনিশন কয়েলে একটা প্যাঁচে দ্রুত বিচ্ছিন্ন করা কারেন্ট আর অনেক বেশি প্যাঁচের দ্বিতীয় একটা প্যাঁচ মিলে স্পার্ক প্লাগের উচ্চ ভোল্টেজ তৈরি করে।</li>
+<li><b>নয়েজ দমন ও টিউনিং।</b> ফেরাইট বিড ইন্টারফেয়ারেন্স আটকায়; ক্যাপাসিটরের সাথে ইন্ডাক্টর রেডিও সার্কিট টিউন করে।</li></ul>
+
+<h2 id="safety">৯. রেটিং ও নিরাপত্তা</h2>
+<ul>
+<li><b>কারেন্ট রেটিং ও স্যাচুরেশন।</b> প্রতিটা ইন্ডাক্টরের কারেন্টের সীমা আছে। তামার রেজিস্ট্যান্সে তাপ হয়, তাই ডেটাশিটে একটা হিটিং (রেটেড) কারেন্ট দেওয়া থাকে। চৌম্বক কোরের ইন্ডাক্টরে বেশি কারেন্ট কোরকে <b>স্যাচুরেট</b>ও করে: কোর আর বেশি ফ্লাক্স নিতে পারে না, ইন্ডাক্ট্যান্স কমে যায়, কারেন্ট দ্রুত বাড়ে আর উপাদানটা অতিরিক্ত গরম হয়। তাই ডেটাশিটে একটা স্যাচুরেশন কারেন্টও থাকে। দুটোই দেখে নিন।</li>
+<li><b>সুইচ বন্ধের স্পাইক।</b> রিলে আর মোটরও কয়েল। ট্রানজিস্টর হঠাৎ এদের কারেন্ট বন্ধ করলে স্পাইক ট্রানজিস্টরটাকে নষ্ট করে দিতে পারে। ডিসি কয়েলের প্রচলিত সমাধান কয়েলের দুই প্রান্তে একটা <b>ফ্লাইব্যাক ডায়োড</b>, এমনভাবে লাগানো যাতে স্বাভাবিক অবস্থায় কারেন্ট না চালায়। সুইচ খুললে এটা কয়েলের কারেন্টকে নিরাপদ পথ দেয়, ক্ষেত্র মিলিয়ে যাওয়া পর্যন্ত, আর ভোল্টেজ স্পাইক সীমিত রাখে [15]। অন্য সার্কিটে অন্য সুরক্ষা লাগে, যেমন RC স্নাবার বা সাপ্রেসর ডায়োড।</li>
+<li><b>উচ্চ ভোল্টেজ।</b> বড় কয়েল বিপজ্জনক ভোল্টেজ তৈরি করতে পারে। সুইচ করার সময় কখনো কয়েলের টার্মিনাল ছোঁবেন না, বৈদ্যুতিক নিরাপত্তার নিয়ম মানুন, আর বাড়িতে পরীক্ষা হিসেবে স্পার্ক তৈরির চেষ্টা করবেন না।</li></ul>
+
+<h2 id="codes">১০. গায়ের লেখা পড়া</h2>
+<p>বড় ইন্ডাক্টরের গায়ে সাধারণত মান সরাসরি লেখা থাকে, যেমন <b>100 µH 3 A</b>; কারেন্ট রেটিংটাও ইন্ডাক্ট্যান্সের মতোই গুরুত্বপূর্ণ। অনেক ছোট ইন্ডাক্টরে <b>মাইক্রোহেনরিতে</b> (µH) কোড থাকে:</p>
+<div class="tw"><table class="tbl"><thead><tr><th>লেখা</th><th>অর্থ</th><th>মান</th></tr></thead><tbody>
+<tr><td><b>101</b></td><td>10 আর একটা শূন্য</td><td>100 µH</td></tr>
+<tr><td><b>100</b></td><td>10, কোনো শূন্য নেই</td><td>10 µH</td></tr>
+<tr><td><b>4R7</b></td><td>R দশমিক বিন্দু বোঝায়</td><td>4.7 µH</td></tr>
+<tr><td><span class="sw" style="background:#7b3f1d"></span><span class="sw" style="background:#111"></span><span class="sw" style="background:#111"></span> বাদামি, কালো, কালো</td><td><a href="{{ROOT}}bn/learn/resistor/index.html#codes">রেজিস্টর কোডের</a> মতো কালার ব্যান্ড: 1, 0, × 1</td><td>10 µH</td></tr>
+</tbody></table></div>
+<p>সব নির্মাতা একই নিয়ম মানে না, আর অনেক ছোট ইন্ডাক্টরের গায়ে কিছুই লেখা থাকে না। আসল মেরামত বা ডিজাইনের জন্য নির্মাতার ডেটাশিট দেখুন, অথবা LCR মিটার দিয়ে মেপে নিন।</p>
+
+<h2 id="summary">১১. সারসংক্ষেপ ও অনুশীলনী</h2>
+<ul>
+<li>ইন্ডাক্টর চৌম্বক ক্ষেত্রে শক্তি জমায় আর কারেন্টের পরিবর্তনে বাধা দেয়, কারেন্টকে নয়।</li>
+<li>সুইচ বন্ধের স্পার্ক হলো কারেন্ট বিচ্ছিন্ন হলে কয়েলের জমানো শক্তি ছেড়ে দেওয়া।</li>
+<li>ইন্ডাক্টর আর ক্যাপাসিটর আয়নার যমজ: চৌম্বক বনাম বৈদ্যুতিক ক্ষেত্র, কারেন্ট বনাম ভোল্টেজ, ফ্রিকোয়েন্সির সাথে রিঅ্যাক্ট্যান্স বাড়া বনাম কমা।</li>
+<li>ওরস্টেড (১৮২০), ফ্যারাডে (১৮৩১), হেনরি (১৮৩২) আর লেঞ্জ (১৮৩৪) ভিত্তি গড়েছেন; ১৮৯৩ সালে এককের নাম হয় হেনরি।</li>
+<li>মূল সূত্র: <i>v</i> = <i>L</i> d<i>i</i>/d<i>t</i>, <i>E</i> = ½<i>LI</i><sup>2</sup>, <i>L</i> = <i>μ</i><sub>0</sub><i>μ</i><sub>r</sub><i>N</i><sup>2</sup><i>A</i>/<i>l</i>, τ = <i>L</i>/<i>R</i>, সিরিজ ও প্যারালাল রেজিস্টরের মতো, <i>X</i><sub>L</sub> = 2π<i>fL</i>।</li>
+<li>কারেন্ট আর স্যাচুরেশন রেটিং মেনে চলুন, আর ফ্লাইব্যাক ডায়োড বা অন্য সুরক্ষা দিয়ে সুইচ রক্ষা করুন।</li></ul>
+<h3>অনুশীলনী</h3>
+<details><summary>১. একটা 47 µH ইন্ডাক্টরে কারেন্ট 10 µs-এ 2 A বদলাল। এর দুই প্রান্তে কত ভোল্টেজ দেখা দেবে?</summary><p><i>v</i> = 47 × 10<sup>−6</sup> × 2 / (10 × 10<sup>−6</sup>) = <b>9.4 V</b>।</p></details>
+<details><summary>২. 3 A-এ একটা 100 µH ইন্ডাক্টর কত শক্তি জমায়?</summary><p><i>E</i> = ½ × 100 × 10<sup>−6</sup> × 3<sup>2</sup> = <b>0.45 mJ</b>।</p></details>
+<details><summary>৩. একটা 22 mH ইন্ডাক্টর 220 Ω-এর সাথে সিরিজে। টাইম কনস্ট্যান্ট কত, আর কখন কারেন্ট কার্যত চূড়ান্ত মানে পৌঁছাবে?</summary><p>τ = 0.022 / 220 = <b>0.1 ms</b>; প্রায় 5τ = <b>0.5 ms</b> পরে।</p></details>
+<details><summary>৪. ছোট ইন্ডাক্টরের গায়ে 220 আর 3R3 লেখার মানে কী?</summary><p>220 = 22, পরে কোনো শূন্য নেই = <b>22 µH</b>; 3R3 = <b>3.3 µH</b>।</p></details>
+<details><summary>৫. ট্রানজিস্টর দিয়ে চালানো রিলে কয়েলে কেন ফ্লাইব্যাক ডায়োড লাগে?</summary><p>ট্রানজিস্টর বন্ধ হলে কয়েলের কারেন্ট মুহূর্তে থামতে পারে না, আর কোনো পথ না পেলে একটা উচ্চ ভোল্টেজ স্পাইক তৈরি করে, যা ট্রানজিস্টর নষ্ট করে দিতে পারে। ডায়োড জমা শক্তি মিলিয়ে যাওয়া পর্যন্ত কারেন্টকে পথ দেয়, ফলে ভোল্টেজ সীমিত থাকে।</p></details>
+<p>পরের অধ্যায়: <b>ডায়োড</b>, বৈদ্যুতিক কারেন্টের একমুখী ভাল্ব; রেক্টিফায়ার কীভাবে এসি-কে ডিসি বানায়, আর এখানে দেখা কয়েলের স্পাইক থেকে ডায়োড কীভাবে সার্কিট রক্ষা করে।</p>
+
+<section class="refs" id="sources" aria-labelledby="sh"><h2 id="sh">১২. উৎস</h2><ol>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>. McGraw-Hill, ch. 6 "Capacitors and Inductors" and ch. 7 "First-Order Circuits."</li>
+<li>P. Horowitz and W. Hill, <i>The Art of Electronics</i>, 3rd ed. Cambridge University Press, 2015, ch. 1 (inductors, inductive kick) and ch. 9 (switching converters).</li>
+<li>D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed. Cambridge University Press, ch. 7 (Faraday's law, inductance, energy in magnetic fields).</li>
+<li>H. F. E. Lenz, "Ueber die Bestimmung der Richtung der durch elektrodynamische Vertheilung erregten galvanischen Ströme," <i>Annalen der Physik</i>, vol. 31 (107), pp. 483–494, 1834. <a href="http://gallica.bnf.fr/ark:/12148/bpt6k151161/f499.image">Gallica (BnF) scan</a></li>
+<li>H. C. Ørsted, <i>Experimenta circa effectum conflictus electrici in acum magneticam</i>. Copenhagen, 21 July 1820. <a href="https://library.si.edu/digital-library/book/experimentacirc00orst">Smithsonian Libraries</a>; Linda Hall Library, "Scientist of the Day: Hans Christian Oersted." <a href="https://www.lindahall.org/about/news/scientist-of-the-day/hans-christian-oersted/">lindahall.org</a></li>
+<li>M. Faraday, "Experimental Researches in Electricity," <i>Philosophical Transactions of the Royal Society of London</i>, vol. 122, pp. 125–162, 1832. <a href="https://doi.org/10.1098/rstl.1832.0006">doi:10.1098/rstl.1832.0006</a></li>
+<li>J. Henry, "On the Production of Currents and Sparks of Electricity from Magnetism," <i>American Journal of Science and Arts</i>, vol. 22, pp. 403–408, July 1832. <a href="https://www.biodiversitylibrary.org/page/9077342">Biodiversity Heritage Library</a></li>
+<li>Princeton University, The Joseph Henry Project, "Self Inductance." <a href="https://commons.princeton.edu/josephhenry/joseph-henry/self-inductance/">commons.princeton.edu</a></li>
+<li>"Heaviside, Oliver," <i>Complete Dictionary of Scientific Biography</i> (on his coining of "inductance" and "impedance"). <a href="https://www.encyclopedia.com/people/science-and-technology/physics-biographies/oliver-heaviside">encyclopedia.com</a>; B. J. Hunt, "Oliver Heaviside: A first-rate oddity," <i>Physics Today</i>, vol. 65, no. 11, 2012. <a href="https://doi.org/10.1063/PT.3.1788">doi:10.1063/PT.3.1788</a></li>
+<li>Smithsonian Institution Archives, "Unit of Inductance Named the 'Henry'" (International Congress of Electricians, Chicago, August 1893). <a href="https://siarchives.si.edu/collections/siris_sic_12595">siarchives.si.edu</a></li>
+<li>"Telephone: Problems of interference and attenuation," <i>Encyclopaedia Britannica</i> (loading coils, Pupin and Campbell). <a href="https://www.britannica.com/technology/telephone/Transmission">britannica.com</a></li>
+<li>"The Collected Papers of George Ashley Campbell" (review), <i>Nature</i>, vol. 142, p. 591, 1938. <a href="https://www.nature.com/articles/142591a0.pdf">nature.com</a>; National Inventors Hall of Fame, "Michael Pupin." <a href="https://www.invent.org/inductees/michael-pupin">invent.org</a></li>
+<li>R. A. Serway and J. W. Jewett, <i>Physics for Scientists and Engineers</i>, chapter "Inductance" (inductance of a solenoid, RL circuits, energy in a magnetic field). Cengage.</li>
+<li>C. K. Alexander and M. N. O. Sadiku, <i>Fundamentals of Electric Circuits</i>, ch. 7 "The Source-Free RL Circuit" and "Step Response of an RL Circuit."</li>
+<li>P. Horowitz and W. Hill, <i>The Art of Electronics</i>, 3rd ed., ch. 1, "inductive kick" and its suppression with a diode across the coil.</li>
+</ol></section>
+</article></div>
