@@ -65,7 +65,7 @@
 
 <section class="card"><h3>DC supply (gate)</h3><p class="sub">0 … 30 V, 0 … 3 A · sets U<sub>GK</sub></p>
 <label for="u2">Voltage (V)</label><input id="u2" type="number" min="0" max="30" step="0.01" value="10">
-<input id="u2r" type="range" min="0" max="20" step="0.01" value="10" aria-label="Gate supply voltage">
+<input id="u2r" type="range" min="0" max="30" step="0.01" value="10" aria-label="Gate supply voltage">
 <div class="lcd" id="d2"></div>
 <button class="tog on" id="o2">Output ON</button></section>
 
@@ -133,10 +133,11 @@
 <div id="msg" class="msg"></div>
 
 <h2 style="margin-top:18px">Analysis</h2>
-<div class="row"><div><label for="fa">Straight-line fit from I<sub>T</sub> (A)</label><input id="fa" type="number" step="0.1" min="0" value="2"></div><div><label for="fb">to I<sub>T</sub> (A)</label><input id="fb" type="number" step="0.1" min="0" placeholder="max"></div></div>
+<div id="anaF"><div class="row"><div><label for="fa">Straight-line fit from I<sub>T</sub> (A)</label><input id="fa" type="number" step="0.1" min="0" value="2"></div><div><label for="fb">to I<sub>T</sub> (A)</label><input id="fb" type="number" step="0.1" min="0" placeholder="max"></div></div>
 <label for="iref">Read U<sub>T</sub> at I<sub>T</sub> = (A)</label>
 <input id="iref" type="number" step="0.1" min="0" value="5">
-<label class="chk"><input type="checkbox" id="tan" checked>Show straight-line approximation (U<sub>T0</sub>, r<sub>T</sub>)</label>
+<label class="chk"><input type="checkbox" id="tan" checked>Show straight-line approximation (U<sub>T0</sub>, r<sub>T</sub>)</label></div>
+<div id="anaH" hidden><label for="ublk">Thyristor counts as blocking above U<sub>T</sub> = (V)</label><input id="ublk" type="number" step="0.1" min="0" placeholder="auto: half the highest voltage"><label class="chk"><input type="checkbox" id="ihl" checked>Show the holding current line</label></div>
 <label class="chk"><input type="checkbox" id="pts" checked>Show measurement points</label>
 <label class="chk"><input type="checkbox" id="fine" checked>Show small grid cells</label>
 <div class="row"><div><label for="gx">Cell width (U<sub>T</sub>)</label><input id="gx" type="number" min="0" step="any" value="100"></div><div><label for="gxu">unit</label><select id="gxu"><option value="0.001" selected>mV</option><option value="1">V</option></select></div></div>
@@ -167,6 +168,7 @@
 <summary>How the values are calculated</summary>
 <p><b>Virtual lab model.</b> A thyristor is a four-layer p-n-p-n device. Once it has been triggered, the two inner layers are flooded with charge carriers and the device conducts like a single forward-biased PIN diode, so its on-state voltage follows the diode law plus an ohmic part: U<sub>T</sub> = n·U<sub>t</sub>·ln(1 + I<sub>T</sub>/I<sub>S</sub>) + r·I<sub>T</sub> (Sze &amp; Ng, chapters 2 and 11). In the model the gate triggers the thyristor when U<sub>GK</sub> ≥ U<sub>GT</sub>. Without a gate signal it keeps conducting only if the anode current has once reached the latching current I<sub>L</sub>, and it switches off as soon as the current falls below the holding current I<sub>H</sub> (definitions as in IEC 60747-6). Forward breakover is not modelled, because 30 V is far below the breakover voltage of any power thyristor. The electronic load in CC mode sinks its current setpoint; its power setpoint P caps U<sub>load</sub>·I. While the thyristor blocks, the load is fully open and the whole supply voltage lies across the thyristor. The meters read the node voltages and the branch current where they are connected, with the sign given by their polarity, and optional Gaussian noise.</p>
 <p><b>Straight-line approximation U<sub>T0</sub> and r<sub>T</sub>.</b> Data sheets describe the on-state characteristic with two numbers: the threshold voltage U<sub>T0</sub> and the slope resistance r<sub>T</sub>, so that U<sub>T</sub> ≈ U<sub>T0</sub> + r<sub>T</sub>·I<sub>T</sub>. With them the conduction loss is P = U<sub>T0</sub>·I<sub>T(AV)</sub> + r<sub>T</sub>·I<sub>T(RMS)</sub>². The tool fits a least-squares straight line to U<sub>T</sub> over I<sub>T</sub> in the current range you choose (by default from 2 A to the highest current, the part that matters for losses). U<sub>T0</sub> is where the line meets I<sub>T</sub> = 0, and r<sub>T</sub> is its slope. A different fit range gives slightly different values, because the real curve is not straight.</p>
+<p><b>Holding current I<sub>H</sub>.</b> With the gate voltage at 0 V, a conducting thyristor stays on only while its current is at least the holding current. As the current setpoint is turned down, the voltage across the thyristor stays near 1 V until the current falls below I<sub>H</sub>; then the thyristor blocks, the current drops to zero and the full supply voltage appears across it. The tool splits the points into conducting (U<sub>T</sub> below the limit you set, by default half the highest voltage) and blocking, and reports the lowest current at which the thyristor still conducted. The true I<sub>H</sub> lies between this value and the next lower setpoint, so the step size of the current sets the accuracy. I<sub>H</sub> depends on temperature and is lower when the device is warm.</p>
 <p><b>U<sub>T</sub> at a chosen current.</b> Linear interpolation between the two measurements on either side of that current.</p>
 <p class="small">Background: IEC 60747-6:2016, Semiconductor devices – Part 6: Discrete devices – Thyristors; S. M. Sze and K. K. Ng, <i>Physics of Semiconductor Devices</i>, 3rd ed., Wiley, 2007; N. Mohan, T. M. Undeland and W. P. Robbins, <i>Power Electronics: Converters, Applications and Design</i>, 3rd ed., Wiley, 2003.</p>
 </details>
@@ -186,7 +188,7 @@ const ILAB=document.querySelector(".ilab"),PROBE=document.createElement("span");
 function rcol(n){PROBE.style.color=`var(${n})`;return getComputedStyle(PROBE).color}
 
 const $=id=>document.getElementById(id);
-let rows=[],ncol=0,pts=[],an=null,GEO=null;
+let rows=[],ncol=0,pts=[],an=null,GEO=null,MODE="forward";
 
 function parse(text){
   const out=[];
@@ -211,7 +213,17 @@ function slopeAt(P,i,h){ // least-squares slope over i-h..i+h
   for(let k=a;k<=b;k++){const[x,y]=P[k];n++;sx+=x;sy+=y;sxx+=x*x;sxy+=x*y}
   const d=n*sxx-sx*sx;return d>0?(n*sxy-sx*sy)/d:0;
 }
+function analyseH(P){
+  if(P.length<3) return null;
+  const umax=Math.max(...P.map(p=>p[0])),ub=$("ublk").value.trim()===""?umax/2:+$("ublk").value;
+  const C=P.filter(p=>p[0]<ub&&p[1]>0.0005),B=P.filter(p=>p[0]>=ub);
+  if(!C.length)return{ih:null,nc:0,nb:B.length,ub};
+  const m=C.reduce((a,p)=>p[1]<a[1]?p:a);
+  const ublock=B.length?B.reduce((a,p)=>a+p[0],0)/B.length:null;
+  return{ih:m[1],uh:m[0],nc:C.length,nb:B.length,ub,ublock};
+}
 function analyse(P){
+  if(MODE==="holding")return analyseH(P);
   if(P.length<4) return null;
   const S=[...P].sort((a,b)=>a[1]-b[1]);
   const imax=S[S.length-1][1],umax=S[S.length-1][0];
@@ -237,9 +249,9 @@ function draw(pal){
   if(xmin==null)xmin=Math.floor(Math.min(0,...xs));
   if(xmax==null){const m=Math.max(0.5,...xs)*1.08,st=m<=2?0.2:m<=6?0.5:1;xmax=Math.ceil(m/st)*st}
   if(ymin==null)ymin=Math.floor(Math.min(0,...ys));
-  if(ymax==null)ymax=Math.ceil(Math.max(...ys,1)*1.08);
+  if(ymax==null){const m=Math.max(...ys,0.01)*1.08,st=m<=0.1?0.01:m<=0.5?0.05:m<=2?0.2:1;ymax=Math.ceil(m/st-1e-9)*st}
   if(!(xmax>xmin))xmax=xmin+1; if(!(ymax>ymin))ymax=ymin+1;
-  const step=r=>r<=1.2?0.1:r<=3?0.2:r<=6?0.5:r<=16?1:r<=40?2:5;   // labelled (major) grid
+  const step=r=>r<=0.12?0.01:r<=0.3?0.02:r<=0.6?0.05:r<=1.2?0.1:r<=3?0.2:r<=6?0.5:r<=16?1:r<=40?2:5;   // labelled (major) grid
   const gx=(+$("gx").value||0)*(+$("gxu").value),gy=(+$("gy").value||0)*(+$("gyu").value);
   const nx=gx>0?(xmax-xmin)/gx:0,ny=gy>0?(ymax-ymin)/gy:0,fine=$("fine").checked&&gx>0&&gy>0&&nx<=600&&ny<=600;
   const mxv=+$("mx").value,myv=+$("my").value;
@@ -263,13 +275,18 @@ function draw(pal){
   const ttl=$("ttl").value.replace(/[<>&]/g,"").replace(/I_T/g,'I<tspan baseline-shift="sub" font-size="12">T</tspan>').replace(/U_T/g,'U<tspan baseline-shift="sub" font-size="12">T</tspan>');
   g+=`<text x="${L}" y="28" fill="${c.ink}" font-size="17" font-weight="700">${ttl}</text>`;
   g+=`<clipPath id="cp"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath><g clip-path="url(#cp)">`;
-  if(an&&$("tan").checked&&an.vt0!=null&&an.rt>0){const u2=Math.min(xmax,an.vt0+an.rt*ymax);g+=`<line x1="${X(an.vt0)}" y1="${Y(0)}" x2="${X(u2)}" y2="${Y((u2-an.vt0)/an.rt)}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/>`}
+  if(MODE==="holding"&&an&&an.ih!=null&&$("ihl").checked){const yh=Y(an.ih);g+=`<line x1="${L}" y1="${yh}" x2="${L+pw}" y2="${yh}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/>`}
+  if(MODE!=="holding"&&an&&$("tan").checked&&an.vt0!=null&&an.rt>0){const u2=Math.min(xmax,an.vt0+an.rt*ymax);g+=`<line x1="${X(an.vt0)}" y1="${Y(0)}" x2="${X(u2)}" y2="${Y((u2-an.vt0)/an.rt)}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/>`}
   const S=[...pts].sort((a,b)=>a[0]-b[0]);
-  if(S.length)g+=`<polyline fill="none" stroke="${c.cu}" stroke-width="2.6" stroke-linejoin="round" points="${S.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`;
+  if(MODE==="holding"&&an&&an.ih!=null){const C=pts.filter(p=>p[0]<an.ub);
+   g+=`<polyline fill="none" stroke="${c.cu}" stroke-width="2.6" stroke-linejoin="round" points="${C.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`;
+   if(an.ublock!=null)g+=`<line x1="${X(an.uh)}" y1="${Y(an.ih)}" x2="${X(an.ublock)}" y2="${Y(0)}" stroke="${c.cu}" stroke-width="1.6" stroke-dasharray="3 5"/><text x="${X(an.ublock)-8}" y="${Y(0)-40}" text-anchor="end" fill="${c.mut}" font-size="13">turn-off: thyristor blocks</text>`}
+  else if(S.length)g+=`<polyline fill="none" stroke="${c.cu}" stroke-width="2.6" stroke-linejoin="round" points="${S.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`;
   if($("pts").checked)for(const p of pts)g+=`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3" fill="${c.bg}" stroke="${c.cu}" stroke-width="1.6"/>`;
   g+=`</g>`;
-  if(an&&an.uref!=null){g+=`<circle cx="${X(an.uref)}" cy="${Y(an.iref)}" r="6" fill="none" stroke="${c.blue}" stroke-width="2.2"/><text x="${X(an.uref)-10}" y="${Y(an.iref)-12}" text-anchor="end" fill="${c.blue}" font-size="13.5" font-weight="600">U<tspan baseline-shift="sub" font-size="10">T</tspan> = ${fmt(an.uref,3)} V at ${fmt(an.iref,2)} A</text>`}
-  if(an&&$("tan").checked&&an.vt0!=null){const ly=T+28;g+=`<line x1="${L+12}" y1="${ly-5}" x2="${L+44}" y2="${ly-5}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/><text x="${L+52}" y="${ly}" fill="${c.grn}" font-size="13.5" font-weight="600">straight-line approximation: U<tspan baseline-shift="sub" font-size="10">T0</tspan> = ${fmt(an.vt0,3)} V, r<tspan baseline-shift="sub" font-size="10">T</tspan> = ${fmt(an.rt*1000,1)} mΩ</text>`}
+  if(MODE==="holding"&&an&&an.ih!=null){g+=`<circle cx="${X(an.uh)}" cy="${Y(an.ih)}" r="7" fill="none" stroke="${c.blue}" stroke-width="2.4"/><text x="${X(an.uh)+12}" y="${Y(an.ih)-10}" fill="${c.blue}" font-size="14" font-weight="700">I<tspan baseline-shift="sub" font-size="10">H</tspan> ≈ ${fmt(an.ih*1000,1)} mA</text>`}
+  if(MODE!=="holding"&&an&&an.uref!=null){g+=`<circle cx="${X(an.uref)}" cy="${Y(an.iref)}" r="6" fill="none" stroke="${c.blue}" stroke-width="2.2"/><text x="${X(an.uref)-10}" y="${Y(an.iref)-12}" text-anchor="end" fill="${c.blue}" font-size="13.5" font-weight="600">U<tspan baseline-shift="sub" font-size="10">T</tspan> = ${fmt(an.uref,3)} V at ${fmt(an.iref,2)} A</text>`}
+  if(MODE!=="holding"&&an&&$("tan").checked&&an.vt0!=null){const ly=T+28;g+=`<line x1="${L+12}" y1="${ly-5}" x2="${L+44}" y2="${ly-5}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/><text x="${L+52}" y="${ly}" fill="${c.grn}" font-size="13.5" font-weight="600">straight-line approximation: U<tspan baseline-shift="sub" font-size="10">T0</tspan> = ${fmt(an.vt0,3)} V, r<tspan baseline-shift="sub" font-size="10">T</tspan> = ${fmt(an.rt*1000,1)} mΩ</text>`}
   if(!pts.length)g+=`<text x="${L+pw/2}" y="${T+ph/2}" text-anchor="middle" fill="${c.mut}" font-size="16">Open a file or paste the measured values</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif">${g}</svg>`;
 }
@@ -288,6 +305,15 @@ function update(){
   an=analyse(pts);
   $("plot").outerHTML=draw(screenPal()).replace("<svg ",'<svg id="plot" role="img" aria-label="Thyristor forward characteristic plot" style="width:100%;height:auto;display:block" ');
   hover();
+  $("anaF").hidden=MODE==="holding";$("anaH").hidden=MODE!=="holding";
+  if(MODE==="holding"){
+   $("res").innerHTML=an?`
+   <div><span>Holding current I<sub>H</sub> (lowest current at which the thyristor still conducted)</span><b>${an.ih==null?"–":fmt(an.ih*1000,1)+" mA"}</b></div>
+   <div><span>U<sub>T</sub> at that point</span><b>${fmt(an.uh,3)} V</b></div>
+   <div><span>Voltage after turn-off (blocking)</span><b>${an.ublock==null?"–":fmt(an.ublock,2)+" V"}</b></div>
+   <div><span>Points conducting / blocking</span><b>${an.nc} / ${an.nb}</b></div>`:"";
+   $("note").textContent=!an?"":an.nb===0?"No blocking point found: the thyristor never switched off. Was the gate voltage set back to 0 V before reducing the current?":an.ih==null?"No conducting point found: the thyristor was already blocking. Trigger it first (gate on, current about 200 mA), then set the gate voltage to 0 V.":"The holding current lies between this value and the next lower current setpoint; a finer current step gives a more exact value.";
+   return}
   $("res").innerHTML=an?`
    <div><span>Threshold voltage U<sub>T0</sub> (straight line, ${an.nfit} points, ${fmt(an.fa,1)}–${fmt(an.fb,1)} A)</span><b>${fmt(an.vt0,3)} V</b></div>
    <div><span>Slope resistance r<sub>T</sub></span><b>${fmt(an.rt==null?null:an.rt*1000,1)} mΩ</b></div>
@@ -315,12 +341,14 @@ $("png").onclick=()=>{const img=new Image(),k=2.5;img.onload=()=>{const cv=docum
 $("csv").onclick=()=>dl("thyristor_forward_characteristic.csv",new Blob(["U_T (V);I_T (A)\n"+pts.map(p=>p[0]+";"+p[1]).join("\n")],{type:"text/csv"}));
 $("file").onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{$("raw").value=t;load(t)});e.target.value=""};
 $("raw").oninput=()=>load($("raw").value);
-for(const id of["cu","ci","su","si","fa","fb","iref","tan","pts","ttl","fine","gx","gxu","gy","gyu","mx","my","x0","x1","y0","y1"])$(id).addEventListener("input",update);
+for(const id of["cu","ci","su","si","fa","fb","iref","tan","ublk","ihl","pts","ttl","fine","gx","gxu","gy","gyu","mx","my","x0","x1","y0","y1"])$(id).addEventListener("input",update);
 $("demo").onclick=()=>{ // illustrative values only, not a measurement
   let t="UT\tIT  (demo, not measured)\n";for(let k=0;k<200;k++){const i=7*k/199,u=2*0.025852*Math.log(1+i/1e-8)+0.04*i;t+=u.toFixed(4)+"\t"+i.toFixed(4)+"\n"}
   $("raw").value=t;load(t);$("msg").textContent+=" These are made-up demo values for trying the tool, not a real thyristor measurement."};
 $("auto").onclick=()=>{for(const i of["x0","x1","y0","y1"])$(i).value="";update()};
-$("zoom").onclick=()=>{if(!an)return;const S=[...pts].filter(p=>p[1]<=1.05).sort((a,b)=>a[1]-b[1]);if(!S.length)return;
+$("zoom").onclick=()=>{if(!an)return;
+ if(MODE==="holding"){if(an.ih==null)return;const C=pts.filter(p=>p[0]<an.ub);const u0=Math.min(...C.map(p=>p[0])),u1=Math.max(...C.map(p=>p[0]));
+  $("x0").value=Math.max(0,Math.floor((u0-0.05)*20)/20);$("x1").value=Math.ceil((u1+0.05)*20)/20;$("y0").value=0;$("y1").value=Math.max(0.02,Math.ceil(Math.min(Math.max(...C.map(p=>p[1])),an.ih*5)*1.1*100)/100);update();return}const S=[...pts].filter(p=>p[1]<=1.05).sort((a,b)=>a[1]-b[1]);if(!S.length)return;
  const u1=Math.ceil((Math.max(...S.map(p=>p[0]))+0.05)*10)/10;$("x0").value=0;$("x1").value=Math.min(u1,5);$("y0").value=0;$("y1").value=1.1;update()};
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",update);
 load("");
@@ -333,7 +361,7 @@ const PIN={
  p2p:{x:865,y:165,d:"l",n:"Gate supply +"},p2n:{x:930,y:255,d:"b",n:"Gate supply −"},
  vp:{x:600,y:210,d:"t",n:"Voltmeter +"},vn:{x:600,y:290,d:"b",n:"Voltmeter −"}};
 const FIG=[["p1p","elp"],["eln","ap"],["an","a"],["k","p1n"],["p2p","g"],["p2n","k"],["vp","a"],["vn","k"]];
-let wires=[],pick=null,REC=null,LATCH=false;
+let wires=[],pick=null,REC=null,LATCH=false,REC_W="";
 try{const w=JSON.parse(localStorage.getItem("thy-wires")||"null");if(Array.isArray(w))wires=w.filter(x=>Array.isArray(x)&&PIN[x[0]]&&PIN[x[1]]&&x[0]!==x[1])}catch(e){}
 const saveW=()=>{try{localStorage.setItem("thy-wires",JSON.stringify(wires))}catch(e){}};
 
@@ -470,6 +498,7 @@ $("rec").onclick=()=>{
  const st=lab();
  if(!st.ck.ok){$("rmsg").innerHTML="<b>The circuit is not complete.</b> Finish the wiring first.";return}
  if(st.r.A===null||st.r.V===null){$("rmsg").innerHTML="<b>Both meters must be connected</b> before recording.";return}
+ const EX=EXPS.find(e=>e.mode===MODE);if(EX&&EX.start){const w=EX.start();if(w.startsWith("<b>The"))return void($("rmsg").innerHTML=w);REC_W=w}else REC_W="";
  const N=Math.max(5,Math.min(2000,Math.round(num("rn")))),D=Math.max(0.5,num("rd")),i0=num("rf"),i1=num("rt"),auto=$("rmode").value==="auto";
  const data=[];let k=0;
  const hdr=`U (V)\tI (A)\t# simulated in the virtual lab, voltmeter: ${st.ck.vTxt.replace(/<[^>]+>/g,"")}`;
@@ -480,10 +509,10 @@ $("rec").onclick=()=>{
   data.push([s.r.V,s.r.A]);k++;
   $("rp").style.width=(100*k/N)+"%";
   if(k%Math.max(1,Math.round(N/50))===0||k===N){const t=hdr+"\n"+data.map(p=>p[0].toFixed(4)+"\t"+p[1].toFixed(4)).join("\n");$("raw").value=t;load(t)}
-  if(k>=N){stopRec(`Recording finished: ${N} values in ${D} s. ${st.ck.vTxt.startsWith("U<sub>T</sub>")?"":"<b>Note:</b> the voltmeter did not measure U<sub>T</sub>, so the x-axis is "+st.ck.vTxt+"."} As in the lab, set the current setpoint back to zero afterwards.`)}
+  if(k>=N){stopRec(`Recording finished: ${N} values in ${D} s. ${st.ck.vTxt.startsWith("U<sub>T</sub>")?"":"<b>Note:</b> the voltmeter did not measure U<sub>T</sub>, so the x-axis is "+st.ck.vTxt+"."} ${MODE==="holding"&&an&&an.ih!=null?"Holding current: about "+fmt(an.ih*1000,1)+" mA. ":""}As in the lab, set the current setpoint back to zero afterwards.`)}
  },Math.max(10,D*1000/N))};
  $("rec").disabled=true;$("recstop").disabled=false;$("rp").style.width="0";
- $("rmsg").innerHTML=auto?"Recording … the current setpoint is turned from "+i0+" A to "+i1+" A.":"Recording … turn the current setpoint slider of the load now.";
+ $("rmsg").innerHTML=(auto?"Recording … the current setpoint is turned from "+i0+" A to "+i1+" A.":"Recording … turn the current setpoint slider of the load now.")+(REC_W?" "+REC_W:"");
 };
 
 /* ===== experiments: each one sets up the bench for one characteristic curve ===== */
@@ -492,7 +521,15 @@ const EXPS=[
   desc:"On-state (forward) characteristic: the voltage across the conducting thyristor as its current rises from 0 to 7 A, with a steady gate signal.",
   set:{u1:30,i1:10,u2:10,iset:0,pset:206},rec:{rf:0,rt:7,rn:200,rd:60},
   title:"Forward characteristic I_T = f(U_T) of the thyristor",
-  proc:"Typical procedure: U<sub>GK</sub> = 10 V and U<sub>DC</sub> = 30 V; load in CC mode with P = 206 W and I = 0 A; switch the load input on; then record while the current setpoint is turned from 0 to 7 A (200 values in about 60 s). The values go straight into the plot below."}
+  proc:"Typical procedure: U<sub>GK</sub> = 10 V and U<sub>DC</sub> = 30 V; load in CC mode with P = 206 W and I = 0 A; switch the load input on; then record while the current setpoint is turned from 0 to 7 A (200 values in about 60 s). The values go straight into the plot below.",
+  mode:"forward",isr:{max:10,step:0.01},plot:{gx:100,gxu:"0.001",gy:100,gyu:"0.001"},zoom:"Zoom to the knee (0–1 A)"},
+ {id:"holding",tab:"Holding current I<sub>H</sub>",
+  desc:"Holding current: trigger the thyristor, remove the gate signal and turn the current down until the thyristor blocks. The lowest current at which it still conducts is the holding current I<sub>H</sub>.",
+  set:{u1:10,i1:10,u2:30,iset:0,pset:206},rec:{rf:0.36,rt:0,rn:100,rd:30},
+  title:"Characteristic I_T = f(U_T) of the thyristor for determining the holding current",
+  proc:"Typical procedure: U<sub>GK</sub> = 30 V and U<sub>DC</sub> = 10 V; load in CC mode with P = 206 W and I = 0 A; switch the load input on; set I = 200 mA (the thyristor fires); then set U<sub>GK</sub> = 0 V (it stays on, latched); record while the current setpoint is turned down from 360 mA until the thyristor blocks (100 values in about 30 s). Afterwards set the current to zero and the load to standby.",
+  mode:"holding",isr:{max:0.5,step:0.001},plot:{gx:100,gxu:"0.001",gy:10,gyu:"0.001"},zoom:"Zoom to I<sub>H</sub>",
+  start:()=>{const s=lab().s;return s.I>0.0005?(s.trig?"<b>Note:</b> the gate voltage is still on, so the thyristor will not switch off. Set U<sub>GK</sub> = 0 V first, as in the procedure.":""):"<b>The thyristor is not conducting.</b> Switch the load input on, set I = 200 mA with the gate voltage on so that it fires, then set U<sub>GK</sub> = 0 V and start again."}}
 ];
 function selectExp(id,keep){
  const x=EXPS.find(e=>e.id===id)||EXPS[0];
@@ -500,6 +537,8 @@ function selectExp(id,keep){
  $("expd").innerHTML=x.desc+(EXPS.length<2?" More experiments with this circuit will appear here as tabs.":"");
  if(!keep){for(const[k,v]of Object.entries(x.set))$(k).value=v;$("u2r").value=$("u2").value;$("isr").value=$("iset").value;
   for(const[k,v]of Object.entries(x.rec))$(k).value=v;$("ttl").value=x.title}
+ MODE=x.mode;$("isr").max=x.isr.max;$("isr").step=x.isr.step;$("iset").step=x.isr.step;$("zoom").innerHTML=x.zoom;
+ if(!keep){for(const[k,v]of Object.entries(x.plot))$(k).value=v;for(const i of["x0","x1","y0","y1"])$(i).value=""}
  $("rmsg").innerHTML=x.proc;
  try{history.replaceState(null,"","#exp="+x.id)}catch(e){}
  lab();update();
