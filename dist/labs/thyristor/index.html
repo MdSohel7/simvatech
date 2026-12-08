@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Thyristor Lab: Virtual Experiment on the Forward Characteristic · SimvaTech</title>
+<meta name="description" content="Wire a DC supply, an electronic load, meters and a thyristor, trigger it from the gate, record U_T and I_T and plot the forward characteristic with threshold voltage and slope resistance.">
+<link rel="canonical" href="https://simvatech.com/labs/thyristor/">
+
+<meta property="og:title" content="Thyristor Lab: Virtual Experiment on the Forward Characteristic · SimvaTech">
+<meta property="og:description" content="Wire a DC supply, an electronic load, meters and a thyristor, trigger it from the gate, record U_T and I_T and plot the forward characteristic with threshold voltage and slope resistance.">
+<meta property="og:url" content="https://simvatech.com/labs/thyristor/">
+<meta property="og:site_name" content="SimvaTech">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+
+.ilab{--bg:light-dark(#f6f7f9,#121417);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#16181c,#eceef1);--mut:light-dark(#555b65,#a6adb8);--line:light-dark(#d9dde3,#2f343c);--grid2:light-dark(#a9b0ba,#56606c);--cu:light-dark(#b3561f,#e88a55);--blue:light-dark(#1f5fa8,#6fa8e8);--grn:light-dark(#1d7a46,#5cc48a)}
+.ilab *{box-sizing:border-box}
+.ilab{font-size:15px;line-height:1.5}.ilab .grid{display:grid;grid-template-columns:340px 1fr;gap:18px}
+@media(max-width:860px){.ilab .grid{grid-template-columns:1fr}}.ilab .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.ilab label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}.ilab input,.ilab select,.ilab textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}.ilab textarea{height:170px;font:13px/1.4 ui-monospace,Consolas,monospace;resize:vertical}.ilab .row{display:flex;gap:8px}.ilab .row>*{flex:1}.ilab button,.ilab .file{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:8px;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.ilab button.pri,.ilab .file{background:#b3561f;border-color:#b3561f;color:#fff}.ilab .file input{display:none}.ilab .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ilab .chk{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink);margin:6px 0}.ilab .chk input{width:auto}.ilab #plot{width:100%;height:auto;display:block}.ilab .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}.ilab .res div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ilab .res b{display:block;font-size:20px}.ilab .res span{font-size:12.5px;color:var(--mut)}.ilab .msg{font-size:13.5px;color:var(--mut);margin-top:8px}.ilab .msg.err{color:#c0392b}.ilab details{margin-top:18px}.ilab summary{cursor:pointer;font-weight:600}.ilab .small{font-size:13px;color:var(--mut)}.ilab .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0 18px}.ilab .lab .card h3{margin:0 0 2px;font-size:15px}.ilab .lab .card .sub{font-size:12.5px;color:var(--mut);margin:0 0 6px}.ilab .lcd{font:600 19px/1.2 ui-monospace,Consolas,monospace;background:light-dark(#e8f0e6,#0f1a12);color:light-dark(#173d22,#9be3b0);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;text-align:right}.ilab .lcd small{display:block;font:12px system-ui,sans-serif;color:var(--mut);text-align:left}.ilab .tog{width:100%;margin-top:8px}.ilab .tog.on{background:#1d7a46;border-color:#1d7a46;color:#fff}.ilab input[type=range]{padding:0;accent-color:#b3561f}.ilab #bsvg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}.ilab #bsvg .pin{cursor:crosshair}.ilab #bsvg .wire{cursor:pointer}.ilab .stat{font-size:14px;margin-top:8px;padding:8px 12px;border-radius:8px;border:1px solid var(--line)}.ilab .stat.ok{border-color:#1d7a46}.ilab .stat.bad{border-color:#c0392b}.ilab .stat ul{margin:4px 0 0;padding-left:20px}.ilab .prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}.ilab .prog i{display:block;height:100%;width:0;background:#b3561f}.ilab .sec{font-size:20px;margin:26px 0 10px}
+
+.ilab h2{font-size:17px;margin:0 0 10px;letter-spacing:0}.ilab h2.sec{font-size:21px;margin:28px 0 10px}
+.ilab .exps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.ilab .exps button{border-radius:999px;padding:8px 16px}.ilab .exps button[aria-selected=true]{background:#b3561f;border-color:#b3561f;color:#fff}
+.ilab .card{display:block}
+
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c4622d"/><path d="M5 16h5l2-5 3 10 3-10 3 10 2-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simva<b>Tech</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../learn/index.html">Learn</a><a href="../../tools/index.html">Tools</a><a href="../../labs/index.html" aria-current="page">Labs</a><a href="../../about/index.html">About</a></nav>
+<nav class="langs" aria-label="Language"><a href="../../labs/thyristor/index.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="../../de/index.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../../bn/index.html" hreflang="bn" lang="bn" title="বাংলা">বাংলা</a></nav>
+<button class="theme-btn" type="button" aria-label="Colour theme" title="Colour theme"></button>
+</div></header>
+<main>
+<div class="wrap">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="../../labs/index.html">Labs</a> / Thyristor</div>
+<h1>Thyristor lab: record the characteristic curves</h1>
+<p class="lead">A virtual lab bench for the thyristor (SCR): wire the circuit yourself, set the supplies and the electronic load, record the measurement and plot the curve. You can also load your own real measurement into the plotter. Everything runs in your browser.</p></div>
+<div class="ilab">
+<h2 class="sec" style="margin-top:8px">Experiments with this circuit</h2>
+<div class="exps" role="tablist" id="exps"></div>
+<p class="small" id="expd"></p>
+
+
+
+<h2 class="sec">1 · Connect the circuit</h2>
+<section class="card">
+<p class="small" style="margin-top:0">Click a terminal, then a second terminal, to lay a wire. Click a wire to remove it. Esc cancels. The check below tells you whether the circuit is complete and what each meter measures.</p>
+<svg id="bsvg" viewBox="0 0 1000 480" role="img" aria-label="Lab bench: DC supply, electronic load, ammeter, thyristor, gate supply and voltmeter with their terminals"></svg>
+<div class="btns"><button id="autow">Wire as in the reference circuit</button><button id="clrw">Remove all wires</button></div>
+<div id="wstat" class="stat"></div>
+</section>
+
+<h2 class="sec">2 · Set the instruments</h2>
+<div class="lab">
+<section class="card"><h3>DC supply (table)</h3><p class="sub">0 … 30 V, 0 … 10 A · anode circuit</p>
+<label for="u1">Voltage U<sub>DC</sub> (V)</label><input id="u1" type="number" min="0" max="30" step="0.1" value="30">
+<label for="i1">Current limit (A)</label><input id="i1" type="number" min="0" max="10" step="0.1" value="10">
+<div class="lcd" id="d1"></div>
+<button class="tog on" id="o1">Output ON</button></section>
+
+<section class="card"><h3>DC supply (gate)</h3><p class="sub">0 … 30 V, 0 … 3 A · sets U<sub>GK</sub></p>
+<label for="u2">Voltage (V)</label><input id="u2" type="number" min="0" max="30" step="0.01" value="10">
+<input id="u2r" type="range" min="0" max="20" step="0.01" value="10" aria-label="Gate supply voltage">
+<div class="lcd" id="d2"></div>
+<button class="tog on" id="o2">Output ON</button></section>
+
+<section class="card"><h3>Electronic load EL 9400-050</h3><p class="sub">Mode CC (constant current), level control "A"</p>
+<div class="row"><div><label for="iset">Current setpoint I (A)</label><input id="iset" type="number" min="0" max="50" step="0.01" value="0"></div>
+<div><label for="pset">Power setpoint P (W)</label><input id="pset" type="number" min="0" max="2400" step="1" value="206"></div></div>
+<input id="isr" type="range" min="0" max="10" step="0.01" value="0" aria-label="Selection encoder: current setpoint">
+<div class="lcd" id="d3" style="font-size:17px"></div>
+<button class="tog" id="o3">Input OFF</button></section>
+
+<section class="card"><h3>Meters</h3><p class="sub">Readings as the instruments are wired</p>
+<div class="lcd" id="dA"></div><div class="lcd" id="dV"></div>
+<p class="small" id="dI"></p></section>
+</div>
+
+<details class="card" id="thyp"><summary>Thyristor and load data (customise the model)</summary>
+<p class="small">A conducting thyristor behaves like a forward-biased PIN diode: U<sub>T</sub> = n·U<sub>t</sub>·ln(1 + I<sub>T</sub>/I<sub>S</sub>) + r·I<sub>T</sub>, with U<sub>t</sub> = 25.85 mV. It is triggered when the gate voltage reaches U<sub>GT</sub>, stays on without a gate signal once the current has reached the latching current I<sub>L</sub>, and switches off when the current falls below the holding current I<sub>H</sub>. The default numbers are typical, not the data of the thyristor in your lab: enter values from its data sheet, or your own, to see how they change the curve.</p>
+<div class="lab" style="margin:8px 0 0">
+<div><label for="pn">Emission coefficient n</label><input id="pn" type="number" step="0.1" min="0.5" value="2"></div>
+<div><label for="pis">Saturation current I<sub>S</sub> (nA)</label><input id="pis" type="number" step="any" min="0" value="10"></div>
+<div><label for="pr">Ohmic resistance r (mΩ)</label><input id="pr" type="number" step="1" min="0" value="40"></div>
+<div><label for="pvgt">Gate trigger voltage U<sub>GT</sub> (V)</label><input id="pvgt" type="number" step="0.1" min="0" value="1"></div>
+<div><label for="pil">Latching current I<sub>L</sub> (mA)</label><input id="pil" type="number" step="1" min="0" value="40"></div>
+<div><label for="pih">Holding current I<sub>H</sub> (mA)</label><input id="pih" type="number" step="1" min="0" value="20"></div>
+<div><label for="prl">Load minimum resistance (Ω)</label><input id="prl" type="number" step="0.01" min="0" value="0.05"></div>
+<div><label for="nzv">Voltmeter noise σ (mV)</label><input id="nzv" type="number" step="1" min="0" value="0"></div>
+<div><label for="nzi">Ammeter noise σ (mA)</label><input id="nzi" type="number" step="1" min="0" value="0"></div>
+</div>
+<div class="btns"><button id="prst">Back to default values</button></div>
+</details>
+
+<h2 class="sec">3 · Record the measurement</h2>
+<section class="card">
+<div class="lab" style="margin:0">
+<div><label for="rmode">How the current setpoint changes</label><select id="rmode"><option value="auto">Turn the Selection encoder automatically</option><option value="hand">I turn the encoder (slider) myself</option></select></div>
+<div class="row"><div><label for="rf">From (A)</label><input id="rf" type="number" step="0.1" value="0"></div><div><label for="rt">To (A)</label><input id="rt" type="number" step="0.1" value="7"></div></div>
+<div class="row"><div><label for="rn">Values</label><input id="rn" type="number" min="5" max="2000" step="1" value="200"></div><div><label for="rd">Duration (s)</label><input id="rd" type="number" min="0.5" step="0.5" value="60"></div></div>
+</div>
+<div class="btns"><button class="pri" id="rec">Start recording</button><button id="recstop" disabled>Stop</button><button id="fast">Fast: 3 s</button></div>
+<div class="prog"><i id="rp"></i></div>
+<p class="small" id="rmsg"></p>
+</section>
+
+<h2 class="sec">4 · Plot and analysis</h2>
+<div class="grid">
+<section class="card">
+<h2>Measured data</h2>
+<div class="btns" style="margin-top:0">
+<label class="file">Open file…<input type="file" id="file" accept=".txt,.csv,.dat,.tsv,text/plain"></label>
+<button id="demo">Demo data</button>
+</div>
+<label for="raw">Or paste the values (one measurement per line; tab, space, semicolon or comma separated; decimal comma is fine)</label>
+<textarea id="raw" spellcheck="false" placeholder="UT    IT
+0.000  0.000
+0.512  0.035
+…"></textarea>
+<div class="row">
+<div><label for="cu">U<sub>T</sub> column</label><select id="cu"></select></div>
+<div><label for="ci">I<sub>T</sub> column</label><select id="ci"></select></div>
+</div>
+<div class="row">
+<div><label for="su">U<sub>T</sub> unit in file</label><select id="su"><option value="1">V</option><option value="0.001">mV</option></select></div>
+<div><label for="si">I<sub>T</sub> unit in file</label><select id="si"><option value="1">A</option><option value="0.001">mA</option></select></div>
+</div>
+<div id="msg" class="msg"></div>
+
+<h2 style="margin-top:18px">Analysis</h2>
+<div class="row"><div><label for="fa">Straight-line fit from I<sub>T</sub> (A)</label><input id="fa" type="number" step="0.1" min="0" value="2"></div><div><label for="fb">to I<sub>T</sub> (A)</label><input id="fb" type="number" step="0.1" min="0" placeholder="max"></div></div>
+<label for="iref">Read U<sub>T</sub> at I<sub>T</sub> = (A)</label>
+<input id="iref" type="number" step="0.1" min="0" value="5">
+<label class="chk"><input type="checkbox" id="tan" checked>Show straight-line approximation (U<sub>T0</sub>, r<sub>T</sub>)</label>
+<label class="chk"><input type="checkbox" id="pts" checked>Show measurement points</label>
+<label class="chk"><input type="checkbox" id="fine" checked>Show small grid cells</label>
+<div class="row"><div><label for="gx">Cell width (U<sub>T</sub>)</label><input id="gx" type="number" min="0" step="any" value="100"></div><div><label for="gxu">unit</label><select id="gxu"><option value="0.001" selected>mV</option><option value="1">V</option></select></div></div>
+<div class="row"><div><label for="gy">Cell height (I<sub>T</sub>)</label><input id="gy" type="number" min="0" step="any" value="100"></div><div><label for="gyu">unit</label><select id="gyu"><option value="0.001" selected>mA</option><option value="1">A</option></select></div></div>
+<div class="row"><div><label for="mx">Labelled line every (V)</label><input id="mx" type="number" min="0" step="any" placeholder="auto"></div><div><label for="my">Labelled line every (A)</label><input id="my" type="number" min="0" step="any" placeholder="auto"></div></div>
+<p class="small" id="gridmsg"></p>
+<h2 style="margin-top:18px">Axis range <span class="small">(empty = automatic)</span></h2>
+<div class="row"><div><label for="x0">U<sub>T</sub> from (V)</label><input id="x0" type="number" step="0.1"></div><div><label for="x1">to (V)</label><input id="x1" type="number" step="0.1"></div></div>
+<div class="row"><div><label for="y0">I<sub>T</sub> from (A)</label><input id="y0" type="number" step="0.1"></div><div><label for="y1">to (A)</label><input id="y1" type="number" step="0.1"></div></div>
+<div class="btns"><button id="zoom">Zoom to the knee (0–1 A)</button><button id="auto">Full range</button></div>
+<label for="ttl">Figure title</label>
+<input id="ttl" value="Forward characteristic I_T = f(U_T) of the thyristor">
+</section>
+
+<section class="card">
+<svg id="plot" viewBox="0 0 1000 720" role="img" aria-label="Thyristor forward characteristic plot"></svg>
+<div class="btns">
+<button class="pri" id="png">Download PNG (for report)</button>
+<button id="svg">Download SVG</button>
+<button id="csv">Download CSV</button>
+</div>
+<div class="res" id="res"></div>
+<p class="small" id="note"></p>
+</section>
+</div>
+
+<details class="card">
+<summary>How the values are calculated</summary>
+<p><b>Virtual lab model.</b> A thyristor is a four-layer p-n-p-n device. Once it has been triggered, the two inner layers are flooded with charge carriers and the device conducts like a single forward-biased PIN diode, so its on-state voltage follows the diode law plus an ohmic part: U<sub>T</sub> = n·U<sub>t</sub>·ln(1 + I<sub>T</sub>/I<sub>S</sub>) + r·I<sub>T</sub> (Sze &amp; Ng, chapters 2 and 11). In the model the gate triggers the thyristor when U<sub>GK</sub> ≥ U<sub>GT</sub>. Without a gate signal it keeps conducting only if the anode current has once reached the latching current I<sub>L</sub>, and it switches off as soon as the current falls below the holding current I<sub>H</sub> (definitions as in IEC 60747-6). Forward breakover is not modelled, because 30 V is far below the breakover voltage of any power thyristor. The electronic load in CC mode sinks its current setpoint; its power setpoint P caps U<sub>load</sub>·I. While the thyristor blocks, the load is fully open and the whole supply voltage lies across the thyristor. The meters read the node voltages and the branch current where they are connected, with the sign given by their polarity, and optional Gaussian noise.</p>
+<p><b>Straight-line approximation U<sub>T0</sub> and r<sub>T</sub>.</b> Data sheets describe the on-state characteristic with two numbers: the threshold voltage U<sub>T0</sub> and the slope resistance r<sub>T</sub>, so that U<sub>T</sub> ≈ U<sub>T0</sub> + r<sub>T</sub>·I<sub>T</sub>. With them the conduction loss is P = U<sub>T0</sub>·I<sub>T(AV)</sub> + r<sub>T</sub>·I<sub>T(RMS)</sub>². The tool fits a least-squares straight line to U<sub>T</sub> over I<sub>T</sub> in the current range you choose (by default from 2 A to the highest current, the part that matters for losses). U<sub>T0</sub> is where the line meets I<sub>T</sub> = 0, and r<sub>T</sub> is its slope. A different fit range gives slightly different values, because the real curve is not straight.</p>
+<p><b>U<sub>T</sub> at a chosen current.</b> Linear interpolation between the two measurements on either side of that current.</p>
+<p class="small">Background: IEC 60747-6:2016, Semiconductor devices – Part 6: Discrete devices – Thyristors; S. M. Sze and K. K. Ng, <i>Physics of Semiconductor Devices</i>, 3rd ed., Wiley, 2007; N. Mohan, T. M. Undeland and W. P. Robbins, <i>Power Electronics: Converters, Applications and Design</i>, 3rd ed., Wiley, 2003.</p>
+</details>
+
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div>© 2026 SimvaTech · Learn electronics and power engineering by doing</div>
+<nav aria-label="Footer"><a href="../../about/index.html">About</a><a href="../../terms/index.html">Terms of use</a><a href="../../datenschutz/index.html">Privacy policy (Datenschutz)</a><a href="../../impressum/index.html">Legal notice (Impressum)</a></nav>
+</div></footer>
+<script>{const tb=document.querySelector('.theme-btn'),R=document.documentElement,I={auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'},L={auto:'auto',light:'light',dark:'dark'};const show=()=>{const t=R.dataset.theme||'auto';tb.innerHTML=I[t];tb.dataset.state=t;tb.title=tb.getAttribute('aria-label').split(':')[0]+': '+L[t]};show();tb.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'}[R.dataset.theme||'auto'];if(n==='auto')delete R.dataset.theme;else R.dataset.theme=n;try{n==='auto'?localStorage.removeItem('st-theme'):localStorage.setItem('st-theme',n)}catch(e){};show()})}</script>
+<script>{let to;const say=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(to);to=setTimeout(()=>t.hidden=true,5000)};document.querySelectorAll('[data-soon]').forEach(e=>{const f=ev=>{if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();say(e.dataset.soon)};e.addEventListener('click',f);e.addEventListener('keydown',f)})}</script>
+<script>{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}</script>
+<script>
+const ILAB=document.querySelector(".ilab"),PROBE=document.createElement("span");PROBE.style.display="none";ILAB.append(PROBE);
+function rcol(n){PROBE.style.color=`var(${n})`;return getComputedStyle(PROBE).color}
+
+const $=id=>document.getElementById(id);
+let rows=[],ncol=0,pts=[],an=null,GEO=null;
+
+function parse(text){
+  const out=[];
+  for(let line of text.split(/\r?\n/)){
+    line=line.trim(); if(!line) continue;
+    let tok=line.split(/[\t; ]+/).filter(Boolean);
+    if(tok.length===1&&tok[0].includes(",")) tok=tok[0].split(",");
+    const nums=tok.map(t=>{t=t.replace(",",".");return /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t)?parseFloat(t):NaN});
+    if(nums.length&&nums.every(Number.isFinite)) out.push(nums);
+  }
+  return out;
+}
+function load(text){
+  rows=parse(text); ncol=Math.max(0,...rows.map(r=>r.length));
+  const keep=[$("cu").value,$("ci").value];
+  for(const s of ["cu","ci"]) $(s).innerHTML=Array.from({length:ncol},(_,i)=>`<option value="${i}">Column ${i+1}</option>`).join("");
+  if(ncol>=2){$("cu").value=(+keep[0]<ncol?keep[0]:0)||0;$("ci").value=(keep[1]!==""&&+keep[1]<ncol&&keep[1]!==keep[0])?keep[1]:1}
+  update();
+}
+function slopeAt(P,i,h){ // least-squares slope over i-h..i+h
+  const a=Math.max(0,i-h),b=Math.min(P.length-1,i+h);let n=0,sx=0,sy=0,sxx=0,sxy=0;
+  for(let k=a;k<=b;k++){const[x,y]=P[k];n++;sx+=x;sy+=y;sxx+=x*x;sxy+=x*y}
+  const d=n*sxx-sx*sx;return d>0?(n*sxy-sx*sy)/d:0;
+}
+function analyse(P){
+  if(P.length<4) return null;
+  const S=[...P].sort((a,b)=>a[1]-b[1]);
+  const imax=S[S.length-1][1],umax=S[S.length-1][0];
+  const fa=+$("fa").value||0,fbv=$("fb").value.trim(),fb=fbv===""?imax:+fbv,iref=+$("iref").value||0;
+  const F=S.filter(p=>p[1]>=fa&&p[1]<=fb);let vt0=null,rt=null;
+  if(F.length>=3){let n=0,sx=0,sy=0,sxx=0,sxy=0;for(const[u,i]of F){n++;sx+=i;sy+=u;sxx+=i*i;sxy+=i*u}
+   const d=n*sxx-sx*sx;if(d>0){rt=(n*sxy-sx*sy)/d;vt0=(sy-rt*sx)/n}}
+  let uref=null;
+  for(let k=1;k<S.length;k++){const[u0,i0]=S[k-1],[u1,i1]=S[k];if(i0<=iref&&i1>=iref&&i1>i0){uref=u0+(iref-i0)*(u1-u0)/(i1-i0);break}}
+  const blocked=P.some(p=>p[0]>5&&Math.abs(p[1])<0.01);
+  return {vt0,rt,nfit:F.length,fa,fb,iref:uref==null?null:iref,uref,imax,umax,blocked};
+}
+function nice(max){const e=Math.pow(10,Math.floor(Math.log10(max||1)));for(const m of[1,2,2.5,5,10])if(m*e*5>=max)return m*e;return 10*e}
+const fu=(v,u)=>v<1?+(v*1000).toPrecision(4)+" m"+u:+v.toPrecision(4)+" "+u;
+const fmt=(v,d=2)=>v==null||!isFinite(v)?"–":v.toFixed(d);
+
+function draw(pal){
+  const W=1000,H=720,L=72,R=24,T=48,B=60,pw=W-L-R,ph=H-T-B;
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const lim=0;
+  const ax=id=>{const v=$(id).value.trim();return v===""?null:+v};
+  let xmin=ax("x0"),xmax=ax("x1"),ymin=ax("y0"),ymax=ax("y1");
+  if(xmin==null)xmin=Math.floor(Math.min(0,...xs));
+  if(xmax==null){const m=Math.max(0.5,...xs)*1.08,st=m<=2?0.2:m<=6?0.5:1;xmax=Math.ceil(m/st)*st}
+  if(ymin==null)ymin=Math.floor(Math.min(0,...ys));
+  if(ymax==null)ymax=Math.ceil(Math.max(...ys,1)*1.08);
+  if(!(xmax>xmin))xmax=xmin+1; if(!(ymax>ymin))ymax=ymin+1;
+  const step=r=>r<=1.2?0.1:r<=3?0.2:r<=6?0.5:r<=16?1:r<=40?2:5;   // labelled (major) grid
+  const gx=(+$("gx").value||0)*(+$("gxu").value),gy=(+$("gy").value||0)*(+$("gyu").value);
+  const nx=gx>0?(xmax-xmin)/gx:0,ny=gy>0?(ymax-ymin)/gy:0,fine=$("fine").checked&&gx>0&&gy>0&&nx<=600&&ny<=600;
+  const mxv=+$("mx").value,myv=+$("my").value;
+  let dx=mxv>0&&(xmax-xmin)/mxv<=60?mxv:step(xmax-xmin),dy=myv>0&&(ymax-ymin)/myv<=60?myv:step(ymax-ymin);
+  if(pal===PRINT||!pal.screen){}else{const gm=$("gridmsg");gm.textContent=$("fine").checked&&!fine&&gx>0&&gy>0?`Too many cells (${Math.round(nx)} × ${Math.round(ny)}). Use a bigger cell size or zoom in; up to 600 per axis are drawn.`:""}
+  const X=v=>L+(v-xmin)/(xmax-xmin)*pw,Y=v=>T+ph-(v-ymin)/(ymax-ymin)*ph;
+  GEO={W,H,L,T,pw,ph,xmin,xmax,ymin,ymax};
+  const c=pal;let g="";
+  g+=`<rect width="${W}" height="${H}" fill="${c.bg}"/>`;
+  const dec=d=>Math.max(0,Math.min(4,Math.ceil(-Math.log10(d)-1e-9))),r1=v=>v;
+  if(fine){ // 100 mV × 100 mA cells
+    for(let k=Math.ceil(xmin/gx-1e-9);k*gx<=xmax+1e-9;k++)g+=`<line x1="${X(k*gx).toFixed(2)}" y1="${T}" x2="${X(k*gx).toFixed(2)}" y2="${T+ph}" stroke="${c.fine}" stroke-width="0.6"/>`;
+    for(let k=Math.ceil(ymin/gy-1e-9);k*gy<=ymax+1e-9;k++)g+=`<line x1="${L}" y1="${Y(k*gy).toFixed(2)}" x2="${L+pw}" y2="${Y(k*gy).toFixed(2)}" stroke="${c.fine}" stroke-width="0.6"/>`;
+  }
+  for(let v=Math.ceil(xmin/dx-1e-9)*dx;v<=xmax+1e-9;v+=dx)g+=`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T+ph}" stroke="${c.grid}" stroke-width="1.2"/><text x="${X(v)}" y="${T+ph+20}" text-anchor="middle" fill="${c.mut}" font-size="13">${(+v.toFixed(dec(dx)+2)).toFixed(dec(dx))}</text>`;
+  for(let v=Math.ceil(ymin/dy-1e-9)*dy;v<=ymax+1e-9;v+=dy)g+=`<line x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}" stroke="${c.grid}" stroke-width="1.2"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" fill="${c.mut}" font-size="13">${(+v.toFixed(dec(dy)+2)).toFixed(dec(dy))}</text>`;
+  g+=`<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="none" stroke="${c.axis}" stroke-width="1.5"/>`;
+  g+=`<text x="${L+pw/2}" y="${H-14}" text-anchor="middle" fill="${c.ink}" font-size="15">On-state voltage U<tspan baseline-shift="sub" font-size="11">T</tspan> in V</text>`;
+  if(fine)g+=`<text x="${L+pw}" y="${H-14}" text-anchor="end" fill="${c.mut}" font-size="12">small grid: ${fu(gx,"V")} × ${fu(gy,"A")} per cell</text>`;
+  g+=`<text transform="translate(20 ${T+ph/2}) rotate(-90)" text-anchor="middle" fill="${c.ink}" font-size="15">On-state current I<tspan baseline-shift="sub" font-size="11">T</tspan> in A</text>`;
+  const ttl=$("ttl").value.replace(/[<>&]/g,"").replace(/I_T/g,'I<tspan baseline-shift="sub" font-size="12">T</tspan>').replace(/U_T/g,'U<tspan baseline-shift="sub" font-size="12">T</tspan>');
+  g+=`<text x="${L}" y="28" fill="${c.ink}" font-size="17" font-weight="700">${ttl}</text>`;
+  g+=`<clipPath id="cp"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath><g clip-path="url(#cp)">`;
+  if(an&&$("tan").checked&&an.vt0!=null&&an.rt>0){const u2=Math.min(xmax,an.vt0+an.rt*ymax);g+=`<line x1="${X(an.vt0)}" y1="${Y(0)}" x2="${X(u2)}" y2="${Y((u2-an.vt0)/an.rt)}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/>`}
+  const S=[...pts].sort((a,b)=>a[0]-b[0]);
+  if(S.length)g+=`<polyline fill="none" stroke="${c.cu}" stroke-width="2.6" stroke-linejoin="round" points="${S.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`;
+  if($("pts").checked)for(const p of pts)g+=`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3" fill="${c.bg}" stroke="${c.cu}" stroke-width="1.6"/>`;
+  g+=`</g>`;
+  if(an&&an.uref!=null){g+=`<circle cx="${X(an.uref)}" cy="${Y(an.iref)}" r="6" fill="none" stroke="${c.blue}" stroke-width="2.2"/><text x="${X(an.uref)-10}" y="${Y(an.iref)-12}" text-anchor="end" fill="${c.blue}" font-size="13.5" font-weight="600">U<tspan baseline-shift="sub" font-size="10">T</tspan> = ${fmt(an.uref,3)} V at ${fmt(an.iref,2)} A</text>`}
+  if(an&&$("tan").checked&&an.vt0!=null){const ly=T+28;g+=`<line x1="${L+12}" y1="${ly-5}" x2="${L+44}" y2="${ly-5}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/><text x="${L+52}" y="${ly}" fill="${c.grn}" font-size="13.5" font-weight="600">straight-line approximation: U<tspan baseline-shift="sub" font-size="10">T0</tspan> = ${fmt(an.vt0,3)} V, r<tspan baseline-shift="sub" font-size="10">T</tspan> = ${fmt(an.rt*1000,1)} mΩ</text>`}
+  if(!pts.length)g+=`<text x="${L+pw/2}" y="${T+ph/2}" text-anchor="middle" fill="${c.mut}" font-size="16">Open a file or paste the measured values</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif">${g}</svg>`;
+}
+const css=n=>rcol(n);
+function screenPal(){return{bg:css("--card")||"#fff",screen:1,grid:css("--grid2"),fine:css("--line"),axis:css("--mut"),mut:css("--mut"),ink:css("--ink"),cu:css("--cu"),blue:css("--blue"),grn:css("--grn")}}
+const PRINT={bg:"#ffffff",grid:"#a9b0ba",fine:"#e3e6ea",axis:"#333333",mut:"#444a52",ink:"#111111",cu:"#b3561f",blue:"#1f5fa8",grn:"#1d7a46"};
+function update(){
+  const cu=+$("cu").value,ci=+$("ci").value,su=+$("su").value,si=+$("si").value,m=$("msg");
+  pts=[];
+  if(ncol>=2&&cu!==ci) pts=rows.filter(r=>r.length>Math.max(cu,ci)).map(r=>[r[cu]*su,r[ci]*si]);
+  m.className="msg";
+  if(!rows.length) m.textContent="";
+  else if(ncol<2){m.className="msg err";m.textContent="Found only one number per line. The file needs one column for U_T and one for I_T."}
+  else if(cu===ci){m.className="msg err";m.textContent="Choose two different columns."}
+  else m.textContent=`${pts.length} measurements read, ${ncol} columns.`;
+  an=analyse(pts);
+  $("plot").outerHTML=draw(screenPal()).replace("<svg ",'<svg id="plot" role="img" aria-label="Thyristor forward characteristic plot" style="width:100%;height:auto;display:block" ');
+  hover();
+  $("res").innerHTML=an?`
+   <div><span>Threshold voltage U<sub>T0</sub> (straight line, ${an.nfit} points, ${fmt(an.fa,1)}–${fmt(an.fb,1)} A)</span><b>${fmt(an.vt0,3)} V</b></div>
+   <div><span>Slope resistance r<sub>T</sub></span><b>${fmt(an.rt==null?null:an.rt*1000,1)} mΩ</b></div>
+   <div><span>U<sub>T</sub> at I<sub>T</sub> = ${fmt(+$("iref").value,2)} A</span><b>${fmt(an.uref,3)} V</b></div>
+   <div><span>Highest measured I<sub>T</sub></span><b>${fmt(an.imax)} A</b><span>at U<sub>T</sub> = ${fmt(an.umax,3)} V</span></div>`:"";
+  $("note").textContent=an&&an.blocked?"Some points show a high voltage at almost zero current: the thyristor was blocking at that moment (no gate signal, or the current had fallen below the holding current).":"";
+}
+let DLP=null;try{if(window.claude&&claude.use)DLP=claude.use("downloads")}catch(e){}
+async function dl(name,blob){const d=DLP?await DLP.catch(()=>null):null;
+ if(d){try{await d.save({filename:name,data:blob});return}catch(e){try{await d.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())});return}catch(e2){if(e2&&/declin|cancel|abort/i.test(String(e2.code||e2.message)))return}}}
+ dl0(name,blob)}
+function hover(){const sv=$("plot");if(!pts.length)return;const G=GEO,ns="http://www.w3.org/2000/svg";
+ const gr=document.createElementNS(ns,"g");gr.setAttribute("pointer-events","none");gr.style.display="none";sv.append(gr);
+ sv.onpointermove=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*G.W;
+  const u=G.xmin+(x-G.L)/G.pw*(G.xmax-G.xmin);let best=null,bd=1e9;for(const p of pts){const d=Math.abs(p[0]-u);if(d<bd){bd=d;best=p}}
+  if(!best||x<G.L||x>G.L+G.pw||best[0]<G.xmin||best[0]>G.xmax){gr.style.display="none";return}
+  const X=G.L+(best[0]-G.xmin)/(G.xmax-G.xmin)*G.pw,Y=G.T+G.ph-(best[1]-G.ymin)/(G.ymax-G.ymin)*G.ph,right=X>G.L+G.pw-200;
+  const ink=rcol("--ink"),card=rcol("--card");
+  gr.innerHTML=`<line x1="${X}" y1="${G.T}" x2="${X}" y2="${G.T+G.ph}" stroke="${ink}" stroke-opacity=".35"/><circle cx="${X}" cy="${Y}" r="6" fill="none" stroke="${ink}" stroke-width="2"/><rect x="${right?X-188:X+10}" y="${Math.max(G.T+4,Y-46)}" width="178" height="38" rx="6" fill="${card}" stroke="${ink}" stroke-opacity=".3"/><text x="${right?X-178:X+20}" y="${Math.max(G.T+4,Y-46)+24}" font-size="14" fill="${ink}" font-family="Arial">U = ${best[0].toFixed(3)} V · I = ${best[1].toFixed(3)} A</text>`;
+  gr.style.display=""};
+ sv.onpointerleave=()=>{gr.style.display="none"}}
+function dl0(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$("svg").onclick=()=>dl("thyristor_forward_characteristic.svg",new Blob([draw(PRINT)],{type:"image/svg+xml"}));
+$("png").onclick=()=>{const img=new Image(),k=2.5;img.onload=()=>{const cv=document.createElement("canvas");cv.width=1000*k;cv.height=720*k;const x=cv.getContext("2d");x.drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>dl("thyristor_forward_characteristic.png",b),"image/png")};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(draw(PRINT))};
+$("csv").onclick=()=>dl("thyristor_forward_characteristic.csv",new Blob(["U_T (V);I_T (A)\n"+pts.map(p=>p[0]+";"+p[1]).join("\n")],{type:"text/csv"}));
+$("file").onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{$("raw").value=t;load(t)});e.target.value=""};
+$("raw").oninput=()=>load($("raw").value);
+for(const id of["cu","ci","su","si","fa","fb","iref","tan","pts","ttl","fine","gx","gxu","gy","gyu","mx","my","x0","x1","y0","y1"])$(id).addEventListener("input",update);
+$("demo").onclick=()=>{ // illustrative values only, not a measurement
+  let t="UT\tIT  (demo, not measured)\n";for(let k=0;k<200;k++){const i=7*k/199,u=2*0.025852*Math.log(1+i/1e-8)+0.04*i;t+=u.toFixed(4)+"\t"+i.toFixed(4)+"\n"}
+  $("raw").value=t;load(t);$("msg").textContent+=" These are made-up demo values for trying the tool, not a real thyristor measurement."};
+$("auto").onclick=()=>{for(const i of["x0","x1","y0","y1"])$(i).value="";update()};
+$("zoom").onclick=()=>{if(!an)return;const S=[...pts].filter(p=>p[1]<=1.05).sort((a,b)=>a[1]-b[1]);if(!S.length)return;
+ const u1=Math.ceil((Math.max(...S.map(p=>p[0]))+0.05)*10)/10;$("x0").value=0;$("x1").value=Math.min(u1,5);$("y0").value=0;$("y1").value=1.1;update()};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",update);
+load("");
+/* ================= virtual lab ================= */
+const PIN={
+ p1p:{x:205,y:300,d:"r",n:"DC supply +"},p1n:{x:205,y:400,d:"r",n:"DC supply −"},
+ elp:{x:275,y:90,d:"l",n:"Load +"},eln:{x:465,y:90,d:"r",n:"Load −"},
+ ap:{x:530,y:90,d:"l",n:"Ammeter +"},an:{x:620,y:90,d:"r",n:"Ammeter −"},
+ a:{x:700,y:160,d:"t",n:"Thyristor anode A"},g:{x:800,y:290,d:"r",n:"Thyristor gate G"},k:{x:700,y:345,d:"b",n:"Thyristor cathode K"},
+ p2p:{x:865,y:165,d:"l",n:"Gate supply +"},p2n:{x:930,y:255,d:"b",n:"Gate supply −"},
+ vp:{x:600,y:210,d:"t",n:"Voltmeter +"},vn:{x:600,y:290,d:"b",n:"Voltmeter −"}};
+const FIG=[["p1p","elp"],["eln","ap"],["an","a"],["k","p1n"],["p2p","g"],["p2n","k"],["vp","a"],["vn","k"]];
+let wires=[],pick=null,REC=null,LATCH=false;
+try{const w=JSON.parse(localStorage.getItem("thy-wires")||"null");if(Array.isArray(w))wires=w.filter(x=>Array.isArray(x)&&PIN[x[0]]&&PIN[x[1]]&&x[0]!==x[1])}catch(e){}
+const saveW=()=>{try{localStorage.setItem("thy-wires",JSON.stringify(wires))}catch(e){}};
+
+function route(a,b){const A=PIN[a],B=PIN[b],D={t:[0,-1],b:[0,1],l:[-1,0],r:[1,0]},hz=p=>p.d==="l"||p.d==="r";
+ const a1=[A.x+16*D[A.d][0],A.y+16*D[A.d][1]],b1=[B.x+16*D[B.d][0],B.y+16*D[B.d][1]];let m;
+ if(hz(A)&&hz(B)){const mx=(a1[0]+b1[0])/2;m=`H${mx}V${b1[1]}H${b1[0]}`}
+ else if(!hz(A)&&!hz(B)){const y=A.d==="b"&&B.d==="b"?Math.max(a1[1],b1[1]):A.d==="t"&&B.d==="t"?Math.min(a1[1],b1[1]):(a1[1]+b1[1])/2;m=`V${y}H${b1[0]}V${b1[1]}`}
+ else if(hz(A))m=`H${b1[0]}V${b1[1]}`;else m=`V${b1[1]}H${b1[0]}`;
+ return`M${A.x} ${A.y}L${a1[0]} ${a1[1]}${m}L${B.x} ${B.y}`}
+function bench(){
+ const ink="var(--ink)",mut="var(--mut)",cu="var(--cu)";let s="";
+ const box=(x,y,w,h,t1,t2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--bg)" stroke="${ink}" stroke-width="1.8"/><text x="${x+w/2}" y="${y+h/2-4}" text-anchor="middle" font-size="15" font-weight="700" fill="${ink}">${t1}</text><text x="${x+w/2}" y="${y+h/2+15}" text-anchor="middle" font-size="12.5" fill="${mut}">${t2}</text>`;
+ const stub=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width="2"/>`;
+ s+=box(30,270,160,160,"DC supply","0…30 V · 0…10 A")+stub(190,300,205,300)+stub(190,400,205,400)+`<text x="178" y="296" font-size="15" font-weight="700" fill="${ink}" text-anchor="end">+</text><text x="178" y="414" font-size="15" font-weight="700" fill="${ink}" text-anchor="end">−</text>`;
+ s+=box(290,55,160,70,"EL 9400-050","electronic load")+stub(275,90,290,90)+stub(450,90,465,90)+`<text x="300" y="80" font-size="14" font-weight="700" fill="${ink}">+</text><text x="432" y="80" font-size="14" font-weight="700" fill="${ink}">−</text>`;
+ s+=`<circle cx="575" cy="90" r="24" fill="var(--bg)" stroke="${ink}" stroke-width="1.8"/><text x="575" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="${cu}">A</text>`+stub(530,90,551,90)+stub(599,90,620,90)+`<text x="540" y="78" font-size="14" font-weight="700" fill="${ink}">+</text>`;
+ // thyristor: anode on top, cathode below, gate to the right
+ s+=`<g stroke="${ink}" stroke-width="2.2" fill="none"><line x1="700" y1="160" x2="700" y2="222"/><line x1="700" y1="262" x2="700" y2="345"/><line x1="674" y1="262" x2="726" y2="262" stroke-width="3.2"/><polyline points="712,264 738,290 800,290"/></g><polygon points="674,222 726,222 700,262" fill="${ink}"/>`;
+ s+=`<text x="684" y="180" font-size="14" font-weight="700" fill="${ink}" text-anchor="end">A</text><text x="684" y="335" font-size="14" font-weight="700" fill="${ink}" text-anchor="end">K</text><text x="772" y="282" font-size="14" font-weight="700" fill="${ink}">G</text><text x="736" y="232" font-size="13" fill="${mut}">Thyristor</text>`;
+ s+=box(880,140,100,100,"Gate","0…30 V")+stub(865,165,880,165)+stub(930,240,930,255)+`<text x="890" y="160" font-size="15" font-weight="700" fill="${ink}">+</text><text x="944" y="234" font-size="15" font-weight="700" fill="${ink}">−</text>`;
+ s+=`<circle cx="600" cy="250" r="24" fill="var(--bg)" stroke="${ink}" stroke-width="1.8"/><text x="600" y="256" text-anchor="middle" font-size="17" font-weight="700" fill="${cu}">V</text>`+stub(600,210,600,226)+stub(600,274,600,290)+`<text x="612" y="222" font-size="14" font-weight="700" fill="${ink}">+</text><text x="612" y="290" font-size="14" font-weight="700" fill="${ink}">−</text>`;
+ wires.forEach((w,i)=>{const d=route(w[0],w[1]);s+=`<g class="wire" data-w="${i}"><path d="${d}" stroke="transparent" stroke-width="14" fill="none"/><path d="${d}" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/></g>`});
+ for(const[k,p]of Object.entries(PIN)){const on=pick===k,used=wires.some(w=>w.includes(k));
+  s+=`<g class="pin" data-p="${k}"><circle cx="${p.x}" cy="${p.y}" r="15" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="${on?8:6}" fill="${on?cu:used?"var(--blue)":"var(--card)"}" stroke="${on?cu:ink}" stroke-width="2"/><title>${p.n}</title></g>`}
+ if(pick)s+=`<text x="500" y="470" text-anchor="middle" font-size="14" fill="${cu}">${PIN[pick].n} selected: now click the terminal to connect it to (Esc cancels)</text>`;
+ $("bsvg").innerHTML=s;
+}
+$("bsvg").addEventListener("click",e=>{
+ const p=e.target.closest("[data-p]"),w=e.target.closest("[data-w]");
+ if(p){const k=p.dataset.p;if(!pick)pick=k;else if(pick===k)pick=null;else{if(!wires.some(x=>(x[0]===pick&&x[1]===k)||(x[0]===k&&x[1]===pick)))wires.push([pick,k]);pick=null;saveW()}lab();return}
+ if(w){wires.splice(+w.dataset.w,1);saveW();lab();return}
+ if(pick){pick=null;lab()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&pick){pick=null;lab()}});
+$("autow").onclick=()=>{wires=FIG.map(x=>[...x]);pick=null;saveW();lab()};
+$("clrw").onclick=()=>{wires=[];pick=null;saveW();lab()};
+
+function nets(extra){const P={};for(const k in PIN)P[k]=k;const f=x=>P[x]===x?x:(P[x]=f(P[x]));
+ for(const[a,b]of[...wires,...(extra||[])]){P[f(a)]=f(b)}return f}
+function check(){
+ const f=nets(),fm=nets([["ap","an"]]),errs=[],notes=[];
+ const used=k=>wires.some(w=>w.includes(k));
+ const MAIN=["p1p","p1n","elp","eln","a","g","k","p2p","p2n"];
+ let best=null;
+ for(const flip of[false,true]){
+  const G={p1p:0,elp:0,eln:1,a:1,k:2,p1n:2,g:3};G[flip?"p2p":"p2n"]=2;G[flip?"p2n":"p2p"]=3;
+  const miss=[],extra=[];
+  for(let i=0;i<MAIN.length;i++)for(let j=i+1;j<MAIN.length;j++){const a=MAIN[i],b=MAIN[j],want=G[a]===G[b],has=fm(a)===fm(b);
+   if(want&&!has)miss.push([a,b]);if(!want&&has)extra.push([a,b])}
+  const sc=miss.length+extra.length*3;if(!best||sc<best.sc)best={sc,miss,extra,G,flip}}
+ if(best.extra.length)for(const[a,b]of best.extra.slice(0,3))errs.push(`Short circuit or wrong connection: <b>${PIN[a].n}</b> is connected to <b>${PIN[b].n}</b>.`);
+ if(best.miss.length){const seen=new Set();for(const[a,b]of best.miss){const k=fm(a)+"|"+fm(b);if(seen.has(k))continue;seen.add(k);errs.push(`Missing connection: <b>${PIN[a].n}</b> ↔ <b>${PIN[b].n}</b>.`);if(seen.size>=4)break}}
+ const ok=!errs.length;
+ let aK=0,aTxt="";
+ const IO=[["p1p","elp"],["eln","a"],["k","p1n"]];
+ if(!used("ap")||!used("an")){aTxt="not connected";if(ok)notes.push("The ammeter is not in the circuit, so the thyristor current cannot be measured.")}
+ else if(f("ap")===f("an")){aTxt="bridged (reads 0)";if(ok)notes.push("Both ammeter terminals sit on the same wire node: it is bridged and reads 0 A.")}
+ else if(ok){const grp=best.G[MAIN.find(m=>fm(m)===fm("ap"))];
+  if(grp===undefined){aTxt="not in the circuit";notes.push("The ammeter is not connected into the circuit.")}
+  else if(grp===3){aTxt="in the gate circuit";notes.push("The ammeter is in the gate circuit. Put it in series with the anode to measure I<sub>T</sub>.")}
+  else{const[i,o]=IO[grp];if(f(i)===f(o)||(f(i)!==f("ap")&&f(i)!==f("an"))||(f(o)!==f("ap")&&f(o)!==f("an"))){aTxt="not in the thyristor current path";notes.push("The ammeter is not in the path of the thyristor current.")}
+   else{aK=f(i)===f("ap")?1:-1;aTxt="thyristor current I<sub>T</sub>"+(aK<0?" (polarity reversed, reads negative)":"");if(aK<0)notes.push("The ammeter is connected the wrong way round: it shows a negative current.")}}}
+ let vA=null,vB=null,vTxt="";
+ if(ok){const gOf=k=>{const m=MAIN.find(x=>fm(x)===fm(k));return m===undefined?null:best.G[m]};
+  vA=used("vp")?gOf("vp"):null;vB=used("vn")?gOf("vn"):null;
+  if(vA===null||vB===null){vTxt="not connected";notes.push("The voltmeter is not connected on both sides.")}
+  else{const pair=vA+","+vB,L={"1,2":"U<sub>T</sub> (anode–cathode)","2,1":"−U<sub>T</sub> (polarity reversed)","3,2":"U<sub>GK</sub>","2,3":"−U<sub>GK</sub> (polarity reversed)","0,2":"supply voltage","0,1":"voltage across the load","3,1":"U<sub>GA</sub>"};
+   vTxt=vA===vB?"0 V (both terminals on one node)":(L[pair]||"a voltage between two nodes");
+   if(pair!=="1,2")notes.push(pair==="3,2"?"The voltmeter measures U<sub>GK</sub>. For this experiment connect it across the thyristor: + to the anode, − to the cathode.":pair==="2,1"?"The voltmeter is connected the wrong way round: it shows −U<sub>T</sub>.":"The voltmeter does not measure U<sub>T</sub>. Connect + to the anode and − to the cathode.")}}
+ if(ok&&best.flip)notes.unshift("The gate supply is connected the wrong way round: U<sub>GK</sub> is negative and the thyristor is not triggered.");
+ return{ok,errs,notes,aK,aTxt,vA,vB,vTxt,gflip:best.flip};
+}
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
+const ON={o1:true,o2:true,o3:false};
+const UT=0.025852;
+function solve(ck){
+ const n=Math.max(0.5,num("pn")),Is=Math.max(1e-15,num("pis")*1e-9),r=Math.max(0,num("pr"))/1000,VGT=num("pvgt"),IL=Math.max(0,num("pil"))/1000,IH=Math.max(0,num("pih"))/1000,Rm=Math.max(0,num("prl"));
+ const vT=i=>n*UT*Math.log(1+i/Is)+r*i;
+ const U1=ON.o1?Math.max(0,num("u1")):0,I1=Math.max(0,num("i1")),Iset=Math.max(0,num("iset")),Pset=Math.max(0,num("pset"));
+ if(!ck.ok)return{I:0,VT:0,VL:0,Vout:U1,UGK:0,trig:false,mode:"circuit open"};
+ const UGK=ON.o2?(ck.gflip?-1:1)*Math.max(0,num("u2")):0,trig=UGK>=VGT&&VGT>=0;
+ const bis=(fn,lo,hi)=>{for(let k=0;k<80;k++){const m=(lo+hi)/2;if(fn(m)>0)hi=m;else lo=m}return(lo+hi)/2};
+ let I=0,VT=U1,VL=0,Vout=U1,mode="";
+ const conducting=trig||LATCH;
+ if(!ON.o3||U1<=0){I=0;VT=conducting?0:U1;VL=U1-VT;LATCH=false;mode=ON.o3?"no supply voltage":"load input off"}
+ else if(!conducting){I=0;VT=U1;VL=0;mode="blocking: no gate signal"}
+ else{
+  const Ion=U1>vT(0)?bis(i=>vT(i)+i*Rm-U1,0,Math.max(1,U1/(Rm||1e-3))):0;
+  const Itar=Math.min(Iset,I1);I=Math.min(Itar,Ion);
+  if(I1<Iset&&I>=I1-1e-12){VT=vT(I);VL=I*Rm;Vout=VT+VL;mode="supply in current limit"}
+  else{VT=vT(I);VL=U1-VT;mode=I<Ion-1e-9?"conducting, load regulates I (CC)":"conducting, circuit-limited";
+   if(VL*I>Pset){I=bis(i=>i*(U1-vT(i))-Pset,0,I);VT=vT(I);VL=U1-VT;mode="conducting, load power limit P"}}
+  if(trig){if(I>=IL)LATCH=true}
+  else if(I<IH){LATCH=false;I=0;VT=U1;VL=0;Vout=U1;mode="switched off: current fell below I<sub>H</sub>"}
+  else mode+=" · latched, no gate signal needed";
+ }
+ return{I,VT,VL,Vout,UGK,trig,mode};
+}
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+function readings(ck,s,noisy){
+ const nodeV=[s.Vout,s.VT,0,s.UGK];
+ let A=null,V=null;
+ if(ck.ok&&ck.aK)A=ck.aK*s.I+(noisy?num("nzi")/1000*gauss():0);
+ else if(ck.ok&&/bridged|gate|not in/.test(ck.aTxt))A=0;
+ if(ck.ok&&ck.vA!==null&&ck.vB!==null)V=nodeV[ck.vA]-nodeV[ck.vB]+(noisy?num("nzv")/1000*gauss():0);
+ return{A,V};
+}
+function lab(){
+ bench();
+ const ck=check(),s=solve(ck),r=readings(ck,s,!!REC);
+ const st=$("wstat");
+ if(!wires.length){st.className="stat";st.innerHTML="No wires yet. Build the circuit, or press <b>Wire as in the reference circuit</b>."}
+ else if(!ck.ok){st.className="stat bad";st.innerHTML="<b>The circuit is not complete yet.</b><ul>"+ck.errs.map(x=>`<li>${x}</li>`).join("")+"</ul>"}
+ else{st.className="stat "+(ck.notes.length?"":"ok");st.innerHTML=`<b>Circuit closed.</b> Ammeter: ${ck.aTxt}. Voltmeter: ${ck.vTxt}.`+(ck.notes.length?"<ul>"+ck.notes.map(x=>`<li>${x}</li>`).join("")+"</ul>":"")}
+ $("d1").innerHTML=`<small>output</small>${(ON.o1?s.Vout:0).toFixed(2)} V · ${s.I.toFixed(2)} A`;
+ $("d2").innerHTML=`<small>output</small>${(ON.o2?num("u2"):0).toFixed(2)} V`;
+ $("d3").innerHTML=`<small>U · I · P</small>${(ON.o3?s.VL:0).toFixed(2)} V · ${s.I.toFixed(2)} A<br>${(s.VL*s.I).toFixed(0)} W`;
+ $("dA").innerHTML=`<small>Ammeter</small>${r.A===null?"– – –":r.A.toFixed(3)+" A"}`;
+ $("dV").innerHTML=`<small>Voltmeter</small>${r.V===null?"– – –":r.V.toFixed(3)+" V"}`;
+ $("dI").innerHTML=ck.ok?`State: ${s.mode}. Gate ${s.trig?"triggered":"not triggered"} (U<sub>GK</sub> = ${s.UGK.toFixed(2)} V). Thyristor: U<sub>T</sub> = ${s.VT.toFixed(3)} V, loss P = U<sub>T</sub>·I<sub>T</sub> = ${(s.VT*s.I).toFixed(1)} W.`:"";
+ return{ck,s,r};
+}
+for(const id of["o1","o2","o3"])$(id).onclick=()=>{ON[id]=!ON[id];const b=$(id);b.classList.toggle("on",ON[id]);b.textContent=(id==="o3"?"Input ":"Output ")+(ON[id]?"ON":"OFF");lab()};
+$("u2").addEventListener("input",()=>{$("u2r").value=$("u2").value;lab()});
+$("u2r").addEventListener("input",()=>{$("u2").value=$("u2r").value;lab()});
+$("iset").addEventListener("input",()=>{$("isr").value=$("iset").value;lab()});
+$("isr").addEventListener("input",()=>{$("iset").value=$("isr").value;lab()});
+for(const id of["u1","i1","pset","pn","pis","pr","pvgt","pil","pih","prl","nzv","nzi"])$(id).addEventListener("input",lab);
+const DEF={pn:2,pis:10,pr:40,pvgt:1,pil:40,pih:20,prl:0.05,nzv:0,nzi:0};
+$("prst").onclick=()=>{for(const[k,v]of Object.entries(DEF))$(k).value=v;lab()};
+$("fast").onclick=()=>{$("rd").value=3};
+function stopRec(msg){if(!REC)return;clearInterval(REC.t);REC=null;$("rec").disabled=false;$("recstop").disabled=true;if(msg)$("rmsg").innerHTML=msg;lab()}
+$("recstop").onclick=()=>stopRec("Recording stopped. The values recorded so far are in the plot.");
+$("rec").onclick=()=>{
+ const st=lab();
+ if(!st.ck.ok){$("rmsg").innerHTML="<b>The circuit is not complete.</b> Finish the wiring first.";return}
+ if(st.r.A===null||st.r.V===null){$("rmsg").innerHTML="<b>Both meters must be connected</b> before recording.";return}
+ const N=Math.max(5,Math.min(2000,Math.round(num("rn")))),D=Math.max(0.5,num("rd")),i0=num("rf"),i1=num("rt"),auto=$("rmode").value==="auto";
+ const data=[];let k=0;
+ const hdr=`U (V)\tI (A)\t# simulated in the virtual lab, voltmeter: ${st.ck.vTxt.replace(/<[^>]+>/g,"")}`;
+ if(auto){$("iset").value=i0;$("isr").value=i0}
+ REC={t:setInterval(()=>{
+  if(auto){const i=i0+(i1-i0)*k/(N-1);$("iset").value=i.toFixed(4);$("isr").value=i}
+  const s=lab();if(!s.ck.ok||s.r.A===null||s.r.V===null){stopRec("Recording stopped: the circuit was changed.");return}
+  data.push([s.r.V,s.r.A]);k++;
+  $("rp").style.width=(100*k/N)+"%";
+  if(k%Math.max(1,Math.round(N/50))===0||k===N){const t=hdr+"\n"+data.map(p=>p[0].toFixed(4)+"\t"+p[1].toFixed(4)).join("\n");$("raw").value=t;load(t)}
+  if(k>=N){stopRec(`Recording finished: ${N} values in ${D} s. ${st.ck.vTxt.startsWith("U<sub>T</sub>")?"":"<b>Note:</b> the voltmeter did not measure U<sub>T</sub>, so the x-axis is "+st.ck.vTxt+"."} As in the lab, set the current setpoint back to zero afterwards.`)}
+ },Math.max(10,D*1000/N))};
+ $("rec").disabled=true;$("recstop").disabled=false;$("rp").style.width="0";
+ $("rmsg").innerHTML=auto?"Recording … the current setpoint is turned from "+i0+" A to "+i1+" A.":"Recording … turn the current setpoint slider of the load now.";
+};
+
+/* ===== experiments: each one sets up the bench for one characteristic curve ===== */
+const EXPS=[
+ {id:"forward",tab:"Forward characteristic I<sub>T</sub> = f(U<sub>T</sub>)",
+  desc:"On-state (forward) characteristic: the voltage across the conducting thyristor as its current rises from 0 to 7 A, with a steady gate signal.",
+  set:{u1:30,i1:10,u2:10,iset:0,pset:206},rec:{rf:0,rt:7,rn:200,rd:60},
+  title:"Forward characteristic I_T = f(U_T) of the thyristor",
+  proc:"Typical procedure: U<sub>GK</sub> = 10 V and U<sub>DC</sub> = 30 V; load in CC mode with P = 206 W and I = 0 A; switch the load input on; then record while the current setpoint is turned from 0 to 7 A (200 values in about 60 s). The values go straight into the plot below."}
+];
+function selectExp(id,keep){
+ const x=EXPS.find(e=>e.id===id)||EXPS[0];
+ $("exps").innerHTML=EXPS.map(e=>`<button role="tab" aria-selected="${e.id===x.id}" data-exp="${e.id}">${e.tab}</button>`).join("");
+ $("expd").innerHTML=x.desc+(EXPS.length<2?" More experiments with this circuit will appear here as tabs.":"");
+ if(!keep){for(const[k,v]of Object.entries(x.set))$(k).value=v;$("u2r").value=$("u2").value;$("isr").value=$("iset").value;
+  for(const[k,v]of Object.entries(x.rec))$(k).value=v;$("ttl").value=x.title}
+ $("rmsg").innerHTML=x.proc;
+ try{history.replaceState(null,"","#exp="+x.id)}catch(e){}
+ lab();update();
+}
+$("exps").addEventListener("click",e=>{const b=e.target.closest("[data-exp]");if(b)selectExp(b.dataset.exp)});
+{const h=/#exp=(\w+)/.exec(location.hash);selectExp(h?h[1]:EXPS[0].id)}
+
+</script>
+</body>
+</html>
