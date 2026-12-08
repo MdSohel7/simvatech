@@ -22,6 +22,7 @@
 @media(max-width:860px){.ilab .grid{grid-template-columns:1fr}}.ilab .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.ilab label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}.ilab input,.ilab select,.ilab textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}.ilab textarea{height:170px;font:13px/1.4 ui-monospace,Consolas,monospace;resize:vertical}.ilab .row{display:flex;gap:8px}.ilab .row>*{flex:1}.ilab button,.ilab .file{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:8px;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.ilab button.pri,.ilab .file{background:#b3561f;border-color:#b3561f;color:#fff}.ilab .file input{display:none}.ilab .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ilab .chk{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink);margin:6px 0}.ilab .chk input{width:auto}.ilab #plot{width:100%;height:auto;display:block}.ilab .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}.ilab .res div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ilab .res b{display:block;font-size:20px}.ilab .res span{font-size:12.5px;color:var(--mut)}.ilab .msg{font-size:13.5px;color:var(--mut);margin-top:8px}.ilab .msg.err{color:#c0392b}.ilab details{margin-top:18px}.ilab summary{cursor:pointer;font-weight:600}.ilab .small{font-size:13px;color:var(--mut)}.ilab .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0 18px}.ilab .lab .card h3{margin:0 0 2px;font-size:15px}.ilab .lab .card .sub{font-size:12.5px;color:var(--mut);margin:0 0 6px}.ilab .lcd{font:600 19px/1.2 ui-monospace,Consolas,monospace;background:light-dark(#e8f0e6,#0f1a12);color:light-dark(#173d22,#9be3b0);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;text-align:right}.ilab .lcd small{display:block;font:12px system-ui,sans-serif;color:var(--mut);text-align:left}.ilab .tog{width:100%;margin-top:8px}.ilab .tog.on{background:#1d7a46;border-color:#1d7a46;color:#fff}.ilab input[type=range]{padding:0;accent-color:#b3561f}.ilab #bsvg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}.ilab #bsvg .pin{cursor:crosshair}.ilab #bsvg .wire{cursor:pointer}.ilab .stat{font-size:14px;margin-top:8px;padding:8px 12px;border-radius:8px;border:1px solid var(--line)}.ilab .stat.ok{border-color:#1d7a46}.ilab .stat.bad{border-color:#c0392b}.ilab .stat ul{margin:4px 0 0;padding-left:20px}.ilab .prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}.ilab .prog i{display:block;height:100%;width:0;background:#b3561f}.ilab .sec{font-size:20px;margin:26px 0 10px}
 
 .ilab h2{font-size:17px;margin:0 0 10px;letter-spacing:0}.ilab h2.sec{font-size:21px;margin:28px 0 10px}
+.ilab .ans{margin-top:12px;border:2px solid var(--grn);border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--grn) 8%,transparent)}.ilab .ans .lbl{font-weight:700;color:var(--grn);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.ilab .ans p{margin:4px 0 8px;font-size:17px}
 .ilab .exps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.ilab .exps button{border-radius:999px;padding:8px 16px}.ilab .exps button[aria-selected=true]{background:#b3561f;border-color:#b3561f;color:#fff}
 .ilab .card{display:block}
 
@@ -154,6 +155,7 @@
 
 <section class="card">
 <svg id="plot" viewBox="0 0 1000 720" role="img" aria-label="Thyristor forward characteristic plot"></svg>
+<div class="ans" id="ans" hidden><span class="lbl">Answer</span><p id="anst"></p><button id="ansc">Copy answer</button></div>
 <div class="btns">
 <button class="pri" id="png">Download PNG (for report)</button>
 <button id="svg">Download SVG</button>
@@ -220,7 +222,9 @@ function analyseH(P){
   if(!C.length)return{ih:null,nc:0,nb:B.length,ub};
   const m=C.reduce((a,p)=>p[1]<a[1]?p:a);
   const ublock=B.length?B.reduce((a,p)=>a+p[0],0)/B.length:null;
-  return{ih:m[1],uh:m[0],nc:C.length,nb:B.length,ub,ublock};
+  const low=C.map(p=>p[1]).sort((a,b)=>a-b).slice(0,6),d=[];for(let k=1;k<low.length;k++)d.push(low[k]-low[k-1]);
+  const step=d.length?d.sort((a,b)=>a-b)[Math.floor(d.length/2)]:null;
+  return{ih:m[1],uh:m[0],nc:C.length,nb:B.length,ub,ublock,step};
 }
 function analyse(P){
   if(MODE==="holding")return analyseH(P);
@@ -313,7 +317,9 @@ function update(){
    <div><span>Voltage after turn-off (blocking)</span><b>${an.ublock==null?"–":fmt(an.ublock,2)+" V"}</b></div>
    <div><span>Points conducting / blocking</span><b>${an.nc} / ${an.nb}</b></div>`:"";
    $("note").textContent=!an?"":an.nb===0?"No blocking point found: the thyristor never switched off. Was the gate voltage set back to 0 V before reducing the current?":an.ih==null?"No conducting point found: the thyristor was already blocking. Trigger it first (gate on, current about 200 mA), then set the gate voltage to 0 V.":"The holding current lies between this value and the next lower current setpoint; a finer current step gives a more exact value.";
+   setAns(an&&an.ih!=null&&an.nb>0?`The holding current of the thyristor is <b>I<sub>H</sub> ≈ ${fmt(an.ih*1000,1)} mA</b>${an.step>0?` (it lies between ${fmt(Math.max(0,an.ih-an.step)*1000,1)} mA and ${fmt(an.ih*1000,1)} mA, the last two current steps)`:""}. At this current the on-state voltage was U<sub>T</sub> = ${fmt(an.uh,3)} V; below it the thyristor blocked and the full supply voltage of ${fmt(an.ublock,1)} V appeared across it.`:null);
    return}
+  setAns(an&&an.vt0!=null?`Forward characteristic of the thyristor: threshold voltage <b>U<sub>T0</sub> ≈ ${fmt(an.vt0,3)} V</b> and slope resistance <b>r<sub>T</sub> ≈ ${fmt(an.rt*1000,1)} mΩ</b> (straight line fitted from ${fmt(an.fa,1)} A to ${fmt(an.fb,1)} A)${an.uref!=null?`; at I<sub>T</sub> = ${fmt(an.iref,2)} A the on-state voltage is U<sub>T</sub> = ${fmt(an.uref,3)} V`:""}.`:null);
   $("res").innerHTML=an?`
    <div><span>Threshold voltage U<sub>T0</sub> (straight line, ${an.nfit} points, ${fmt(an.fa,1)}–${fmt(an.fb,1)} A)</span><b>${fmt(an.vt0,3)} V</b></div>
    <div><span>Slope resistance r<sub>T</sub></span><b>${fmt(an.rt==null?null:an.rt*1000,1)} mΩ</b></div>
@@ -321,6 +327,8 @@ function update(){
    <div><span>Highest measured I<sub>T</sub></span><b>${fmt(an.imax)} A</b><span>at U<sub>T</sub> = ${fmt(an.umax,3)} V</span></div>`:"";
   $("note").textContent=an&&an.blocked?"Some points show a high voltage at almost zero current: the thyristor was blocking at that moment (no gate signal, or the current had fallen below the holding current).":"";
 }
+function setAns(h){$("ans").hidden=!h;if(h)$("anst").innerHTML=h}
+$("ansc").onclick=()=>{const t=$("anst").innerHTML.replace(/<sub>(.*?)<\/sub>/g,"_$1").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");try{navigator.clipboard.writeText(t).then(()=>{$("ansc").textContent="Copied";setTimeout(()=>$("ansc").textContent="Copy answer",1500)})}catch(e){}};
 let DLP=null;try{if(window.claude&&claude.use)DLP=claude.use("downloads")}catch(e){}
 async function dl(name,blob){const d=DLP?await DLP.catch(()=>null):null;
  if(d){try{await d.save({filename:name,data:blob});return}catch(e){try{await d.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())});return}catch(e2){if(e2&&/declin|cancel|abort/i.test(String(e2.code||e2.message)))return}}}
