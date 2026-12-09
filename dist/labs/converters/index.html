@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Converter Lab: Buck, Boost and Single-Phase Inverter · SimvaTech</title>
+<meta name="description" content="Virtual lab for self-controlled converters: buck converter with R and R-L load, boost converter in discontinuous and continuous operation, and a single-phase inverter with block control, sine PWM and bang-bang current control, with oscilloscope, control characteristics and answers.">
+<link rel="canonical" href="https://simvatech.com/labs/converters/">
+
+<meta property="og:title" content="Converter Lab: Buck, Boost and Single-Phase Inverter · SimvaTech">
+<meta property="og:description" content="Virtual lab for self-controlled converters: buck converter with R and R-L load, boost converter in discontinuous and continuous operation, and a single-phase inverter with block control, sine PWM and bang-bang current control, with oscilloscope, control characteristics and answers.">
+<meta property="og:url" content="https://simvatech.com/labs/converters/">
+<meta property="og:site_name" content="SimvaTech">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+
+
+.ilab{--bg:light-dark(#f6f7f9,#121417);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#16181c,#eceef1);--mut:light-dark(#555b65,#a6adb8);--line:light-dark(#d9dde3,#2f343c);--grid2:light-dark(#a9b0ba,#56606c);--cu:light-dark(#b3561f,#e88a55);--blue:light-dark(#1f5fa8,#6fa8e8);--grn:light-dark(#1d7a46,#5cc48a)}
+.ilab *{box-sizing:border-box}
+.ilab{font-size:15px;line-height:1.5}.ilab .grid{display:grid;grid-template-columns:340px 1fr;gap:18px}
+@media(max-width:860px){.ilab .grid{grid-template-columns:1fr}}.ilab .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.ilab label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}.ilab input,.ilab select,.ilab textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}.ilab textarea{height:170px;font:13px/1.4 ui-monospace,Consolas,monospace;resize:vertical}.ilab .row{display:flex;gap:8px}.ilab .row>*{flex:1}.ilab button,.ilab .file{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:8px;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.ilab button.pri,.ilab .file{background:#b3561f;border-color:#b3561f;color:#fff}.ilab .file input{display:none}.ilab .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ilab .chk{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink);margin:6px 0}.ilab .chk input{width:auto}.ilab #plot{width:100%;height:auto;display:block}.ilab .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}.ilab .res div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ilab .res b{display:block;font-size:20px}.ilab .res span{font-size:12.5px;color:var(--mut)}.ilab .msg{font-size:13.5px;color:var(--mut);margin-top:8px}.ilab .msg.err{color:#c0392b}.ilab details{margin-top:18px}.ilab summary{cursor:pointer;font-weight:600}.ilab .small{font-size:13px;color:var(--mut)}.ilab .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0 18px}.ilab .lab .card h3{margin:0 0 2px;font-size:15px}.ilab .lab .card .sub{font-size:12.5px;color:var(--mut);margin:0 0 6px}.ilab .lcd{font:600 19px/1.2 ui-monospace,Consolas,monospace;background:light-dark(#e8f0e6,#0f1a12);color:light-dark(#173d22,#9be3b0);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;text-align:right}.ilab .lcd small{display:block;font:12px system-ui,sans-serif;color:var(--mut);text-align:left}.ilab .tog{width:100%;margin-top:8px}.ilab .tog.on{background:#1d7a46;border-color:#1d7a46;color:#fff}.ilab input[type=range]{padding:0;accent-color:#b3561f}.ilab #bsvg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}.ilab #bsvg .pin{cursor:crosshair}.ilab #bsvg .wire{cursor:pointer}.ilab .stat{font-size:14px;margin-top:8px;padding:8px 12px;border-radius:8px;border:1px solid var(--line)}.ilab .stat.ok{border-color:#1d7a46}.ilab .stat.bad{border-color:#c0392b}.ilab .stat ul{margin:4px 0 0;padding-left:20px}.ilab .prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}.ilab .prog i{display:block;height:100%;width:0;background:#b3561f}.ilab .sec{font-size:20px;margin:26px 0 10px}
+
+.ilab h2{font-size:17px;margin:0 0 10px;letter-spacing:0}.ilab h2.sec{font-size:21px;margin:28px 0 10px}
+.ilab .scopes{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.ilab .scopes{grid-template-columns:1fr}}.ilab .scopes svg{width:100%;height:auto;display:block}.ilab .chcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ilab .chcard h3{margin:0;font-size:15px}
+.ilab .ans{margin-top:12px;border:2px solid var(--grn);border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--grn) 8%,transparent)}.ilab .ans .lbl{font-weight:700;color:var(--grn);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.ilab .ans p{margin:4px 0 8px;font-size:16px}
+.ilab .at{border-collapse:collapse;margin:6px 0;font-size:15px}.ilab .at td{border:1px solid var(--line);padding:5px 12px;vertical-align:top}.ilab .cmpt td:first-child{font-weight:600}.ilab #cmpPlot{width:100%;height:auto;display:block}
+.ilab .q{font-weight:700;margin:6px 0 4px;font-size:15px}.ilab .ans .q+p,.ilab .ans .q+div{margin-top:2px}
+.ilab .exps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.ilab .exps button{border-radius:999px;padding:8px 16px}.ilab .exps button[aria-selected=true]{background:#b3561f;border-color:#b3561f;color:#fff}
+.ilab .card{display:block}
+
+
+.ilab .grp{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;align-self:center;margin:0 2px 0 10px}.ilab .grp:first-child{margin-left:0}
+.ilab #sch{width:100%;max-width:560px;height:auto;display:block;margin:6px auto 0}
+.ilab .meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}.ilab .meas div{border:1px solid var(--line);border-radius:8px;padding:6px 10px}.ilab .meas span{display:block;font-size:12px;color:var(--mut)}.ilab .meas b{font-family:ui-monospace,Consolas,monospace}
+.ilab .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 18px}
+.ilab .q{font-weight:700;margin:6px 0 4px;font-size:15px}
+.ilab .ans p{font-size:15.5px}
+
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c4622d"/><path d="M5 16h5l2-5 3 10 3-10 3 10 2-5h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simva<b>Tech</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../learn/index.html">Learn</a><a href="../../tools/index.html">Tools</a><a href="../../labs/index.html" aria-current="page">Labs</a><a href="../../about/index.html">About</a></nav>
+<nav class="langs" aria-label="Language"><a href="../../labs/converters/index.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="../../de/index.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../../bn/index.html" hreflang="bn" lang="bn" title="বাংলা">বাংলা</a></nav>
+<button class="theme-btn" type="button" aria-label="Colour theme" title="Colour theme"></button>
+</div></header>
+<main>
+<div class="wrap">
+<div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="../../labs/index.html">Labs</a> / Converters</div>
+<h1>Converter lab: buck, boost and inverter</h1>
+<p class="lead">Self-controlled converters on a virtual bench: every circuit is already wired, you turn the knobs, watch the oscilloscope, measure the control characteristics and read the answers. Everything runs in your browser.</p></div>
+<div class="ilab">
+<h2 class="sec" style="margin-top:8px">Experiments</h2>
+<div class="exps" role="tablist" id="exps"></div>
+<div id="view"></div>
+<details class="card" style="margin-top:18px"><summary>How the virtual converters work</summary>
+<p>Each circuit is simulated in small time steps (about a thousandth of a switching period). The IGBT is a switch with an on-state voltage of 0.8 V + 0.1 Ω·i, the diodes have a forward voltage of 0.8 V, and every choke has a winding resistance that you can set. Inductor currents follow L·di/dt = u − R·i, capacitor voltages C·du/dt = i, so the curves, mean values, ripple and the change between continuous and discontinuous operation come out of the circuit itself rather than from the ideal formulas. The ideal formulas (U<sub>AV</sub> = D·U<sub>B</sub>, U = U<sub>B</sub>/(1 − D), U<sub>AV</sub> = U<sub>B</sub>(2D − 1)) are shown next to the results for comparison. The default values (winding resistances, capacitor C, multimeter integration time) are assumptions: replace them with the data of your lab equipment for closer agreement.</p>
+<p class="small">Background: N. Mohan, T. M. Undeland, W. P. Robbins, <i>Power Electronics: Converters, Applications and Design</i>, 3rd ed., Wiley, 2003 (chapters 7 and 8); R. W. Erickson, D. Maksimović, <i>Fundamentals of Power Electronics</i>, 3rd ed., Springer, 2020; D. Schröder, <i>Leistungselektronische Schaltungen</i>, Springer.</p>
+</details>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div>© 2026 SimvaTech · Learn electronics and power engineering by doing</div>
+<nav aria-label="Footer"><a href="../../about/index.html">About</a><a href="../../terms/index.html">Terms of use</a><a href="../../datenschutz/index.html">Privacy policy (Datenschutz)</a><a href="../../impressum/index.html">Legal notice (Impressum)</a></nav>
+</div></footer>
+<script>{const tb=document.querySelector('.theme-btn'),R=document.documentElement,I={auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'},L={auto:'auto',light:'light',dark:'dark'};const show=()=>{const t=R.dataset.theme||'auto';tb.innerHTML=I[t];tb.dataset.state=t;tb.title=tb.getAttribute('aria-label').split(':')[0]+': '+L[t]};show();tb.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'}[R.dataset.theme||'auto'];if(n==='auto')delete R.dataset.theme;else R.dataset.theme=n;try{n==='auto'?localStorage.removeItem('st-theme'):localStorage.setItem('st-theme',n)}catch(e){};show()})}</script>
+<script>{let to;const say=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(to);to=setTimeout(()=>t.hidden=true,5000)};document.querySelectorAll('[data-soon]').forEach(e=>{const f=ev=>{if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();say(e.dataset.soon)};e.addEventListener('click',f);e.addEventListener('keydown',f)})}</script>
+<script>{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}</script>
+<script>
+const $=id=>document.getElementById(id);
+const ILAB=document.querySelector(".ilab"),PROBE=document.createElement("span");PROBE.style.display="none";ILAB.append(PROBE);
+function rcol(n){PROBE.style.color=`var(${n})`;return getComputedStyle(PROBE).color}
+function dl(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const nfmt=v=>+(+v).toPrecision(3)+"",fx=(v,d=2)=>v==null||!isFinite(v)?"–":(+v).toFixed(d);
+const VDIV=[0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10];const vfmt=v=>v<1?(v*1000)+" mV":v+" V";
+const TBS=[1e-4,2e-4,5e-4,1e-3,2e-3,5e-3,1e-2,2e-2];
+const tsT=s=>{const a=Math.abs(s);return a>=1?+s.toPrecision(3)+" s":a>=1e-3?+(s*1e3).toPrecision(3)+" ms":a>=1e-6?+(s*1e6).toPrecision(3)+" µs":+(s*1e9).toPrecision(3)+" ns"};
+const sub=s=>s.replace(/([uUiIfPLRT])_(\w+)/g,"$1<sub>$2</sub>");
+const tsub=s=>s.replace(/([uUiIfPLRT])_(\w+)/g,"$1<tspan baseline-shift='sub' font-size='9'>$2</tspan>");
+const Q=t=>`<p class="q">Question: ${t}</p>`;
+
+/* ============ device models (common to all experiments) ============ */
+const DEV={vce:i=>0.8+0.1*Math.abs(i),vf:0.8};
+// sampled signals -> interpolating functions
+function mk(t0,dt,arr){return t=>{const k=(t-t0)/dt;if(k<=0)return arr[0];if(k>=arr.length-1)return arr[arr.length-1];const i=Math.floor(k),f=k-i;return arr[i]*(1-f)+arr[i+1]*f}}
+function rec(names,t0,dt,N){const o={t0,dt,N,a:{}};for(const n of names)o.a[n]=new Float32Array(N);return o}
+function fin(R){R.f={};for(const n in R.a)R.f[n]=mk(R.t0,R.dt,R.a[n]);return R}
+// mean / rms of a sampled signal over [a,b)
+function stats(R,n,a,b){const A=R.a[n],i0=Math.max(0,Math.round((a-R.t0)/R.dt)),i1=Math.min(R.N,Math.round((b-R.t0)/R.dt));let s=0,q=0,c=0,mx=-1e9,mn=1e9;for(let k=i0;k<i1;k++){const v=A[k];s+=v;q+=v*v;c++;mx=Math.max(mx,v);mn=Math.min(mn,v)}return{avg:s/c,rms:Math.sqrt(q/c),max:mx,min:mn}}
+
+/* ---- buck converter: IGBT, freewheeling diode, R or R-L load ---- */
+function simBuck(P,span){
+ const T=1/P.f,D=Math.min(1,Math.max(0,P.D)),L=P.load==="RL"?P.L*1e-3:0,Rt=P.R+(L>0?P.RL:0),tau=L/Rt,dt=T/1000;
+ const settle=L>0?Math.max(8*tau,3*T):T,N1=Math.ceil(settle/dt),N2=Math.ceil((span+2*T)/dt),Rr=rec(["u","i","g"],N1*dt,dt,N2);let i=0;
+ for(let k=0;k<N1+N2;k++){const t=k*dt,ph=((t%T)+T)%T/T,on=ph<D||D>=1;let u;
+  if(on)u=P.UB-DEV.vce(i);else if(L>0&&i>1e-6)u=-DEV.vf;else u=0;
+  if(L>0){const ii=u/Rt;i=ii+(i-ii)*Math.exp(-dt/tau);if(i<0)i=0;if(!on&&i<=1e-6){i=0;u=0}}else i=Math.max(0,u)/P.R;
+  if(k>=N1){const j=k-N1;Rr.a.u[j]=u;Rr.a.i[j]=i;Rr.a.g[j]=on?1:0}}
+ return fin(Rr);
+}
+/* ---- boost converter: L1, IGBT, diode, C, R (+ load inductance) ---- */
+function boostStep(P,st,dt,T,on){
+ const L1=P.L1*1e-3,C=P.C*1e-6,L=P.L*1e-3;let uT,uL1,iD=0;
+ if(on){uT=DEV.vce(st.i1);uL1=P.UB-P.R1*st.i1-uT;st.i1+=dt*uL1/L1;if(st.i1<0)st.i1=0}
+ else{const cand=P.UB-P.R1*st.i1-(st.uc+DEV.vf);if(st.i1>1e-9||cand>0){uT=st.uc+DEV.vf;uL1=cand;st.i1+=dt*uL1/L1;if(st.i1<0)st.i1=0;iD=st.i1}else{st.i1=0;uT=P.UB-Math.max(0,st.uc*0)+0;uL1=0}}
+ if(L>0){const ii=st.uc/(P.R+P.RL);st.iL=ii+(st.iL-ii)*Math.exp(-dt*(P.R+P.RL)/L)}else st.iL=st.uc/P.R;
+ st.uc+=dt*(iD-st.iL)/C;if(st.uc<0)st.uc=0;
+ return{uT,uL1,iD};
+}
+function simBoost(P,span){
+ const T=1/P.f,D=Math.min(0.97,Math.max(0,P.D)),dt=T/800,Rl=P.R+(P.L>0?P.RL:0);
+ // analytic start value (continuous or discontinuous operation)
+ const K=2*P.L1*1e-3/(Rl*T),U0=D<=0?P.UB:(K>=D*(1-D)**2?P.UB/(1-D):P.UB*(1+Math.sqrt(1+4*D*D/K))/2);
+ const st={i1:U0*U0/Rl/P.UB,uc:U0,iL:U0/Rl};
+ let last=0;for(let blk=0;blk<300;blk++){let s=0,n=0;for(let p=0;p<20;p++)for(let k=0;k<800;k++){boostStep(P,st,dt,T,k<800*D);s+=st.uc;n++}const m=s/n;if(blk>8&&Math.abs(m-last)<2e-6*Math.max(1,m))break;last=m}
+ const N=Math.ceil((span+2*T)/dt),Rr=rec(["uL1","uT","iB","u","iL","g"],0,dt,N);
+ for(let k=0;k<N;k++){const on=(k%800)<800*D,r=boostStep(P,st,dt,T,on);Rr.a.uL1[k]=r.uL1;Rr.a.uT[k]=r.uT;Rr.a.iB[k]=st.i1;Rr.a.u[k]=st.uc;Rr.a.iL[k]=st.iL;Rr.a.g[k]=on?1:0}
+ return fin(Rr);
+}
+/* ---- single-phase full bridge ---- */
+function bridgeSim(P,span,ctrl,dt,settle){
+ const L=P.L*1e-3,Rt=P.R+(L>0?P.RL:0),tau=L/Rt,N1=Math.ceil(settle/dt),N=Math.ceil(span/dt),Rr=rec(["u","i","g","uf","ref"],0,dt,N);let i=0,uf=0,s=1;
+ for(let k=0;k<N1+N;k++){const t=k*dt,c=ctrl(t,i,s);s=c.s;const u=s*(P.UB-2*DEV.vce(i));
+  if(L>0){const ii=u/Rt;i=ii+(i-ii)*Math.exp(-dt/tau)}else i=u/P.R;
+  uf+=(u-uf)*(1-Math.exp(-dt/(P.lp||1e-3)));
+  if(k>=N1){const j=k-N1;Rr.a.u[j]=u;Rr.a.i[j]=i;Rr.a.g[j]=s>0?1:0;Rr.a.uf[j]=uf;Rr.a.ref[j]=c.ref??0}}
+ return fin(Rr);
+}
+function simBlock(P,span){const T=1/P.f0,D=Math.min(1,Math.max(0,P.D)),L=P.L*1e-3,tau=L/(P.R+P.RL);
+ return bridgeSim(P,span+2*T,t=>({s:(((t%T)+T)%T)/T<D||D>=1?1:-1}),T/2000,Math.max(8*tau,T))}
+function simSPWM(P,span){const T=1/P.f0,Tp=1/P.fP,L=P.L*1e-3,tau=L/(P.R+P.RL);
+ return bridgeSim(P,span+2*T,t=>{const ph=((t%Tp)+Tp)%Tp/Tp,tri=ph<0.5?-1+4*ph:3-4*ph,ref=P.m*Math.sin(2*Math.PI*P.f0*t);return{s:ref>=tri?1:-1,ref}},Tp/200,Math.max(8*tau,2*T))}
+function simBang(P,span){const T=1/P.f0,L=P.L*1e-3,tau=L/(P.R+P.RL);
+ return bridgeSim(P,span+2*T,(t,i,s)=>{const ref=P.I*Math.sin(2*Math.PI*P.f0*t),h=P.UH/2;if(i>ref+h)s=-1;else if(i<ref-h)s=1;return{s,ref}},Math.min(5e-6,T/4000),Math.max(8*tau,2*T))}
+
+/* ============ generic oscilloscope ============ */
+const SPAL=()=>({page:"transparent",scr:"#0d1117",grid:"#4b5563",txt:rcol("--mut"),c1:"#e6c200",c2:"#2ec4e6"}),PPAL={page:"#ffffff",scr:"#0d1117",grid:"#4b5563",txt:"#333",c1:"#e6c200",c2:"#2ec4e6"};
+function scopeSVG(o,pal){
+ const W=520,H=470,L=10,T=10,dv=50,pw=500,ph=400,cy=v=>Math.max(-6,Math.min(6,v));let g=`<rect width="${W}" height="${H}" fill="${pal.page}"/><rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="${pal.scr}"/>`;
+ for(let q=0;q<=10;q++)g+=`<line x1="${L+q*dv}" y1="${T}" x2="${L+q*dv}" y2="${T+ph}" stroke="${pal.grid}" stroke-dasharray="${q===5?"":"1 4"}"/>`;
+ for(let q=0;q<=8;q++)g+=`<line x1="${L}" y1="${T+q*dv}" x2="${L+pw}" y2="${T+q*dv}" stroke="${pal.grid}" stroke-dasharray="${q===4?"":"1 4"}"/>`;
+ for(let q=0;q<50;q++)g+=`<line x1="${L+q*10}" y1="${T+ph/2-3}" x2="${L+q*10}" y2="${T+ph/2+3}" stroke="${pal.grid}"/>`;
+ const id="c"+Math.random().toString(36).slice(2,7),X=t=>L+(t-o.t0)/(10*o.tdiv)*pw;
+ g+=`<clipPath id="${id}"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath><g clip-path="url(#${id})" fill="none" stroke-width="1.8" stroke-linejoin="round">`;
+ const N=1600;
+ for(const c of o.ch){if(!c.on)continue;let d="";for(let k=0;k<=N;k++){const t=o.t0+k/N*10*o.tdiv,y=T+ph/2-cy(c.fn(t)/c.ud+c.pos)*dv;d+=(d?"L":"M")+(L+k/N*pw).toFixed(1)+" "+y.toFixed(1)}g+=`<path d="${d}" stroke="${pal["c"+c.n]}"/>`}
+ for(const h of o.hls||[]){const c=o.ch.find(x=>x.n===h.ch);if(!c)continue;const y=T+ph/2-cy(h.y/c.ud+c.pos)*dv;g+=`<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="${h.col}" stroke-dasharray="5 4" stroke-width="1.2"/><text x="${L+pw-4}" y="${y-4}" text-anchor="end" font-size="11.5" fill="${h.col}" stroke="none">${h.lab}</text>`}
+ let mi=0;for(const m of o.marks||[]){const x=X(m.t);if(x<L||x>L+pw)continue;g+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+ph}" stroke="${m.col}" stroke-width="1.2"/><text x="${x+3}" y="${T+14+14*(mi++%3)}" font-size="11.5" font-weight="700" fill="${m.col}" stroke="none">${m.lab}</text>`}
+ for(const s of o.spans||[]){const a=X(s.a),b=X(s.b);if(b<L||a>L+pw)continue;g+=`<rect x="${Math.max(L,a)}" y="${T+ph-16}" width="${Math.min(L+pw,b)-Math.max(L,a)}" height="10" fill="${s.col}" opacity=".55" stroke="none"/>`}
+ g+=`</g>`;
+ for(const c of o.ch){if(!c.on)continue;const y=T+ph/2-c.pos*dv;g+=`<path d="M${L} ${y-6} L${L+9} ${y} L${L} ${y+6}Z" fill="${pal["c"+c.n]}"/><text x="${L+12}" y="${y-7}" font-size="12" font-weight="700" fill="${pal["c"+c.n]}">${c.n}</text>`}
+ if(o.trig!=null){const tx=X(o.trig);if(tx>=L&&tx<=L+pw)g+=`<path d="M${tx-6} ${T} L${tx+6} ${T} L${tx} ${T+9}Z" fill="#ff9f43"/>`}
+ let bx=L;for(const c of o.ch){if(!c.on)continue;g+=`<rect x="${bx}" y="${T+ph+8}" width="128" height="24" rx="3" fill="${pal["c"+c.n]}"/><text x="${bx+64}" y="${T+ph+25}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111">${c.box}</text>`;bx+=134}
+ g+=`<text x="${L+pw}" y="${T+ph+25}" text-anchor="end" font-size="12.5" fill="${pal.txt}">${tsT(o.tdiv)}/div</text><text x="${L}" y="${T+ph+52}" font-size="12.5" fill="${pal.txt}">${o.foot||""}</text>`;
+ return tsub(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif">${g}</svg>`);
+}
+/* ============ generic x-y chart ============ */
+function chartSVG(o,pal){
+ const W=760,H=470,L=66,R=20,T=44,B=56,pw=W-L-R,ph=H-T-B;
+ const xs=o.series.flatMap(s=>s.pts.map(p=>p[0])),ys=o.series.flatMap(s=>s.pts.map(p=>p[1])).filter(isFinite);
+ const nice=(v)=>{const e=10**Math.floor(Math.log10(Math.abs(v)||1)),m=Math.abs(v)/e;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e};
+ const x0=o.xmin??0,x1=o.xmax??Math.max(...xs),ymn=o.ymin??Math.min(0,...ys),ymx=o.ymax??(Math.max(...ys)*1.08||1);
+ const dx=nice((x1-x0)/10),dy=nice((ymx-ymn)/8),y0=Math.floor(ymn/dy)*dy,y1=Math.ceil(ymx/dy)*dy,X=v=>L+(v-x0)/(x1-x0)*pw,Y=v=>T+ph-(v-y0)/(y1-y0)*ph;
+ let g=`<rect width="${W}" height="${H}" fill="${pal.bg}"/>`;
+ for(let v=x0;v<=x1+1e-9;v+=dx/5)g+=`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T+ph}" stroke="${pal.fine}" stroke-width=".6"/>`;
+ for(let v=y0;v<=y1+1e-9;v+=dy/5)g+=`<line x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}" stroke="${pal.fine}" stroke-width=".6"/>`;
+ for(let v=x0;v<=x1+1e-9;v+=dx)g+=`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T+ph}" stroke="${pal.grid}"/><text x="${X(v)}" y="${T+ph+18}" text-anchor="middle" font-size="12.5" fill="${pal.mut}">${+v.toFixed(3)}</text>`;
+ for(let v=y0;v<=y1+1e-9;v+=dy)g+=`<line x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}" stroke="${pal.grid}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12.5" fill="${pal.mut}">${+v.toFixed(4)}</text>`;
+ if(y0<0&&y1>0)g+=`<line x1="${L}" y1="${Y(0)}" x2="${L+pw}" y2="${Y(0)}" stroke="${pal.axis}" stroke-width="1.4"/>`;
+ g+=`<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="none" stroke="${pal.axis}" stroke-width="1.4"/>`;
+ o.series.forEach((s,n)=>{const P=s.pts.filter(p=>isFinite(p[1]));g+=`<polyline fill="none" stroke="${s.col}" stroke-width="2.4" ${s.dash?`stroke-dasharray="7 5"`:""} points="${P.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`;if(!s.dash)for(const p of P)g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.4" fill="${pal.bg}" stroke="${s.col}" stroke-width="1.8"/>`;
+  g+=`<line x1="${L+14+n*0}" y1="${T+18+n*20}" x2="${L+44}" y2="${T+18+n*20}" stroke="${s.col}" stroke-width="3" ${s.dash?`stroke-dasharray="7 5"`:""}/><text x="${L+52}" y="${T+23+n*20}" font-size="13" fill="${pal.ink}">${s.name}</text>`});
+ g+=`<text x="${L}" y="26" font-size="15.5" font-weight="700" fill="${pal.ink}">${o.title}</text><text x="${L+pw/2}" y="${H-12}" text-anchor="middle" font-size="14" fill="${pal.ink}">${o.xl}</text><text transform="translate(18 ${T+ph/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="${pal.ink}">${o.yl}</text>`;
+ return tsub(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif">${g}</svg>`);
+}
+const CPAL=()=>({bg:"transparent",fine:rcol("--line"),grid:rcol("--grid2"),axis:rcol("--mut"),mut:rcol("--mut"),ink:rcol("--ink")}),CPRINT={bg:"#fff",fine:"#e3e6ea",grid:"#a9b0ba",axis:"#333",mut:"#444",ink:"#111"};
+function pngOf(svgs,W,H,name,title){const n=svgs.length,cols=Math.min(2,n),rows=Math.ceil(n/cols);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${cols*W}" height="${rows*H+30}" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><text x="10" y="22" font-size="16" font-weight="700">${title||""}</text>${svgs.map((s,k)=>`<g transform="translate(${(k%cols)*W},${30+Math.floor(k/cols)*H})">${s.replace(/^<svg[^>]*>/,"<g>").replace(/<\/svg>$/,"</g>")}</g>`).join("")}</svg>`;
+ const img=new Image(),z=2;img.onload=()=>{const cv=document.createElement("canvas");cv.width=cols*W*z;cv.height=(rows*H+30)*z;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>dl(name,b),"image/png")};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
+
+/* ============ schematics ============ */
+function schBuck(o){const k="var(--ink)",m="var(--mut)",c="var(--cu)";return`<g stroke="${k}" stroke-width="2" fill="none"><path d="M60 60H170M230 60H330V90M330 150V240H60M60 60V240"/><circle cx="60" cy="150" r="22"/><path d="M170 45V75M182 45V75M182 52L230 60M182 68L200 78"/><polygon points="196,78 205,70 208,80" fill="${k}"/><path d="M260 60V110M260 150V240"/><polygon points="248,140 272,140 260,118" fill="${k}"/><path d="M248 118H272" stroke-width="3"/>${o.L?`<path d="M330 90q10 6 0 12q10 6 0 12q10 6 0 12q10 6 0 12"/><path d="M330 138V160"/><rect x="322" y="160" width="16" height="44"/><path d="M330 204V240"/>`:`<path d="M330 90V140"/><rect x="322" y="140" width="16" height="44"/><path d="M330 184V240"/>`}<path d="M380 80V230" stroke="${c}"/><path d="M372 90L380 80L388 90" stroke="${c}"/></g><g font-size="13" fill="${k}"><text x="60" y="155" text-anchor="middle">U_B</text><text x="196" y="38" text-anchor="middle">T (IGBT)</text><text x="230" y="135" text-anchor="end">D</text>${o.L?`<text x="350" y="118">L</text>`:""}<text x="350" y="${o.L?186:166}">R</text><text x="394" y="160" fill="${c}">u</text><text x="290" y="54" fill="${m}">i →</text></g>`}
+function schBoost(){const k="var(--ink)",m="var(--mut)",c="var(--cu)";return`<g stroke="${k}" stroke-width="2" fill="none"><circle cx="50" cy="150" r="22"/><path d="M50 128V60H90"/><path d="M90 60q6 -10 12 0q6 -10 12 0q6 -10 12 0q6 -10 12 0"/><path d="M138 60H220"/><polygon points="220,48 220,72 244,60" fill="${k}"/><path d="M244 48V72" stroke-width="3"/><path d="M244 60H380V90M180 60V120M180 175V240M50 172V240H380V230M300 60V130M300 160V240"/><path d="M286 130H314M286 160H314"/><path d="M165 120V150M165 160V175M165 135L180 120M165 160L180 175"/><path d="M380 90q10 6 0 12q10 6 0 12q10 6 0 12"/><path d="M380 126V150"/><rect x="372" y="150" width="16" height="44"/><path d="M380 194V230"/></g><g font-size="13" fill="${k}"><text x="50" y="155" text-anchor="middle">U_B</text><text x="114" y="45" text-anchor="middle">L1</text><text x="232" y="40" text-anchor="middle">D</text><text x="150" y="150" text-anchor="end">T</text><text x="322" y="150">C</text><text x="398" y="115">L</text><text x="398" y="178">R</text><text x="114" y="85" fill="${c}">u_L1 →</text><text x="196" y="210" fill="${c}">u_T</text><text x="300" y="40" fill="${c}">u</text><text x="60" y="52" fill="${m}">i_B →</text></g>`}
+function schBridge(o){const k="var(--ink)",c="var(--cu)",m="var(--mut)";const sw=(x,y,l)=>`<path d="M${x} ${y-24}V${y-12}M${x} ${y+12}V${y+24}M${x-10} ${y-12}V${y+12}M${x-10} ${y-6}L${x} ${y-12}M${x-10} ${y+6}L${x} ${y+12}"/><text x="${x-14}" y="${y+4}" text-anchor="end" font-size="13" stroke="none" fill="${k}">${l}</text>`;
+ return`<g stroke="${k}" stroke-width="2" fill="none"><circle cx="50" cy="150" r="22"/><path d="M50 128V40H350V56M50 172V260H350V244M150 40V56M150 244V260"/>${sw(150,80,"T1")}${sw(150,220,"T2")}${sw(350,80,"T3")}${sw(350,220,"T4")}<path d="M150 104V196M350 104V196M150 150H200"/>${o.L?`<path d="M200 150q6 -10 12 0q6 -10 12 0q6 -10 12 0q6 -10 12 0"/><path d="M248 150H262"/>`:`<path d="M200 150H262"/>`}<rect x="262" y="142" width="46" height="16"/><path d="M308 150H350"/></g><g font-size="13" fill="${k}"><text x="50" y="155" text-anchor="middle">U_B</text>${o.L?`<text x="224" y="134" text-anchor="middle">L</text>`:""}<text x="285" y="134" text-anchor="middle">R</text><text x="250" y="182" text-anchor="middle" fill="${c}">u, i →</text><text x="250" y="290" text-anchor="middle" fill="${m}">${o.ctl}</text></g>`}
+
+/* ============ experiments ============ */
+const K=(id,label,def,step,min,max)=>({id,label,def,step,min,max});
+const S=(id,label,def,opts)=>({id,label,def,opts});
+const sigV=(key,label,iso)=>({key,label,g:1/iso,unit:"V"}),sigI=(key,label,k)=>({key,label,g:k,unit:"A"});
+const BUCKSIG=[sigV("u","u (load voltage), amplifier 1/10",10),sigI("i","i (load current), amplifier 1 V/A",1)];
+const BOOSTSIG=[sigV("uL1","u_L1 (inductor voltage), amp. A 1/10",10),sigV("uT","u_T (IGBT voltage), amp. C 1/10",10),sigI("iB","i_B (input current), amp. B 1 V/A",1),sigV("u","u (output voltage), 1/10",10)];
+const INVSIG=[sigV("u","u (load voltage), amplifier 1/10",10),sigI("i","i (load current), amplifier 1 V/A",1),sigV("uf","u after the low-pass, 1/10",10)];
+const EXP=[
+/* ---------------------------------------------------------------- */
+{id:"buck",tab:"Buck: R and R-L load",group:"Buck converter",
+ desc:"Step-down converter (PWM) with ohmic and ohmic-inductive load: load voltage u and load current i at the duty cycles 0.4, 0.6 and 0.8.",
+ sch:P=>schBuck({L:P.load==="RL"}),
+ knobs:[K("UB","Operating voltage U_B (V)",20,0.5,0,30),K("f","Pulse frequency f_P (Hz)",400,10,10,5000),K("D","Duty cycle T_E/T_P",0.4,0.05,0,1),S("load","Load","RL",[["R","ohmic: R"],["RL","ohmic-inductive: R + L"]]),K("R","Load resistance R (Ω), 3 × 100 Ω parallel",33.3,0.1,1,1000),K("L","Load inductance L (mH)",50,1,1,1000),K("RL","Winding resistance of L (Ω)",3,0.1,0,50)],
+ presets:[["R, T_E/T_P = 0.4",{load:"R",D:0.4}],["R, 0.6",{load:"R",D:0.6}],["R, 0.8",{load:"R",D:0.8}],["R-L, 0.4",{load:"RL",D:0.4}],["R-L, 0.6",{load:"RL",D:0.6}],["R-L, 0.8",{load:"RL",D:0.8}]],
+ scope:{sig:BUCKSIG,ch:[{sel:"u",v:1,pos:-2},{sel:"i",v:0.2,pos:-2}],tb:5e-4,per:P=>1/P.f},
+ sim:(P,span)=>simBuck(P,span),
+ answer:(P,R)=>{const T=1/P.f,s=stats(R,"u",R.t0+T,R.t0+2*T),si=stats(R,"i",R.t0+T,R.t0+2*T),on=P.UB-DEV.vce(si.max);
+  return Q("Which values does the voltage u across the load take?")+`<p>Only two levels: about <b>${fx(on,1)} V</b> (= U<sub>B</sub> minus the IGBT on-state voltage) while the IGBT conducts, and ${P.load==="RL"?`about <b>−${DEV.vf} V</b> while the current freewheels through the diode D (0 V if the current has died away)`:`<b>0 V</b> while the IGBT is off`}. The voltage is always rectangular; the duty cycle only changes the width of the blocks. Mean value here U<sub>AV</sub> ≈ ${fx(s.avg)} V (≈ T<sub>E</sub>/T<sub>P</sub> · U<sub>B</sub> = ${fx(P.D*P.UB)} V).</p>`+
+  Q("Why does the current look different with ohmic and with ohmic-inductive load?")+`<p><b>Ohmic load:</b> i = u/R at every instant, so the current is a copy of the voltage: rectangular pulses between 0 and about ${fx(on/P.R,2)} A. <b>Ohmic-inductive load:</b> the inductance stores energy and opposes changes of current. While the IGBT conducts the current rises along an e-function towards U<sub>B</sub>/R; when it switches off, L drives the current on through the freewheeling diode and it decays with the time constant τ = L/R. Because τ (${tsT(P.L*1e-3/(P.R+P.RL))}) is comparable to the period (${tsT(1/P.f)}), the current never reaches zero: it is a DC current of about ${fx(si.avg,3)} A with a small triangular ripple (${fx(si.max-si.min,3)} A peak to peak). The larger L/R compared with T<sub>P</sub>, the smoother the current.</p>`}},
+/* ---------------------------------------------------------------- */
+{id:"tau",tab:"Buck: time constant",group:"Buck converter",
+ desc:"Ohmic-inductive load at a low pulse frequency (50 Hz, U<sub>B</sub> = 26 V) so that the current reaches its end value; the time constant of the load circuit is read from the current rise.",
+ sch:()=>schBuck({L:true}),
+ knobs:[K("UB","Operating voltage U_B (V)",26,0.5,0,30),K("f","Pulse frequency f_P (Hz)",50,1,1,1000),K("D","Duty cycle T_E/T_P",0.5,0.05,0.05,1),K("R","Load resistance R (Ω)",33.3,0.1,1,1000),K("L","Load inductance L (mH)",50,1,1,1000),K("RL","Winding resistance of L (Ω)",3,0.1,0,50)],
+ fixed:{load:"RL"},
+ scope:{sig:BUCKSIG,ch:[{sel:"u",v:1,pos:-3},{sel:"i",v:0.1,pos:-3}],tb:1e-3,per:P=>1/P.f},
+ sim:(P,span)=>simBuck({...P,load:"RL"},span),
+ extra:(P,R,o)=>{const T=1/P.f,a=R.t0+T,tau=tauOf(P,R);if(tau.t63!=null){o.marks.push({t:tau.ton,col:"#ff9f43",lab:"switch on"},{t:tau.t63,col:"#4f8ff7",lab:"63 %: τ"});o.hls.push({ch:"2",y:tau.i63,col:"#4f8ff7",lab:"63 %"},{ch:"2",y:tau.iend,col:"#9b59b6",lab:"end value"})}},
+ answer:(P,R)=>{const t=tauOf(P,R),tc=P.L*1e-3/P.R,dev=t.tau!=null?(t.tau-tc)/tc*100:null;
+  return Q("Determine the time constant of the load circuit from the oscillogram.")+`<p>The current rises from about 0 to its end value I<sub>end</sub> ≈ ${fx(t.iend,3)} A. After one time constant it has reached 63.2 % of the end value (${fx(t.i63,3)} A); the blue mark shows this point: <b>τ ≈ ${t.tau!=null?tsT(t.tau):"–"}</b>. On the screen: count the divisions from the switch-on to the 63 % point and multiply by the time base.</p>`+
+  Q("Calculate the time constant from R and L, compare it with the value from the oscillogram and give the percentage deviation.")+`<p>τ<sub>calc</sub> = L/R = ${nfmt(P.L)} mH / ${nfmt(P.R)} Ω = <b>${tsT(tc)}</b>. Deviation: (τ<sub>osc</sub> − τ<sub>calc</sub>)/τ<sub>calc</sub> = <b>${fx(dev,1)} %</b>. The measured value is smaller because the choke itself has a winding resistance (here ${nfmt(P.RL)} Ω) in series with R, so the real circuit resistance is R + R<sub>L</sub> and τ = L/(R + R<sub>L</sub>) = ${tsT(P.L*1e-3/(P.R+P.RL))}; reading errors on the screen and the tolerance of L also contribute.</p>`}},
+/* ---------------------------------------------------------------- */
+{id:"buckc",tab:"Buck: control characteristic",group:"Buck converter",
+ desc:"Control characteristics U<sub>AV</sub>, U<sub>RMS</sub> and U<sub>~</sub> as functions of the duty cycle (0 … 1 in steps of 0.1) with ohmic-inductive load, 500 Hz, U<sub>B</sub> = 20 V. The multimeter MX 554 measures DC (U<sub>AV</sub>), AC+DC (U<sub>RMS</sub>) and AC (U<sub>~</sub>).",
+ sch:()=>schBuck({L:true}),
+ knobs:[K("UB","Operating voltage U_B (V)",20,0.5,0,30),K("f","Pulse frequency f_P (Hz)",500,10,10,5000),K("D","Duty cycle T_E/T_P",0.5,0.05,0,1),K("R","Load resistance R (Ω)",33.3,0.1,1,1000),K("L","Load inductance L (mH)",50,1,1,1000),K("RL","Winding resistance of L (Ω)",3,0.1,0,50)],
+ fixed:{load:"RL"},
+ scope:{sig:BUCKSIG,ch:[{sel:"u",v:1,pos:-2},{sel:"i",v:0.2,pos:-2}],tb:2e-4,per:P=>1/P.f},
+ sim:(P,span)=>simBuck({...P,load:"RL"},span),
+ meter:(P,R)=>{const T=1/P.f,s=stats(R,"u",R.t0+T,R.t0+2*T);return[["U_AV (DC)",fx(s.avg,2)+" V"],["U_RMS (AC+DC)",fx(s.rms,2)+" V"],["U_~ (AC)",fx(Math.sqrt(Math.max(0,s.rms**2-s.avg**2)),2)+" V"]]},
+ char:{label:"Measure T_E/T_P = 0 … 1",
+  run:P=>{const rows=[];for(let k=0;k<=10;k++){const D=k/10,R=simBuck({...P,load:"RL",D},0),T=1/P.f,s=stats(R,"u",R.t0+T,R.t0+2*T);rows.push({D,uav:s.avg,urms:s.rms,uac:Math.sqrt(Math.max(0,s.rms**2-s.avg**2)),i:P.UB*D,r:P.UB*Math.sqrt(D),a:P.UB*Math.sqrt(D*(1-D))})}return rows},
+  table:rows=>`<table class="at"><tr><td>T<sub>E</sub>/T<sub>P</sub></td><td>U<sub>AV</sub> / V</td><td>U<sub>RMS</sub> / V</td><td>U<sub>~</sub> / V</td><td>ideal U<sub>AV</sub></td><td>ideal U<sub>RMS</sub></td><td>ideal U<sub>~</sub></td></tr>${rows.map(r=>`<tr><td>${fx(r.D,1)}</td><td><b>${fx(r.uav)}</b></td><td><b>${fx(r.urms)}</b></td><td><b>${fx(r.uac)}</b></td><td>${fx(r.i)}</td><td>${fx(r.r)}</td><td>${fx(r.a)}</td></tr>`).join("")}</table>`,
+  charts:rows=>[{title:"Control characteristics of the buck converter",xl:"Duty cycle T_E/T_P",yl:"Voltage in V",xmax:1,series:[{name:"U_AV",pts:rows.map(r=>[r.D,r.uav]),col:"#b3561f"},{name:"U_RMS",pts:rows.map(r=>[r.D,r.urms]),col:"#1f5fa8"},{name:"U_~",pts:rows.map(r=>[r.D,r.uac]),col:"#1d7a46"},{name:"ideal: D·U_B, √D·U_B, U_B·√(D(1−D))",pts:[],col:"#888",dash:true},{name:"",pts:rows.map(r=>[r.D,r.i]),col:"#b3561f",dash:true},{name:"",pts:rows.map(r=>[r.D,r.r]),col:"#1f5fa8",dash:true},{name:"",pts:rows.map(r=>[r.D,r.a]),col:"#1d7a46",dash:true}]}],
+  answer:(P,rows)=>{const r5=rows[5];return Q("Explain, with the relationships derived in the preparation, how the three control characteristics come about.")+`<p>The load voltage is a rectangular wave between about U<sub>B</sub> and about 0 V (−U<sub>F</sub> of the diode while freewheeling), on for T<sub>E</sub> of every period T<sub>P</sub>. With D = T<sub>E</sub>/T<sub>P</sub>:</p><p><b>Arithmetic mean:</b> U<sub>AV</sub> = (1/T<sub>P</sub>)∫u dt = D·U<sub>B</sub>: a straight line from 0 to U<sub>B</sub> (at D = 0.5: ${fx(r5.uav)} V measured, ${fx(r5.i)} V ideal).</p><p><b>Effective value:</b> U<sub>RMS</sub> = √((1/T<sub>P</sub>)∫u² dt) = √D·U<sub>B</sub>: a square-root curve that rises steeply at small D and is always ≥ U<sub>AV</sub> (${fx(r5.urms)} V at D = 0.5).</p><p><b>AC component:</b> U<sub>~</sub> = √(U<sub>RMS</sub>² − U<sub>AV</sub>²) = U<sub>B</sub>·√(D(1 − D)): zero at D = 0 and D = 1 (pure DC) and largest at D = 0.5 with U<sub>B</sub>/2 (${fx(r5.uac)} V).</p><p>The measured values lie slightly below the ideal ones because of the IGBT on-state voltage and the negative diode voltage during freewheeling.</p>`}}},
+/* ---------------------------------------------------------------- */
+{id:"boostd",tab:"Boost: discontinuous current",group:"Boost converter",
+ desc:"Step-up converter with R = 270 Ω: the current in L1 falls to zero in every period (discontinuous operation). U<sub>B</sub> = 20 V, 400 Hz, L1 = 10 mH, load inductance 9 mH, T<sub>E</sub>/T<sub>P</sub> = 0.4.",
+ sch:()=>schBoost(),
+ knobs:[K("UB","Operating voltage U_B (V)",20,0.5,0,30),K("f","Pulse frequency f_P (Hz)",400,10,50,5000),K("D","Duty cycle T_E/T_P",0.4,0.05,0,0.95),K("R","Load resistance R (Ω)",270,1,5,1000),K("L1","Input inductance L1 (mH)",10,0.5,0.5,100),K("L","Load inductance L (mH)",9,1,0,100),K("C","Storage capacitor C (µF)",1000,10,10,10000),K("R1","Winding resistance of L1 (Ω)",0.3,0.05,0,5),K("RL","Winding resistance of L (Ω)",0.3,0.05,0,5)],
+ presets:[["u_L1 and i_B",{_c1:"uL1"}],["u_T and i_B",{_c1:"uT"}]],
+ scope:{sig:BOOSTSIG,ch:[{sel:"uL1",v:2,pos:0},{sel:"iB",v:1,pos:-3}],tb:5e-4,per:P=>1/P.f},
+ sim:(P,span)=>simBoost(P,span),
+ extra:(P,R,o)=>{const T=1/P.f;for(let k=-1;k<14;k++){const a=Math.floor((o.t0)/T)*T+k*T;o.spans.push({a,b:a+P.D*T,col:"#ff9f43"})}},
+ meter:(P,R)=>{const T=1/P.f,s=stats(R,"u",R.t0+T,R.t0+2*T),ib=stats(R,"iB",R.t0+T,R.t0+2*T);return[["U_AV (output)",fx(s.avg,1)+" V"],["I_B mean",fx(ib.avg,3)+" A"],["i_B peak",fx(ib.max,3)+" A"],["operation",ib.min<1e-4?"discontinuous":"continuous"]]},
+ answer:(P,R)=>boostAnswer(P,R,true)},
+{id:"boostc",tab:"Boost: continuous current",group:"Boost converter",
+ desc:"The same step-up converter with R = 35 Ω and a load inductance of 9 mH + 9 mH: now the current in L1 no longer falls to zero (continuous operation).",
+ sch:()=>schBoost(),
+ knobs:[K("UB","Operating voltage U_B (V)",20,0.5,0,30),K("f","Pulse frequency f_P (Hz)",400,10,50,5000),K("D","Duty cycle T_E/T_P",0.4,0.05,0,0.95),K("R","Load resistance R (Ω)",35,1,5,1000),K("L1","Input inductance L1 (mH)",10,0.5,0.5,100),K("L","Load inductance L (mH)",18,1,0,100),K("C","Storage capacitor C (µF)",1000,10,10,10000),K("R1","Winding resistance of L1 (Ω)",0.3,0.05,0,5),K("RL","Winding resistance of L (Ω)",0.6,0.05,0,5)],
+ presets:[["u_L1 and i_B",{_c1:"uL1"}],["u_T and i_B",{_c1:"uT"}]],
+ scope:{sig:BOOSTSIG,ch:[{sel:"uL1",v:2,pos:0},{sel:"iB",v:1,pos:-3}],tb:5e-4,per:P=>1/P.f},
+ sim:(P,span)=>simBoost(P,span),
+ extra:(P,R,o)=>{const T=1/P.f;for(let k=-1;k<14;k++){const a=Math.floor((o.t0)/T)*T+k*T;o.spans.push({a,b:a+P.D*T,col:"#ff9f43"})}},
+ meter:(P,R)=>{const T=1/P.f,s=stats(R,"u",R.t0+T,R.t0+2*T),ib=stats(R,"iB",R.t0+T,R.t0+2*T);return[["U_AV (output)",fx(s.avg,1)+" V"],["I_B mean",fx(ib.avg,3)+" A"],["i_B min … max",fx(ib.min,2)+" … "+fx(ib.max,2)+" A"],["operation",ib.min<1e-4?"discontinuous":"continuous"]]},
+ answer:(P,R)=>boostAnswer(P,R,false)},
+{id:"boostk",tab:"Boost: control characteristic",group:"Boost converter",
+ desc:"Control characteristic U<sub>AV</sub> = f(T<sub>E</sub>/T<sub>P</sub>) of the step-up converter with a constant ohmic load R = 125 Ω (load inductance removed), 1 kHz, U<sub>B</sub> = 20 V, with input and output current, powers and efficiency. Keep the input current below 10 A.",
+ sch:()=>schBoost(),
+ knobs:[K("UB","Operating voltage U_B (V)",20,0.5,0,30),K("f","Pulse frequency f_P (Hz)",1000,10,50,5000),K("D","Duty cycle T_E/T_P",0.5,0.05,0,0.95),K("R","Load resistance R (Ω)",125,1,5,1000),K("L1","Input inductance L1 (mH)",10,0.5,0.5,100),K("C","Storage capacitor C (µF)",1000,10,10,10000),K("R1","Winding resistance of L1 (Ω)",0.3,0.05,0,5)],
+ fixed:{L:0,RL:0},
+ scope:{sig:BOOSTSIG,ch:[{sel:"uT",v:5,pos:-3},{sel:"iB",v:1,pos:-3}],tb:2e-4,per:P=>1/P.f},
+ sim:(P,span)=>simBoost({...P,L:0,RL:0},span),
+ meter:(P,R)=>{const T=1/P.f,s=stats(R,"u",R.t0+T,R.t0+3*T),ib=stats(R,"iB",R.t0+T,R.t0+3*T);return[["U_AV",fx(s.avg,1)+" V"],["I_B",fx(ib.avg,2)+" A"+(ib.avg>10?" (above 10 A!)":"")],["I_AV",fx(s.avg/P.R,3)+" A"]]},
+ char:{label:"Measure T_E/T_P = 0 … 0.9",
+  run:P=>{const rows=[];for(const D of[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.85,0.9]){const T=1/P.f,R=simBoost({...P,L:0,RL:0,D},10*T),u=stats(R,"u",R.t0+T,R.t0+11*T).avg,ia=stats(R,"iL",R.t0+T,R.t0+11*T).avg,ib=stats(R,"iB",R.t0+T,R.t0+11*T).avg,pin=P.UB*ib,pout=u*ia;rows.push({D,u,uc:P.UB/(1-D),ia,ib,pin,pout,eta:pin>0?pout/pin:null})}return rows},
+  table:rows=>`<table class="at"><tr><td>T<sub>E</sub>/T<sub>P</sub></td><td>U<sub>AV</sub> in V</td><td>U<sub>AV,calc</sub> in V</td><td>I<sub>AV</sub> in A</td><td>I<sub>B</sub> in A</td><td>P<sub>in</sub> in W</td><td>P<sub>out</sub> in W</td><td>η</td></tr>${rows.map(r=>`<tr><td>${fx(r.D,2)}</td><td><b>${fx(r.u,1)}</b></td><td>${fx(r.uc,1)}</td><td><b>${fx(r.ia,3)}</b></td><td><b>${fx(r.ib,3)}</b>${r.ib>10?" ⚠":""}</td><td>${fx(r.pin,1)}</td><td>${fx(r.pout,1)}</td><td>${r.eta==null?"–":fx(r.eta*100,1)+" %"}</td></tr>`).join("")}</table>`,
+  charts:rows=>[{title:"Control characteristic, R = const, f_P = 1 kHz",xl:"Duty cycle T_E/T_P",yl:"U_AV in V",xmax:1,series:[{name:"measured (model with losses)",pts:rows.map(r=>[r.D,r.u]),col:"#b3561f"},{name:"calculated U_B/(1 − T_E/T_P)",pts:rows.map(r=>[r.D,r.uc]),col:"#1f5fa8",dash:true}],ymax:Math.min(250,Math.max(...rows.map(r=>r.uc))*1.05)},
+   {title:"Input and output current",xl:"Duty cycle T_E/T_P",yl:"Current in A",xmax:1,series:[{name:"I_B (input)",pts:rows.map(r=>[r.D,r.ib]),col:"#b3561f"},{name:"I_AV (load)",pts:rows.map(r=>[r.D,r.ia]),col:"#1f5fa8"}]},
+   {title:"Input and output power",xl:"Duty cycle T_E/T_P",yl:"Power in W",xmax:1,series:[{name:"P_in = U_B·I_B",pts:rows.map(r=>[r.D,r.pin]),col:"#b3561f"},{name:"P_out = U_AV·I_AV",pts:rows.map(r=>[r.D,r.pout]),col:"#1f5fa8"}]},
+   {title:"Efficiency",xl:"Duty cycle T_E/T_P",yl:"η in %",xmax:1,ymin:0,ymax:100,series:[{name:"η = P_out/P_in",pts:rows.filter(r=>r.eta!=null).map(r=>[r.D,r.eta*100]),col:"#1d7a46"}]}],
+  answer:(P,rows)=>{const r9=rows[rows.length-1],r5=rows[5],e=rows.filter(r=>r.eta!=null);return Q("What has the greatest influence on the generated voltage, and why?")+`<p>The <b>duty cycle</b>: U = U<sub>B</sub>/(1 − T<sub>E</sub>/T<sub>P</sub>). The longer the IGBT is on, the more energy is stored in L1 per period and the shorter the time left to hand it to the output, so the output voltage has to be higher to remove the current in that shorter time. Near T<sub>E</sub>/T<sub>P</sub> → 1 the formula goes to infinity; in reality the resistances of L1, IGBT and diode limit the voltage, because the input current becomes very large.</p>`+Q("Compare the calculated and the measured control characteristic.")+`<p>Up to about 0.6 both agree well (at 0.5: ${fx(r5.u,1)} V measured, ${fx(r5.uc,1)} V calculated). At large duty cycles the measured curve stays clearly below the calculated one (at ${fx(r9.D,2)}: ${fx(r9.u,1)} V instead of ${fx(r9.uc,1)} V), because the input current of ${fx(r9.ib,1)} A causes voltage drops across the winding resistance of L1 and the semiconductors that the ideal formula ignores.</p>`+Q("Evaluate the current, power and efficiency diagrams.")+`<p>The input current grows much faster than the load current (I<sub>B</sub> ≈ I<sub>AV</sub>/(1 − D)), because the converter takes the same power at a lower voltage. Input and output power rise together, the difference is the loss in the converter. The efficiency is high (about ${fx(Math.max(...e.map(r=>r.eta))*100,0)} %) at small and medium duty cycles and falls at large duty cycles (${fx(r9.eta*100,0)} % at ${fx(r9.D,2)}), because the losses grow with the square of the input current while the output power grows more slowly.</p>`}}},
+/* ---------------------------------------------------------------- */
+{id:"block",tab:"Inverter: block control",group:"Single-phase inverter",
+ desc:"Full-bridge inverter with block control at 40 Hz, U<sub>B</sub> = 30 V, R = 10.4 Ω: the diagonals T1/T4 and T3/T2 conduct alternately. Load voltage and current with ohmic and ohmic-inductive load, and the control characteristic U<sub>AV</sub> = f(T<sub>E</sub>/T<sub>P</sub>).",
+ sch:P=>schBridge({L:P.L>0,ctl:"block control: T1/T4 for T_E, T3/T2 for the rest"}),
+ knobs:[K("UB","Operating voltage U_B (V)",30,0.5,0,30),K("f0","Frequency f_0 (Hz)",40,1,1,500),K("D","Duty cycle T_E/T_P",0.4,0.05,0,1),K("R","Load resistance R (Ω)",10.4,0.1,1,100),K("L","Load inductance L (mH), 0 = bridged",0,0.1,0,200),K("RL","Winding resistance of L (Ω)",1,0.1,0,20),K("tw","Multimeter integration time (ms)",20,1,1,200)],
+ presets:[["R, T_E/T_P = 0.4",{L:0,D:0.4}],["R-L (33.8 mH), 0.4",{L:33.8,D:0.4}],["R-L (33.8 mH), 0.2",{L:33.8,D:0.2}]],
+ scope:{sig:INVSIG.slice(0,2),ch:[{sel:"u",v:2,pos:0},{sel:"i",v:2,pos:0}],tb:5e-3,per:P=>1/P.f0},
+ sim:(P,span)=>simBlock(P,span),
+ meter:(P,R)=>{const m=fluke(P,R,1/P.f0);return[["U_AV min (Fluke)",fx(m.min,2)+" V"],["U_AV max (Fluke)",fx(m.max,2)+" V"],["U_AV",fx((m.min+m.max)/2,2)+" V"]]},
+ char:{label:"Measure T_E/T_P = 0 … 1 (ohmic load)",
+  run:P=>{const rows=[];for(let k=0;k<=10;k++){const D=k/10,PP={...P,L:0,D},R=simBlock(PP,2/P.f0+P.tw*1e-3),m=fluke(PP,R,1/P.f0);rows.push({D,min:m.min,max:m.max,avg:(m.min+m.max)/2,id:P.UB*(2*D-1)})}return rows},
+  table:rows=>`<table class="at"><tr><td>T<sub>E</sub>/T<sub>P</sub></td>${rows.map(r=>`<td>${fx(r.D,1)}</td>`).join("")}</tr><tr><td>U<sub>AV,min</sub> / V</td>${rows.map(r=>`<td>${fx(r.min,2)}</td>`).join("")}</tr><tr><td>U<sub>AV,max</sub> / V</td>${rows.map(r=>`<td>${fx(r.max,2)}</td>`).join("")}</tr><tr><td>U<sub>AV</sub> / V</td>${rows.map(r=>`<td><b>${fx(r.avg,2)}</b></td>`).join("")}</tr></table>`,
+  charts:rows=>[{title:"Control characteristic of the inverter with block control",xl:"Duty cycle T_E/T_P",yl:"U_AV in V",xmax:1,series:[{name:"U_AV from min and max",pts:rows.map(r=>[r.D,r.avg]),col:"#b3561f"},{name:"ideal U_B·(2·T_E/T_P − 1)",pts:rows.map(r=>[r.D,r.id]),col:"#1f5fa8",dash:true}]}],
+  answer:(P,rows)=>Q("What is the relationship between the duty cycle and the arithmetic mean value in block control?")+`<p>A straight line through zero at T<sub>E</sub>/T<sub>P</sub> = 0.5: U<sub>AV</sub> = U<sub>B</sub>·(T<sub>E</sub> − T<sub>A</sub>)/T<sub>P</sub> = U<sub>B</sub>·(2·T<sub>E</sub>/T<sub>P</sub> − 1). The load sees +U<sub>B</sub> for T<sub>E</sub> and −U<sub>B</sub> for the rest of the period, so the mean grows linearly with the duty cycle (measured ${fx(rows[0].avg,1)} V at 0, ${fx(rows[5].avg,1)} V at 0.5, ${fx(rows[10].avg,1)} V at 1).</p>`+Q("What are the limits of the positive and the negative voltage in block control?")+`<p>±U<sub>B</sub> minus the on-state voltages of the two conducting IGBTs: about <b>+${fx(rows[10].avg,1)} V</b> at T<sub>E</sub>/T<sub>P</sub> = 1 and <b>${fx(rows[0].avg,1)} V</b> at 0. A higher voltage is impossible, because the bridge can only connect the load to +U<sub>B</sub> or −U<sub>B</sub>. The minimum and maximum readings of the multimeter differ because it averages over ${nfmt(P.tw)} ms, which is not a whole number of periods at ${nfmt(P.f0)} Hz.</p>`},
+ answer:(P,R)=>{const T=1/P.f0,si=stats(R,"i",R.t0+T,R.t0+2*T),tau=P.L>0?P.L*1e-3/(P.R+P.RL):0;
+  return Q("Compare the current with the voltage for ohmic and for ohmic-inductive load.")+`<p>The voltage is always a rectangle between about +U<sub>B</sub> and −U<sub>B</sub>. ${P.L>0?`With the inductance (τ = L/(R + R<sub>L</sub>) ≈ ${tsT(tau)}) the current cannot jump: after every switching it moves along an e-function towards the new end value ±U<sub>B</sub>/R, so it lags behind the voltage and has rounded edges; at the start of each block it still flows in the old direction through the freewheeling diodes. Current here: ${fx(si.min,2)} … ${fx(si.max,2)} A.`:`With ohmic load the current has exactly the same rectangular shape as the voltage and changes sign at the same instants: ${fx(si.min,2)} … ${fx(si.max,2)} A.`} Set the load inductance to 33.8 mH (or 0) to compare both cases.</p>`+Q("What determines the current waveform with ohmic load?")+`<p>Only Ohm's law: i(t) = u(t)/R. The current is the voltage divided by the load resistance, without delay, so its form is set completely by the switching pattern of the bridge; its amplitude is (U<sub>B</sub> − 2·U<sub>CE</sub>)/R ≈ ${fx((P.UB-2*DEV.vce(P.UB/P.R))/P.R,2)} A.</p>`}},
+{id:"spwm",tab:"Inverter: sine PWM",group:"Single-phase inverter",
+ desc:"Sine-weighted pulse width modulation: a 50 Hz reference is compared with a triangle at the pulse frequency f<sub>P</sub>; the bridge switches +U<sub>B</sub>/−U<sub>B</sub> accordingly. Ohmic and ohmic-inductive load, f<sub>P</sub> = 1 kHz, 500 Hz and 2 kHz.",
+ sch:P=>schBridge({L:P.L>0,ctl:"sine PWM: sine reference compared with a triangle"}),
+ knobs:[K("UB","Operating voltage U_B (V)",30,0.5,0,30),K("fP","Pulse frequency f_P (Hz)",1000,50,100,10000),K("f0","Reference frequency f_0 (Hz)",50,1,1,200),K("m","Modulation depth (reference/triangle)",0.8,0.05,0,1.2),K("R","Load resistance R (Ω)",10.4,0.1,1,100),K("L","Load inductance L (mH), 0 = bridged",33.8,0.1,0,200),K("RL","Winding resistance of L (Ω)",1,0.1,0,20)],
+ presets:[["R, f_P = 1 kHz",{L:0,fP:1000}],["R-L, 1 kHz",{L:33.8,fP:1000}],["R-L, 500 Hz",{L:33.8,fP:500}],["R-L, 2 kHz",{L:33.8,fP:2000}]],
+ scope:{sig:INVSIG.slice(0,2),ch:[{sel:"u",v:2,pos:0},{sel:"i",v:2,pos:0}],tb:5e-3,per:P=>1/P.f0},
+ sim:(P,span)=>simSPWM(P,span),
+ meter:(P,R)=>{const f=fund(R,"i",P.f0),si=stats(R,"i",R.t0+1/P.f0,R.t0+2/P.f0);return[["Î fundamental (50 Hz)",fx(f.amp,3)+" A"],["i ripple (max−fund.)",fx(ripple(R,P),3)+" A"],["Û fundamental",fx(fund(R,"u",P.f0).amp,2)+" V"]]},
+ answer:(P,R)=>{const fi=fund(R,"i",P.f0),fu=fund(R,"u",P.f0),Z=Math.hypot(P.R+(P.L>0?P.RL:0),2*Math.PI*P.f0*P.L*1e-3);
+  return Q("What is the effect of pulse width modulation?")+`<p>The bridge still only switches between +U<sub>B</sub> and −U<sub>B</sub>, but the width of the pulses changes along the sine: where the reference is positive the positive pulses are wider, where it is negative the negative pulses are wider. Averaged over one pulse period the voltage therefore follows the sine, so the output contains a 50 Hz fundamental of amplitude ≈ m·U<sub>B</sub> (here Û<sub>1</sub> ≈ ${fx(fu.amp,1)} V) plus harmonics around f<sub>P</sub> and its multiples. Amplitude and frequency of the output can both be set.</p>`+Q("What shape and frequency does the fundamental of the current have?")+`<p>Sinusoidal with the frequency of the reference, f<sub>0</sub> = ${nfmt(P.f0)} Hz, and amplitude Î<sub>1</sub> ≈ Û<sub>1</sub>/|Z| ≈ ${fx(fi.amp,2)} A (|Z| = √(R² + (ωL)²) ≈ ${fx(Z,1)} Ω). ${P.L>0?"The inductance filters the switching harmonics, so the current is almost a clean sine with a small ripple, lagging the voltage fundamental.":"With purely ohmic load the current is a copy of the pulsed voltage; its fundamental is still sinusoidal, but you only see it after filtering."}</p>`+Q("What influence does a higher pulse frequency have on the load current?")+`<p>The current ripple becomes smaller: between two switchings the current changes by roughly Δi ≈ U<sub>B</sub>·T<sub>P</sub>/L, which halves when f<sub>P</sub> doubles (ripple here ≈ ${fx(ripple(R,P),3)} A at ${nfmt(P.fP)} Hz). The current gets closer to a pure sine; the price is more switching losses in the IGBTs.</p>`}},
+{id:"bang",tab:"Inverter: bang-bang control",group:"Single-phase inverter",
+ desc:"Bang-bang (hysteresis) current control: the actual current is kept in a tolerance band of width U<sub>H</sub> around a 50 Hz sine set-point (current measured with 1 V = 1 A). Different hysteresis widths and load inductances; the low-pass shows the fundamental of the voltage.",
+ sch:P=>schBridge({L:true,ctl:"bang-bang current control with hysteresis U_H"}),
+ knobs:[K("UB","Operating voltage U_B (V)",30,0.5,0,30),K("UH","Hysteresis width U_H (V ≙ A)",0.6,0.05,0.02,3),K("I","Set-point amplitude Î (A)",1,0.05,0,3),K("f0","Set-point frequency f_0 (Hz)",50,1,1,200),K("R","Load resistance R (Ω)",10.4,0.1,1,100),K("L","Load inductance L (mH)",21.1,0.1,1,200),K("RL","Winding resistance of L (Ω)",1,0.1,0,20),K("lp","Low-pass time constant (ms)",1,0.1,0.1,20)],
+ presets:[["U_H = 0.3",{UH:0.3,L:21.1}],["U_H = 0.6",{UH:0.6,L:21.1}],["U_H = 1.2",{UH:1.2,L:21.1}],["L = 9.6 mH (U_H 0.6)",{UH:0.6,L:9.6}],["L = 33.8 mH (U_H 0.6)",{UH:0.6,L:33.8}],["Low-pass view",{UH:0.6,L:21.1,_c1:"u",_c2:"uf",_v2:1}]],
+ scope:{sig:INVSIG,ch:[{sel:"u",v:2,pos:0},{sel:"i",v:1,pos:0}],tb:5e-3,per:P=>1/P.f0},
+ sim:(P,span)=>simBang({...P,lp:P.lp*1e-3},span),
+ meter:(P,R)=>{const fp=swf(R,1/P.f0);return[["switching frequency f_P",fx(fp,0)+" Hz"],["current band",fx(-P.UH/2,2)+" … +"+fx(P.UH/2,2)+" A around i*"],["Û fundamental (low-pass)",fx(fund(R,"u",P.f0).amp,2)+" V"]]},
+ answer:(P,R)=>{const fp=swf(R,1/P.f0),fl=[0.3,0.6,1.2].map(h=>swf(simBang({...P,UH:h,lp:P.lp*1e-3},0.02),1/P.f0)),fL=[9.6,21.1,33.8].map(l=>swf(simBang({...P,UH:0.6,L:l,lp:P.lp*1e-3},0.02),1/P.f0));
+  return Q("How does the hysteresis width affect the switching frequency, and what causes the change?")+`<p>The wider the band, the lower the switching frequency: about <b>${fx(fl[0],0)} Hz</b> at U<sub>H</sub> = 0.3, <b>${fx(fl[1],0)} Hz</b> at 0.6 and <b>${fx(fl[2],0)} Hz</b> at 1.2 (L = ${nfmt(P.L)} mH). The current changes with a slope of roughly (±U<sub>B</sub> − R·i)/L; it needs more time to cross a wider band from one limit to the other, so the IGBTs switch less often. Doubling the band roughly halves the frequency.</p>`+
+  Q("What influence does a greater hysteresis width have on the load current?")+`<p>The current deviates more from the sine: it zig-zags within ±U<sub>H</sub>/2 around the set-point, so the ripple (and the harmonic content) grows in proportion to U<sub>H</sub>, while the fundamental stays the same.</p>`+
+  Q("What does the low-pass make visible?")+`<p>The low-pass (time constant ${nfmt(P.lp)} ms) removes the switching pulses and leaves the sinusoidal 50 Hz fundamental of the load voltage (amplitude ≈ ${fx(fund(R,"u",P.f0).amp,1)} V). It leads the current, because the voltage must also drive the current through the inductance.</p>`+
+  Q("What is the effect of a higher load inductance on the switching frequency, and why?")+`<p>A larger inductance lowers the switching frequency: about ${fx(fL[0],0)} Hz with 9.6 mH, ${fx(fL[1],0)} Hz with 21.1 mH and ${fx(fL[2],0)} Hz with 33.8 mH (U<sub>H</sub> = 0.6). The rate of change of the current di/dt ≈ U<sub>B</sub>/L is smaller, so the current needs longer to cross the band.</p>`+
+  Q("What influence does a greater inductance have on the load current?")+`<p>The band itself is fixed by U<sub>H</sub>, so the ripple height stays the same, but the current changes more slowly and smoothly between the limits (fewer, longer ramps). If L becomes too large, the maximum slope U<sub>B</sub>/L is no longer enough to follow the set-point near its zero crossings (where the sine changes fastest, ωÎ = ${fx(2*Math.PI*P.f0*P.I,0)} A/s), and the current lags behind the set-point.</p>`}}
+];
+function tauOf(P,R){const T=1/P.f,a=R.t0+0.5*T;let ton=null;for(let k=Math.round((a-R.t0)/R.dt);k<R.N-1;k++)if(R.a.g[k]===0&&R.a.g[k+1]===1){ton=R.t0+(k+1)*R.dt;break}if(ton==null)return{};
+ const tend=ton+P.D*T,iend=R.f.i(tend-R.dt),i0=R.f.i(ton),i63=i0+0.632*(iend-i0);let t63=null;for(let t=ton;t<tend;t+=R.dt/4)if(R.f.i(t)>=i63){t63=t;break}return{ton,t63,tau:t63!=null?t63-ton:null,iend,i63}}
+function fluke(P,R,T){const tw=P.tw*1e-3,N=40;let mn=1e9,mx=-1e9;for(let k=0;k<N;k++){const a=R.t0+T+k*T/N;let s=0,n=0;for(let t=a;t<a+tw;t+=R.dt){s+=R.f.u(t);n++}const v=s/n;mn=Math.min(mn,v);mx=Math.max(mx,v)}return{min:mn,max:mx}}
+function fund(R,n,f0){const T=1/f0,a=R.t0+T;let c=0,s=0,m=0;for(let t=a;t<a+T;t+=R.dt){const v=R.f[n](t);c+=v*Math.cos(2*Math.PI*f0*t);s+=v*Math.sin(2*Math.PI*f0*t);m++}return{amp:2*Math.hypot(c,s)/m}}
+function ripple(R,P){const T=1/P.f0,a=R.t0+T,f=fundSig(R,"i",P.f0);let mx=0;for(let t=a;t<a+T;t+=R.dt)mx=Math.max(mx,Math.abs(R.f.i(t)-f(t)));return 2*mx}
+function fundSig(R,n,f0){const T=1/f0,a=R.t0+T;let c=0,s=0,m=0;for(let t=a;t<a+T;t+=R.dt){const v=R.f[n](t);c+=v*Math.cos(2*Math.PI*f0*t);s+=v*Math.sin(2*Math.PI*f0*t);m++}c*=2/m;s*=2/m;return t=>c*Math.cos(2*Math.PI*f0*t)+s*Math.sin(2*Math.PI*f0*t)}
+function swf(R,T){const a=R.t0+T,i0=Math.round((a-R.t0)/R.dt),i1=Math.min(R.N-1,Math.round((a+T-R.t0)/R.dt));let n=0;for(let k=i0;k<i1;k++)if(R.a.g[k]===0&&R.a.g[k+1]===1)n++;return n/T}
+function boostAnswer(P,R,dcm){
+ const T=1/P.f,a=R.t0+T,on=stats(R,"uL1",a+0.1*P.D*T,a+0.9*P.D*T),u=stats(R,"u",a,a+T).avg,ib=stats(R,"iB",a,a+T);
+ // find end of the current-carrying off phase
+ let tz=null;for(let t=a+P.D*T+R.dt;t<a+T;t+=R.dt)if(R.f.iB(t)<1e-4){tz=t;break}
+ const offc=stats(R,"uL1",a+P.D*T+0.05*T,tz?Math.max(a+P.D*T+0.06*T,tz-0.02*T):a+0.98*T),offz=tz?stats(R,"uL1",tz+0.02*T,a+0.98*T):null;
+ const uTon=stats(R,"uT",a+0.1*P.D*T,a+0.9*P.D*T),uToffc=stats(R,"uT",a+P.D*T+0.05*T,tz?Math.max(a+P.D*T+0.06*T,tz-0.02*T):a+0.98*T),uToffz=tz?stats(R,"uT",tz+0.02*T,a+0.98*T):null;
+ const disc=ib.min<1e-4;
+ const tbl=`<table class="at"><tr><td>Amplitude</td><td>T = ON</td><td>T = OFF (current flows)</td><td>T = OFF (current zero)</td></tr><tr><td>voltage u<sub>L1</sub></td><td><b>${fx(on.avg,1)} V</b></td><td><b>${fx(offc.avg,1)} V</b></td><td><b>${offz?fx(offz.avg,1)+" V":"– (continuous)"}</b></td></tr><tr><td>voltage u<sub>T</sub></td><td><b>${fx(uTon.avg,1)} V</b></td><td><b>${fx(uToffc.avg,1)} V</b></td><td><b>${uToffz?fx(uToffz.avg,1)+" V":"–"}</b></td></tr><tr><td>output voltage u</td><td><b>${fx(u,1)} V</b></td><td><b>${fx(u,1)} V</b></td><td><b>${disc?fx(u,1)+" V":"–"}</b></td></tr></table>`;
+ let h=Q(`Determine the amplitudes of u<sub>L1</sub>, u<sub>T</sub> and the output voltage u for T = ON and T = OFF (${dcm?"discontinuous":"continuous"} operation).`)+tbl+`<p class="small">Operation in this setting: <b>${disc?"discontinuous":"continuous"}</b> (i<sub>B</sub> between ${fx(ib.min,3)} and ${fx(ib.max,2)} A). The orange bar at the bottom of the screen marks the time in which the IGBT T conducts.</p>`;
+ h+=Q("How is the output voltage u obtained? Explain u<sub>L1</sub> and i<sub>B</sub> with the IGBT on and off.")+`<p><b>T on:</b> the IGBT connects L1 to 0 V, so the whole operating voltage lies across the inductor (u<sub>L1</sub> ≈ U<sub>B</sub> = ${fx(on.avg,1)} V) and i<sub>B</sub> rises almost linearly with di/dt = U<sub>B</sub>/L1 = ${fx(P.UB/(P.L1*1e-3),0)} A/s; the diode blocks and C supplies the load. <b>T off:</b> L1 keeps the current flowing through the diode into C; the inductor voltage reverses to U<sub>B</sub> − u = ${fx(offc.avg,1)} V, so the current falls. U<sub>B</sub> and the inductor voltage add up: u = U<sub>B</sub> − u<sub>L1</sub> ≈ <b>${fx(u,1)} V</b>, higher than U<sub>B</sub>. ${disc?`Here the current reaches zero before the next switch-on; then u<sub>L1</sub> = 0 and u<sub>T</sub> jumps back to U<sub>B</sub> (with a damped oscillation in the real circuit).`:`Here the current does not reach zero before the next switch-on (continuous operation), so u<sub>T</sub> stays at u for the whole off time.`}</p>`;
+ if(dcm)h+=Q("What is the disadvantage of discontinuous operation regarding the amplitudes of u<sub>L1</sub> and u<sub>T</sub>, and what is the cause?")+`<p>The output voltage, and with it the negative amplitude of u<sub>L1</sub> and the off-state amplitude of u<sub>T</sub>, is much higher than in continuous operation and depends strongly on the load (here ${fx(u,1)} V instead of U<sub>B</sub>/(1 − D) = ${fx(P.UB/(1-P.D),1)} V). The reason: with a light load the energy ½·L1·î² stored per period is pushed into the capacitor completely, and the voltage keeps rising until the load consumes it. In addition, the current pulses have a high peak value (${fx(ib.max,2)} A) for a small mean, and when the current stops the voltage across the IGBT jumps and oscillates, which stresses the semiconductors.</p>`;
+ else h+=Q("What is the influence of a smaller load resistance R?")+`<p>A smaller R draws more current, so more energy has to flow through L1 in every period. The inductor current no longer falls to zero (continuous operation) and the output voltage drops to about U<sub>B</sub>/(1 − T<sub>E</sub>/T<sub>P</sub>) = ${fx(P.UB/(1-P.D),1)} V (here ${fx(u,1)} V), almost independent of the load. The peaks of u<sub>L1</sub> and u<sub>T</sub> are lower, but the input current is larger.</p>`;
+ return h}
+
+/* ============ page logic ============ */
+let CUR=null;const STATE={};
+function vals(x){const st=STATE[x.id]||(STATE[x.id]={});const P={...(x.fixed||{})};for(const k of x.knobs){const el=$("k_"+k.id);if(el)st[k.id]=el.value;const v=st[k.id]??k.def;P[k.id]=k.opts?v:(isFinite(parseFloat(v))?parseFloat(v):k.def)}return P}
+function build(x){
+ const st=STATE[x.id]||{};const v=k=>st[k.id]??k.def;
+ const knob=k=>k.opts?`<div><label for="k_${k.id}">${sub(k.label)}</label><select id="k_${k.id}">${k.opts.map(o=>`<option value="${o[0]}"${o[0]==v(k)?" selected":""}>${o[1]}</option>`).join("")}</select></div>`:`<div><label for="k_${k.id}">${sub(k.label)}</label><input id="k_${k.id}" type="number" step="${k.step}" min="${k.min}" max="${k.max}" value="${v(k)}"></div>`;
+ const sc=x.scope,chs=sc.ch.map((c,n)=>`<div class="chcard"><h3 style="color:${n?"light-dark(#0e6675,#2ec4e6)":"light-dark(#6f5a00,#e6c200)"}">Ch${n+1}</h3><label for="s_c${n+1}">Signal</label><select id="s_c${n+1}">${sc.sig.map(s=>`<option value="${s.key}"${s.key===c.sel?" selected":""}>${sub(s.label)}</option>`).join("")}</select><div class="row"><div><label for="s_v${n+1}">Volts/div</label><select id="s_v${n+1}">${VDIV.map(d=>`<option value="${d}"${d===c.v?" selected":""}>${vfmt(d)}</option>`).join("")}</select></div><div><label for="s_o${n+1}">Position (div)</label><input id="s_o${n+1}" type="number" step="0.2" value="${c.pos}"></div></div></div>`).join("");
+ $("view").innerHTML=`<h2 class="sec">1 · Circuit (already wired)</h2><section class="card"><p class="small" style="margin-top:0">${x.desc} Nothing has to be wired: just turn the knobs.</p><svg id="sch" viewBox="0 0 440 300" role="img" aria-label="Circuit diagram"></svg></section>
+ <h2 class="sec">2 · Turn the knobs</h2><section class="card"><div class="lab" style="margin:0">${x.knobs.map(knob).join("")}</div><div class="meas" id="mtr"></div></section>
+ <h2 class="sec">3 · Oscilloscope</h2><section class="card">${x.presets?`<div class="btns" style="margin-top:0">${x.presets.map((p,i)=>`<button class="pri" data-pre="${i}">${sub(p[0])}</button>`).join("")}</div>`:""}
+ <div class="scopes"><div><svg id="scr" viewBox="0 0 520 470" role="img" aria-label="Oscilloscope screen"></svg></div><div class="lab" style="margin:0;align-content:start">${chs}<div class="chcard"><h3>Time base and trigger</h3><div class="row"><div><label for="s_tb">Time/div</label><select id="s_tb">${TBS.map(t=>`<option value="${t}"${t===sc.tb?" selected":""}>${tsT(t)}</option>`).join("")}</select></div><div><label for="s_tr">Trigger</label><select id="s_tr"><option value="g">gate signal ↑</option><option value="1">Ch1 ↑</option><option value="2">Ch2 ↑</option></select></div></div><label for="s_hp">Trigger at (% of screen)</label><input id="s_hp" type="number" step="5" min="0" max="100" value="10"></div></div></div>
+ <div class="btns"><button id="st">Store this image</button><button id="stpng">Download stored images (PNG)</button><button id="stclr">Clear stored</button></div><div class="scopes" id="store"></div><p class="small" id="scl"></p></section>
+ ${x.char?`<h2 class="sec">4 · Characteristic</h2><section class="card"><div class="btns" style="margin-top:0"><button class="pri" id="chrun">${sub(x.char.label)}</button><button id="chpng">Download diagrams (PNG)</button><button id="chcsv">Download table (CSV)</button></div><div id="chtab" style="overflow-x:auto"></div><div class="scopes" id="chch"></div></section>`:""}
+ <h2 class="sec">${x.char?5:4} · Answers</h2><section class="card"><div class="ans"><span class="lbl">Answer</span><div id="ans1"></div></div><div class="ans" id="ans2w" hidden><span class="lbl">Answer</span><div id="ans2"></div></div></section>`;
+ for(const el of $("view").querySelectorAll("input,select"))el.addEventListener("input",run);
+ $("view").addEventListener("click",e=>{const b=e.target.closest("[data-pre]");if(!b)return;const p=x.presets[+b.dataset.pre][1];for(const[k,val]of Object.entries(p)){if(k==="_c1")$("s_c1").value=val;else if(k==="_c2")$("s_c2").value=val;else if(k==="_v2")$("s_v2").value=val;else if($("k_"+k))$("k_"+k).value=val}
+  if(p._c1){const s=x.scope.sig.find(q=>q.key===p._c1);if(s&&s.unit==="V")$("s_v1").value=2}run()});
+ $("st").onclick=()=>{const r=draw(PPAL);STATE[x.id+"_st"]=(STATE[x.id+"_st"]||[]).concat([{svg:r,lab:storeLab(x)}]).slice(-4);run()};
+ $("stclr").onclick=()=>{STATE[x.id+"_st"]=[];run()};
+ $("stpng").onclick=()=>{const s=STATE[x.id+"_st"]||[];if(s.length)pngOf(s.map(q=>q.svg),540,500,x.id+"_oscillograms.png",x.tab)};
+ if(x.char){$("chrun").onclick=()=>{$("chrun").textContent="Measuring …";setTimeout(()=>{STATE[x.id+"_ch"]=x.char.run(vals(x));$("chrun").innerHTML=sub(x.char.label);showChar(x)},20)};
+  $("chpng").onclick=()=>{const r=STATE[x.id+"_ch"];if(r)pngOf(x.char.charts(r).map(c=>chartSVG(c,CPRINT)),780,490,x.id+"_characteristics.png",x.tab)};
+  $("chcsv").onclick=()=>{const r=STATE[x.id+"_ch"];if(!r)return;const keys=Object.keys(r[0]);dl(x.id+"_characteristic.csv",new Blob([keys.join(";")+"\n"+r.map(o=>keys.map(k=>o[k]).join(";")).join("\n")],{type:"text/csv"}))};
+  if(STATE[x.id+"_ch"])showChar(x)}
+ run();
+}
+function storeLab(x){const P=vals(x),parts=x.knobs.filter(k=>["D","load","L","UH","fP","f","R"].includes(k.id)).map(k=>`${k.id==="load"?(P.load==="RL"?"R-L":"R"):k.id==="D"?"T_E/T_P = "+P.D:k.id+" = "+P[k.id]}`);return parts.join(", ")}
+function showChar(x){const r=STATE[x.id+"_ch"];$("chtab").innerHTML=x.char.table(r);$("chch").innerHTML=x.char.charts(r).map(c=>`<div>${chartSVG(c,CPAL()).replace(/<svg /,'<svg style="width:100%;height:auto" ')}</div>`).join("");$("ans2w").hidden=false;$("ans2").innerHTML=x.char.answer(vals(x),r)}
+let pend=false;function run(){if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;go()})}
+let LAST=null;
+function draw(pal){const x=CUR,P=vals(x),sc=x.scope,tdiv=+$("s_tb").value,per=sc.per(P),span=10*tdiv+2*per;
+ const R=LAST&&LAST.key===JSON.stringify([x.id,P,span])?LAST.R:x.sim(P,span);LAST={key:JSON.stringify([x.id,P,span]),R};
+ const ch=[1,2].map(n=>{const s=sc.sig.find(q=>q.key===$("s_c"+n).value),vd=+$("s_v"+n).value;return{n:String(n),fn:R.f[s.key],ud:vd/s.g,pos:parseFloat($("s_o"+n).value)||0,on:true,box:`C${n} ${vfmt(vd)}/div`,s,vd}});
+ const tr=$("s_tr").value,hp=Math.min(100,Math.max(0,parseFloat($("s_hp").value)||0))/100;
+ let tt=null;const a=R.t0+per*0.5,b=R.t0+per*1.6;
+ if(tr==="g"){for(let k=Math.round((a-R.t0)/R.dt);k<Math.round((b-R.t0)/R.dt);k++)if(R.a.g[k]===0&&R.a.g[k+1]===1){tt=R.t0+(k+1)*R.dt;break}}
+ else{const c=ch[+tr-1],f=c.fn;let mn=1e9,mx=-1e9;for(let t=a;t<b;t+=per/400){const v=f(t);mn=Math.min(mn,v);mx=Math.max(mx,v)}const lv=(mn+mx)/2;for(let t=a;t<b;t+=R.dt)if(f(t-R.dt)<lv&&f(t)>=lv){tt=t;break}}
+ if(tt==null)tt=R.t0+per;
+ const o={ch,t0:tt-hp*10*tdiv,tdiv,trig:tt,marks:[],hls:[],spans:[],foot:ch.map(c=>`Ch${c.n}: ${c.s.label.split(" (")[0]} ${nfmt(c.ud)} ${c.s.unit}/DIV`).join(" · ")};
+ if(x.extra)x.extra(P,R,o);
+ return scopeSVG(o,pal)}
+function go(){const x=CUR,P=vals(x);$("sch").innerHTML=tsub(x.sch(P));
+ const svg=draw(SPAL());$("scr").innerHTML=svg.replace(/^<svg[^>]*>|<\/svg>$/g,"");const R=LAST.R;
+ $("mtr").innerHTML=(x.meter?x.meter(P,R):[]).map(([k,v])=>`<div><span>${sub(k)}</span><b>${v}</b></div>`).join("");
+ const ch=[1,2].map(n=>{const s=x.scope.sig.find(q=>q.key===$("s_c"+n).value),vd=+$("s_v"+n).value;return`<b>Ch${n}</b> (${n===1?"yellow":"cyan"}): ${sub(s.label.split(",")[0])}, ${vfmt(vd)}/div ${s.unit==="V"?`× ${1/s.g}`:`÷ ${s.g} V/A`} = <b>${nfmt(vd/s.g)} ${s.unit}/DIV</b>`});
+ $("scl").innerHTML="Scales: "+ch.join(" · ")+` · time base <b>${tsT(+$("s_tb").value)}/DIV</b>`;
+ $("ans1").innerHTML=x.answer?x.answer(P,R):`<p>Press <b>${sub(x.char.label)}</b> above: the table, the diagrams and the answers to the questions of this experiment appear here.</p>`;
+ const stv=STATE[x.id+"_st"]||[];$("store").innerHTML=stv.map((q,k)=>`<div><p class="small" style="margin:6px 0 2px"><b>${k+1}) ${sub(q.lab)}</b></p>${q.svg.replace(/<svg /,'<svg style="width:100%;height:auto" ')}</div>`).join("")}
+function select(id){const x=EXP.find(e=>e.id===id)||EXP[0];if(CUR&&CUR!==x)vals(CUR);CUR=x;LAST=null;
+ let h="",g="";for(const e of EXP){if(e.group!==g){g=e.group;h+=`<span class="grp">${g}</span>`}h+=`<button role="tab" aria-selected="${e.id===x.id}" data-exp="${e.id}">${e.tab.replace(/^[^:]+: /,"")}</button>`}
+ $("exps").innerHTML=h;try{history.replaceState(null,"","#exp="+x.id)}catch(e){}build(x)}
+$("exps").addEventListener("click",e=>{const b=e.target.closest("[data-exp]");if(b)select(b.dataset.exp)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",run);
+{const h=/#exp=(\w+)/.exec(location.hash);select(h?h[1]:EXP[0].id)}
+
+</script>
+</body>
+</html>
