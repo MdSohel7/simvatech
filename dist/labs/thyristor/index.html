@@ -69,9 +69,15 @@
 <div class="lcd" id="d1"></div>
 <button class="tog on" id="o1">Output ON</button></section>
 
-<section class="card"><h3>DC supply (gate)</h3><p class="sub">0 … 30 V, 0 … 3 A · sets U<sub>GK</sub></p>
-<label for="u2">Voltage (V)</label><input id="u2" type="number" min="0" max="30" step="0.01" value="10">
-<input id="u2r" type="range" min="0" max="30" step="0.01" value="10" aria-label="Gate supply voltage">
+<section class="card"><h3 id="g2t">DC supply (gate)</h3><p class="sub" id="g2s">0 … 30 V, 0 … 3 A · sets U<sub>GK</sub></p>
+<div id="dcgate"><label for="u2">Voltage (V)</label><input id="u2" type="number" min="0" max="30" step="0.01" value="10">
+<input id="u2r" type="range" min="0" max="30" step="0.01" value="10" aria-label="Gate supply voltage"></div>
+<div id="fgset" hidden>
+<div class="row"><div><label for="fgF">Frequency (kHz)</label><input id="fgF" type="number" step="0.1" min="0.01" value="0.5"></div><div><label for="fgV">AC<sub>PP</sub> (V)</label><input id="fgV" type="number" step="0.5" min="0" value="10"></div></div>
+<div class="row"><div><label for="fgO">DC offset (V)</label><input id="fgO" type="number" step="0.5" value="0"></div><div><label for="fgS">Symmetry (%)</label><input id="fgS" type="number" step="1" min="1" max="99" value="50"></div></div>
+<p class="small" style="margin:6px 0 0">Square wave, as stored in memory location 1.</p>
+</div>
+
 <div class="lcd" id="d2"></div>
 <button class="tog on" id="o2">Output ON</button></section>
 
@@ -102,6 +108,23 @@
 </div>
 <div class="btns"><button id="prst">Back to default values</button></div>
 </details>
+
+<div id="lscope" hidden>
+<h2 class="sec">Oscilloscope: thyristor current and gate pulses</h2>
+<section class="card">
+<p class="small" style="margin-top:0">The isolation amplifier sits in the current path (Ch1: I<sub>T</sub>, 1 V/A) and on the gate (Ch4: U<sub>GK</sub>, 1:10). The screen always shows the present current setpoint; store one image before and one after latching, as in tasks b and e.</p>
+<div class="scopes"><div><svg id="lsYT" viewBox="0 0 520 470" role="img" aria-label="Oscilloscope: thyristor current and gate voltage"></svg><div class="meas" id="lsM"></div></div>
+<div class="lab" style="margin:0;align-content:start">
+<div class="chcard"><h3 style="color:#b08f00">Ch1 · I<sub>T</sub></h3><div class="row"><div><label for="lsV1">Volts/div</label><select id="lsV1"></select></div><div><label for="lsK1">TrV (V/A)</label><input id="lsK1" type="number" step="any" min="0" value="1"></div></div><label for="lsO1">Position (div)</label><input id="lsO1" type="number" step="0.2" value="1"></div>
+<div class="chcard"><h3 style="color:#1d9a3c">Ch4 · U<sub>GK</sub></h3><div class="row"><div><label for="lsV4">Volts/div</label><select id="lsV4"></select></div><div><label for="lsK4">TrV</label><select id="lsK4"><option value="10" selected>1:10</option><option value="1">1:1</option></select></div></div><label for="lsO4">Position (div)</label><input id="lsO4" type="number" step="0.2" value="-2"></div>
+<div class="chcard"><h3>Time base</h3><div class="row"><div><label for="lsTB">Time/div</label><select id="lsTB"><option value="0.0005">0.5 ms</option><option value="0.001">1 ms</option><option value="0.002">2 ms</option><option value="0.005" selected>5 ms</option><option value="0.01">10 ms</option></select></div><div><label for="lsTL">Trigger Ch4 ↑ (V)</label><input id="lsTL" type="number" step="0.05" value="0.31"></div></div></div>
+</div></div>
+<div class="btns"><button id="lsS1">Ch1 20 mV/div (before latching)</button><button id="lsS2">Ch1 50 mV/div (after latching)</button></div>
+<div class="btns"><button class="pri" id="lsB">Store as “before latching”</button><button class="pri" id="lsA">Store as “after latching”</button><button id="lsPng">Download both images (PNG)</button></div>
+<div class="scopes" id="lsStore"></div>
+<div class="ans" id="lsAns"><span class="lbl">Answers d and e</span><p id="lsAnsT"></p></div>
+</section>
+</div>
 
 <h2 class="sec">3 · Record the measurement</h2>
 <section class="card">
@@ -143,7 +166,7 @@
 <label for="iref">Read U<sub>T</sub> at I<sub>T</sub> = (A)</label>
 <input id="iref" type="number" step="0.1" min="0" value="5">
 <label class="chk"><input type="checkbox" id="tan" checked>Show straight-line approximation (U<sub>T0</sub>, r<sub>T</sub>)</label></div>
-<div id="anaH" hidden><label for="ublk">Thyristor counts as blocking above U<sub>T</sub> = (V)</label><input id="ublk" type="number" step="0.1" min="0" placeholder="auto: half the highest voltage"><label class="chk"><input type="checkbox" id="ihl" checked>Show the holding current line</label></div>
+<div id="anaH" hidden><label for="ublk">Points above U<sub>T</sub> = (V) count as not continuously conducting</label><input id="ublk" type="number" step="0.1" min="0" placeholder="auto: half the highest voltage"><label class="chk"><input type="checkbox" id="ihl" checked>Show the I<sub>H</sub> / I<sub>L</sub> line</label></div>
 <label class="chk"><input type="checkbox" id="pts" checked>Show measurement points</label>
 <label class="chk"><input type="checkbox" id="fine" checked>Show small grid cells</label>
 <div class="row"><div><label for="gx">Cell width (U<sub>T</sub>)</label><input id="gx" type="number" min="0" step="any" value="100"></div><div><label for="gxu">unit</label><select id="gxu"><option value="0.001" selected>mV</option><option value="1">V</option></select></div></div>
@@ -176,6 +199,7 @@
 <p><b>Virtual lab model.</b> A thyristor is a four-layer p-n-p-n device. Once it has been triggered, the two inner layers are flooded with charge carriers and the device conducts like a single forward-biased PIN diode, so its on-state voltage follows the diode law plus an ohmic part: U<sub>T</sub> = n·U<sub>t</sub>·ln(1 + I<sub>T</sub>/I<sub>S</sub>) + r·I<sub>T</sub> (Sze &amp; Ng, chapters 2 and 11). In the model the gate triggers the thyristor when U<sub>GK</sub> ≥ U<sub>GT</sub>. Without a gate signal it keeps conducting only if the anode current has once reached the latching current I<sub>L</sub>, and it switches off as soon as the current falls below the holding current I<sub>H</sub> (definitions as in IEC 60747-6). Forward breakover is not modelled, because 30 V is far below the breakover voltage of any power thyristor. The electronic load in CC mode sinks its current setpoint; its power setpoint P caps U<sub>load</sub>·I. While the thyristor blocks, the load is fully open and the whole supply voltage lies across the thyristor. The meters read the node voltages and the branch current where they are connected, with the sign given by their polarity, and optional Gaussian noise.</p>
 <p><b>Straight-line approximation U<sub>T0</sub> and r<sub>T</sub>.</b> Data sheets describe the on-state characteristic with two numbers: the threshold voltage U<sub>T0</sub> and the slope resistance r<sub>T</sub>, so that U<sub>T</sub> ≈ U<sub>T0</sub> + r<sub>T</sub>·I<sub>T</sub>. With them the conduction loss is P = U<sub>T0</sub>·I<sub>T(AV)</sub> + r<sub>T</sub>·I<sub>T(RMS)</sub>². The tool fits a least-squares straight line to U<sub>T</sub> over I<sub>T</sub> in the current range you choose (by default from 2 A to the highest current, the part that matters for losses). U<sub>T0</sub> is where the line meets I<sub>T</sub> = 0, and r<sub>T</sub> is its slope. A different fit range gives slightly different values, because the real curve is not straight.</p>
 <p><b>Holding current I<sub>H</sub>.</b> With the gate voltage at 0 V, a conducting thyristor stays on only while its current is at least the holding current. As the current setpoint is turned down, the voltage across the thyristor stays near 1 V until the current falls below I<sub>H</sub>; then the thyristor blocks, the current drops to zero and the full supply voltage appears across it. The tool splits the points into conducting (U<sub>T</sub> below the limit you set, by default half the highest voltage) and blocking, and reports the lowest current at which the thyristor still conducted. The true I<sub>H</sub> lies between this value and the next lower setpoint, so the step size of the current sets the accuracy. I<sub>H</sub> depends on temperature and is lower when the device is warm.</p>
+<p><b>Latching current I<sub>L</sub>.</b> A function generator drives the gate with a square wave (0.5 kHz, ±5 V). While the gate pulse is positive the thyristor conducts; when the pulse ends it only stays on if its current has reached the latching current I<sub>L</sub>. Below I<sub>L</sub> the current is a pulse train at the gate frequency; from I<sub>L</sub> on it is a continuous DC current. The meters (like the lab multimeters) show mean values: while pulsed, the mean current is about half the setpoint and the mean voltage about half the supply voltage; after latching the voltage drops to the on-state value of about 0.8 V. The tool reports the lowest current with continuous conduction as I<sub>L</sub>. I<sub>L</sub> is larger than I<sub>H</sub>, typically about two to three times.</p>
 <p><b>U<sub>T</sub> at a chosen current.</b> Linear interpolation between the two measurements on either side of that current.</p>
 <p class="small">Background: IEC 60747-6:2016, Semiconductor devices – Part 6: Discrete devices – Thyristors; S. M. Sze and K. K. Ng, <i>Physics of Semiconductor Devices</i>, 3rd ed., Wiley, 2007; N. Mohan, T. M. Undeland and W. P. Robbins, <i>Power Electronics: Converters, Applications and Design</i>, 3rd ed., Wiley, 2003.</p>
 </details>
@@ -282,6 +306,7 @@ function rcol(n){PROBE.style.color=`var(${n})`;return getComputedStyle(PROBE).co
 
 const $=id=>document.getElementById(id);
 let rows=[],ncol=0,pts=[],an=null,GEO=null,MODE="forward";
+const HL=()=>MODE==="holding"||MODE==="latching";
 
 function parse(text){
   const out=[];
@@ -317,8 +342,20 @@ function analyseH(P){
   const step=d.length?d.sort((a,b)=>a-b)[Math.floor(d.length/2)]:null;
   return{ih:m[1],uh:m[0],nc:C.length,nb:B.length,ub,ublock,step};
 }
+function analyseL(P){
+  if(P.length<3) return null;
+  const umax=Math.max(...P.map(p=>p[0])),ub=$("ublk").value.trim()===""?umax/2:+$("ublk").value;
+  const C=P.filter(p=>p[0]<ub&&p[1]>0.0005),B=P.filter(p=>p[0]>=ub&&p[1]>0.0005);
+  const bmax=B.length?B.reduce((a,p)=>p[1]>a[1]?p:a):null,upul=B.length?B.reduce((a,p)=>a+p[0],0)/B.length:null;
+  if(!C.length)return{ih:null,nc:0,nb:B.length,ub,bmax,upul};
+  const m=C.reduce((a,p)=>p[1]<a[1]?p:a);
+  const low=C.map(p=>p[1]).sort((a,b)=>a-b).slice(0,6),d=[];for(let k=1;k<low.length;k++)d.push(low[k]-low[k-1]);
+  const step=d.length?d.sort((a,b)=>a-b)[Math.floor(d.length/2)]:null;
+  return{ih:m[1],uh:m[0],nc:C.length,nb:B.length,ub,step,bmax,upul};
+}
 function analyse(P){
   if(MODE==="holding")return analyseH(P);
+  if(MODE==="latching")return analyseL(P);
   if(P.length<4) return null;
   const S=[...P].sort((a,b)=>a[1]-b[1]);
   const imax=S[S.length-1][1],umax=S[S.length-1][0];
@@ -367,21 +404,24 @@ function draw(pal){
   g+=`<text x="${L+pw/2}" y="${H-14}" text-anchor="middle" fill="${c.ink}" font-size="15">On-state voltage U<tspan baseline-shift="sub" font-size="11">T</tspan> in V</text>`;
   if(fine)g+=`<text x="${L+pw}" y="${H-14}" text-anchor="end" fill="${c.mut}" font-size="12">small grid: ${fu(gx,"V")} × ${fu(gy,"A")} per cell</text>`;
   g+=`<text transform="translate(20 ${T+ph/2}) rotate(-90)" text-anchor="middle" fill="${c.ink}" font-size="15">On-state current I<tspan baseline-shift="sub" font-size="11">T</tspan> in A</text>`;
-  const ttl=$("ttl").value.replace(/[<>&]/g,"").replace(/I_T/g,'I<tspan baseline-shift="sub" font-size="12">T</tspan>').replace(/U_T/g,'U<tspan baseline-shift="sub" font-size="12">T</tspan>');
+  const ttl=$("ttl").value.replace(/[<>&]/g,"").replace(/I_([TLH])/g,'I<tspan baseline-shift="sub" font-size="12">$1</tspan>').replace(/U_T/g,'U<tspan baseline-shift="sub" font-size="12">T</tspan>');
   g+=`<text x="${L}" y="28" fill="${c.ink}" font-size="17" font-weight="700">${ttl}</text>`;
   g+=`<clipPath id="cp"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath><g clip-path="url(#cp)">`;
-  if(MODE==="holding"&&an&&an.ih!=null&&$("ihl").checked){const yh=Y(an.ih);g+=`<line x1="${L}" y1="${yh}" x2="${L+pw}" y2="${yh}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/>`}
-  if(MODE!=="holding"&&an&&$("tan").checked&&an.vt0!=null&&an.rt>0){const u2=Math.min(xmax,an.vt0+an.rt*ymax);g+=`<line x1="${X(an.vt0)}" y1="${Y(0)}" x2="${X(u2)}" y2="${Y((u2-an.vt0)/an.rt)}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/>`}
+  if(HL()&&an&&an.ih!=null&&$("ihl").checked){const yh=Y(an.ih);g+=`<line x1="${L}" y1="${yh}" x2="${L+pw}" y2="${yh}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/>`}
+  if(!HL()&&an&&$("tan").checked&&an.vt0!=null&&an.rt>0){const u2=Math.min(xmax,an.vt0+an.rt*ymax);g+=`<line x1="${X(an.vt0)}" y1="${Y(0)}" x2="${X(u2)}" y2="${Y((u2-an.vt0)/an.rt)}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/>`}
   const S=[...pts].sort((a,b)=>a[0]-b[0]);
-  if(MODE==="holding"&&an&&an.ih!=null){const C=pts.filter(p=>p[0]<an.ub);
+  if(MODE==="latching"&&an&&(an.ih!=null||an.bmax)){const C=pts.filter(p=>p[0]<an.ub&&p[1]>0.0005),B=pts.filter(p=>p[0]>=an.ub&&p[1]>0.0005),pl=A=>`<polyline fill="none" stroke="${c.cu}" stroke-width="2.6" stroke-linejoin="round" points="${A.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`;
+   g+=pl(C)+pl(B);
+   if(an.bmax&&an.ih!=null)g+=`<line x1="${X(an.bmax[0])}" y1="${Y(an.bmax[1])}" x2="${X(an.uh)}" y2="${Y(an.ih)}" stroke="${c.cu}" stroke-width="1.6" stroke-dasharray="3 5"/><text x="${(X(an.bmax[0])+X(an.uh))/2}" y="${(Y(an.bmax[1])+Y(an.ih))/2-12}" text-anchor="middle" fill="${c.mut}" font-size="13">latching: pulses → continuous current</text>`}
+  else if(MODE==="holding"&&an&&an.ih!=null){const C=pts.filter(p=>p[0]<an.ub);
    g+=`<polyline fill="none" stroke="${c.cu}" stroke-width="2.6" stroke-linejoin="round" points="${C.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`;
    if(an.ublock!=null)g+=`<line x1="${X(an.uh)}" y1="${Y(an.ih)}" x2="${X(an.ublock)}" y2="${Y(0)}" stroke="${c.cu}" stroke-width="1.6" stroke-dasharray="3 5"/><text x="${X(an.ublock)-8}" y="${Y(0)-40}" text-anchor="end" fill="${c.mut}" font-size="13">turn-off: thyristor blocks</text>`}
   else if(S.length)g+=`<polyline fill="none" stroke="${c.cu}" stroke-width="2.6" stroke-linejoin="round" points="${S.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`;
   if($("pts").checked)for(const p of pts)g+=`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3" fill="${c.bg}" stroke="${c.cu}" stroke-width="1.6"/>`;
   g+=`</g>`;
-  if(MODE==="holding"&&an&&an.ih!=null){g+=`<circle cx="${X(an.uh)}" cy="${Y(an.ih)}" r="7" fill="none" stroke="${c.blue}" stroke-width="2.4"/><text x="${X(an.uh)+12}" y="${Y(an.ih)-10}" fill="${c.blue}" font-size="14" font-weight="700">I<tspan baseline-shift="sub" font-size="10">H</tspan> ≈ ${fmt(an.ih*1000,1)} mA</text>`}
-  if(MODE!=="holding"&&an&&an.uref!=null){g+=`<circle cx="${X(an.uref)}" cy="${Y(an.iref)}" r="6" fill="none" stroke="${c.blue}" stroke-width="2.2"/><text x="${X(an.uref)-10}" y="${Y(an.iref)-12}" text-anchor="end" fill="${c.blue}" font-size="13.5" font-weight="600">U<tspan baseline-shift="sub" font-size="10">T</tspan> = ${fmt(an.uref,3)} V at ${fmt(an.iref,2)} A</text>`}
-  if(MODE!=="holding"&&an&&$("tan").checked&&an.vt0!=null){const ly=T+28;g+=`<line x1="${L+12}" y1="${ly-5}" x2="${L+44}" y2="${ly-5}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/><text x="${L+52}" y="${ly}" fill="${c.grn}" font-size="13.5" font-weight="600">straight-line approximation: U<tspan baseline-shift="sub" font-size="10">T0</tspan> = ${fmt(an.vt0,3)} V, r<tspan baseline-shift="sub" font-size="10">T</tspan> = ${fmt(an.rt*1000,1)} mΩ</text>`}
+  if(HL()&&an&&an.ih!=null){g+=`<circle cx="${X(an.uh)}" cy="${Y(an.ih)}" r="7" fill="none" stroke="${c.blue}" stroke-width="2.4"/><text x="${X(an.uh)+12}" y="${Y(an.ih)-10}" fill="${c.blue}" font-size="14" font-weight="700">I<tspan baseline-shift="sub" font-size="10">${MODE==="latching"?"L":"H"}</tspan> ≈ ${fmt(an.ih*1000,1)} mA</text>`}
+  if(!HL()&&an&&an.uref!=null){g+=`<circle cx="${X(an.uref)}" cy="${Y(an.iref)}" r="6" fill="none" stroke="${c.blue}" stroke-width="2.2"/><text x="${X(an.uref)-10}" y="${Y(an.iref)-12}" text-anchor="end" fill="${c.blue}" font-size="13.5" font-weight="600">U<tspan baseline-shift="sub" font-size="10">T</tspan> = ${fmt(an.uref,3)} V at ${fmt(an.iref,2)} A</text>`}
+  if(!HL()&&an&&$("tan").checked&&an.vt0!=null){const ly=T+28;g+=`<line x1="${L+12}" y1="${ly-5}" x2="${L+44}" y2="${ly-5}" stroke="${c.grn}" stroke-width="2" stroke-dasharray="8 5"/><text x="${L+52}" y="${ly}" fill="${c.grn}" font-size="13.5" font-weight="600">straight-line approximation: U<tspan baseline-shift="sub" font-size="10">T0</tspan> = ${fmt(an.vt0,3)} V, r<tspan baseline-shift="sub" font-size="10">T</tspan> = ${fmt(an.rt*1000,1)} mΩ</text>`}
   if(!pts.length)g+=`<text x="${L+pw/2}" y="${T+ph/2}" text-anchor="middle" fill="${c.mut}" font-size="16">Open a file or paste the measured values</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif">${g}</svg>`;
 }
@@ -400,7 +440,16 @@ function update(){
   an=analyse(pts);
   $("plot").outerHTML=draw(screenPal()).replace("<svg ",'<svg id="plot" role="img" aria-label="Thyristor forward characteristic plot" style="width:100%;height:auto;display:block" ');
   hover();
-  $("anaF").hidden=MODE==="holding";$("anaH").hidden=MODE!=="holding";
+  $("anaF").hidden=HL();$("anaH").hidden=!HL();
+  if(MODE==="latching"){
+   $("res").innerHTML=an?`
+   <div><span>Latching current I<sub>L</sub> (lowest current with continuous conduction)</span><b>${an.ih==null?"–":fmt(an.ih*1000,1)+" mA"}</b></div>
+   <div><span>U<sub>T</sub> at that point</span><b>${fmt(an.uh,3)} V</b></div>
+   <div><span>Mean U<sub>T</sub> while pulsed (not latched)</span><b>${an.upul==null?"–":fmt(an.upul,1)+" V"}</b></div>
+   <div><span>Points continuous / pulsed</span><b>${an.nc} / ${an.nb}</b></div>`:"";
+   $("note").textContent=!an?"":an.ih==null?"No continuously conducting point found: the current never reached the latching current. Turn the current setpoint up further.":an.nb===0?"No pulsed point found: the thyristor was already latched at the first value. Start the recording at a lower current (10 mA).":"The meters show mean values. While the thyristor only conducts during the positive gate pulses, the mean current is about half the setpoint and the mean voltage about half the supply voltage. The jump to a low voltage marks latching; I_L lies between this current and the previous setpoint.";
+   setAns(an&&an.ih!=null&&an.nb>0?`The latching current of the thyristor is <b>I<sub>L</sub> ≈ ${fmt(an.ih*1000,1)} mA</b>${an.step>0?` (it lies between ${fmt(Math.max(0,an.ih-an.step)*1000,1)} mA and ${fmt(an.ih*1000,1)} mA, the last two current steps)`:""}. Below it the thyristor conducted only during the positive gate pulses (pulsed current, mean U<sub>T</sub> ≈ ${fmt(an.upul,1)} V); from this current on it stays on between the pulses, the voltage falls to the on-state value U<sub>T</sub> = ${fmt(an.uh,3)} V and the current becomes a continuous DC current.`:null);
+   return}
   if(MODE==="holding"){
    $("res").innerHTML=an?`
    <div><span>Holding current I<sub>H</sub> (lowest current at which the thyristor still conducted)</span><b>${an.ih==null?"–":fmt(an.ih*1000,1)+" mA"}</b></div>
@@ -446,6 +495,7 @@ $("demo").onclick=()=>{ // illustrative values only, not a measurement
   $("raw").value=t;load(t);$("msg").textContent+=" These are made-up demo values for trying the tool, not a real thyristor measurement."};
 $("auto").onclick=()=>{for(const i of["x0","x1","y0","y1"])$(i).value="";update()};
 $("zoom").onclick=()=>{if(!an)return;
+ if(MODE==="latching"){if(an.ih==null)return;const mu=Math.max(...pts.map(p=>p[0]));$("x0").value=0;$("x1").value=Math.ceil(mu*1.05);$("y0").value=0;$("y1").value=Math.ceil(Math.min(Math.max(...pts.map(p=>p[1])),an.ih*2)*1.1*200)/200;update();return}
  if(MODE==="holding"){if(an.ih==null)return;const C=pts.filter(p=>p[0]<an.ub);const u0=Math.min(...C.map(p=>p[0])),u1=Math.max(...C.map(p=>p[0]));
   $("x0").value=Math.max(0,Math.floor((u0-0.05)*20)/20);$("x1").value=Math.ceil((u1+0.05)*20)/20;$("y0").value=0;$("y1").value=Math.max(0.02,Math.ceil(Math.min(Math.max(...C.map(p=>p[1])),an.ih*5)*1.1*100)/100);update();return}const S=[...pts].filter(p=>p[1]<=1.05).sort((a,b)=>a[1]-b[1]);if(!S.length)return;
  const u1=Math.ceil((Math.max(...S.map(p=>p[0]))+0.05)*10)/10;$("x0").value=0;$("x1").value=Math.min(u1,5);$("y0").value=0;$("y1").value=1.1;update()};
@@ -480,7 +530,7 @@ function bench(){
  // thyristor: anode on top, cathode below, gate to the right
  s+=`<g stroke="${ink}" stroke-width="2.2" fill="none"><line x1="700" y1="160" x2="700" y2="222"/><line x1="700" y1="262" x2="700" y2="345"/><line x1="674" y1="262" x2="726" y2="262" stroke-width="3.2"/><polyline points="712,264 738,290 800,290"/></g><polygon points="674,222 726,222 700,262" fill="${ink}"/>`;
  s+=`<text x="684" y="180" font-size="14" font-weight="700" fill="${ink}" text-anchor="end">A</text><text x="684" y="335" font-size="14" font-weight="700" fill="${ink}" text-anchor="end">K</text><text x="772" y="282" font-size="14" font-weight="700" fill="${ink}">G</text><text x="736" y="232" font-size="13" fill="${mut}">Thyristor</text>`;
- s+=box(880,140,100,100,"Gate","0…30 V")+stub(865,165,880,165)+stub(930,240,930,255)+`<text x="890" y="160" font-size="15" font-weight="700" fill="${ink}">+</text><text x="944" y="234" font-size="15" font-weight="700" fill="${ink}">−</text>`;
+ s+=(MODE==="latching"?box(880,140,100,100,"Function","generator"):box(880,140,100,100,"Gate","0…30 V"))+stub(865,165,880,165)+stub(930,240,930,255)+`<text x="890" y="160" font-size="15" font-weight="700" fill="${ink}">+</text><text x="944" y="234" font-size="15" font-weight="700" fill="${ink}">−</text>`;
  s+=`<circle cx="600" cy="250" r="24" fill="var(--bg)" stroke="${ink}" stroke-width="1.8"/><text x="600" y="256" text-anchor="middle" font-size="17" font-weight="700" fill="${cu}">V</text>`+stub(600,210,600,226)+stub(600,274,600,290)+`<text x="612" y="222" font-size="14" font-weight="700" fill="${ink}">+</text><text x="612" y="290" font-size="14" font-weight="700" fill="${ink}">−</text>`;
  wires.forEach((w,i)=>{const d=route(w[0],w[1]);s+=`<g class="wire" data-w="${i}"><path d="${d}" stroke="transparent" stroke-width="14" fill="none"/><path d="${d}" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/></g>`});
  for(const[k,p]of Object.entries(PIN)){const on=pick===k,used=wires.some(w=>w.includes(k));
@@ -536,6 +586,7 @@ const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
 const ON={o1:true,o2:true,o3:false};
 const UT=0.025852;
 function solve(ck){
+ if(MODE==="latching")return solveFG(ck);
  const n=Math.max(0.5,num("pn")),Is=Math.max(1e-15,num("pis")*1e-9),r=Math.max(0,num("pr"))/1000,VGT=num("pvgt"),IL=Math.max(0,num("pil"))/1000,IH=Math.max(0,num("pih"))/1000,Rm=Math.max(0,num("prl"));
  const vT=i=>n*UT*Math.log(1+i/Is)+r*i;
  const U1=ON.o1?Math.max(0,num("u1")):0,I1=Math.max(0,num("i1")),Iset=Math.max(0,num("iset")),Pset=Math.max(0,num("pset"));
@@ -575,11 +626,12 @@ function lab(){
  else if(!ck.ok){st.className="stat bad";st.innerHTML="<b>The circuit is not complete yet.</b><ul>"+ck.errs.map(x=>`<li>${x}</li>`).join("")+"</ul>"}
  else{st.className="stat "+(ck.notes.length?"":"ok");st.innerHTML=`<b>Circuit closed.</b> Ammeter: ${ck.aTxt}. Voltmeter: ${ck.vTxt}.`+(ck.notes.length?"<ul>"+ck.notes.map(x=>`<li>${x}</li>`).join("")+"</ul>":"")}
  $("d1").innerHTML=`<small>output</small>${(ON.o1?s.Vout:0).toFixed(2)} V · ${s.I.toFixed(2)} A`;
- $("d2").innerHTML=`<small>output</small>${(ON.o2?num("u2"):0).toFixed(2)} V`;
+ $("d2").innerHTML=MODE==="latching"?`<small>output</small>${ON.o2?"square "+num("fgF")+" kHz · "+num("fgV")+" V<sub>pp</sub>":"off"}`:`<small>output</small>${(ON.o2?num("u2"):0).toFixed(2)} V`;
+ if(MODE==="latching")lsDraw(ck);
  $("d3").innerHTML=`<small>U · I · P</small>${(ON.o3?s.VL:0).toFixed(2)} V · ${s.I.toFixed(2)} A<br>${(s.VL*s.I).toFixed(0)} W`;
  $("dA").innerHTML=`<small>Ammeter</small>${r.A===null?"– – –":r.A.toFixed(3)+" A"}`;
  $("dV").innerHTML=`<small>Voltmeter</small>${r.V===null?"– – –":r.V.toFixed(3)+" V"}`;
- $("dI").innerHTML=ck.ok?`State: ${s.mode}. Gate ${s.trig?"triggered":"not triggered"} (U<sub>GK</sub> = ${s.UGK.toFixed(2)} V). Thyristor: U<sub>T</sub> = ${s.VT.toFixed(3)} V, loss P = U<sub>T</sub>·I<sub>T</sub> = ${(s.VT*s.I).toFixed(1)} W.`:"";
+ $("dI").innerHTML=ck.ok?`State: ${s.mode}. ${MODE==="latching"?"Gate: square-wave pulses from the function generator"+(ON.o2?"":" (output off)")+". Meters show mean values.":"Gate "+(s.trig?"triggered":"not triggered")+" (U<sub>GK</sub> = "+s.UGK.toFixed(2)+" V)."} Thyristor: U<sub>T</sub> = ${s.VT.toFixed(3)} V, loss P = U<sub>T</sub>·I<sub>T</sub> = ${(s.VT*s.I).toFixed(1)} W.`:"";
  return{ck,s,r};
 }
 for(const id of["o1","o2","o3"])$(id).onclick=()=>{ON[id]=!ON[id];const b=$(id);b.classList.toggle("on",ON[id]);b.textContent=(id==="o3"?"Input ":"Output ")+(ON[id]?"ON":"OFF");lab()};
@@ -608,7 +660,7 @@ $("rec").onclick=()=>{
   data.push([s.r.V,s.r.A]);k++;
   $("rp").style.width=(100*k/N)+"%";
   if(k%Math.max(1,Math.round(N/50))===0||k===N){const t=hdr+"\n"+data.map(p=>p[0].toFixed(4)+"\t"+p[1].toFixed(4)).join("\n");$("raw").value=t;load(t)}
-  if(k>=N){stopRec(`Recording finished: ${N} values in ${D} s. ${st.ck.vTxt.startsWith("U<sub>T</sub>")?"":"<b>Note:</b> the voltmeter did not measure U<sub>T</sub>, so the x-axis is "+st.ck.vTxt+"."} ${MODE==="holding"&&an&&an.ih!=null?"Holding current: about "+fmt(an.ih*1000,1)+" mA. ":""}As in the lab, set the current setpoint back to zero afterwards.`)}
+  if(k>=N){stopRec(`Recording finished: ${N} values in ${D} s. ${st.ck.vTxt.startsWith("U<sub>T</sub>")?"":"<b>Note:</b> the voltmeter did not measure U<sub>T</sub>, so the x-axis is "+st.ck.vTxt+"."} ${HL()&&an&&an.ih!=null?(MODE==="latching"?"Latching":"Holding")+" current: about "+fmt(an.ih*1000,1)+" mA. ":""}As in the lab, set the current setpoint back to zero afterwards.`)}
  },Math.max(10,D*1000/N))};
  $("rec").disabled=true;$("recstop").disabled=false;$("rp").style.width="0";
  $("rmsg").innerHTML=(auto?"Recording … the current setpoint is turned from "+i0+" A to "+i1+" A.":"Recording … turn the current setpoint slider of the load now.")+(REC_W?" "+REC_W:"");
@@ -745,6 +797,78 @@ $("acPng").onclick=()=>{const r=AC.res;if(!r)return;const a=screen("yt",r.S,r.O,
  const img=new Image(),k=2;img.onload=()=>{const cv=document.createElement("canvas");cv.width=1060*k;cv.height=510*k;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);cv.toBlob(bl=>dl(`thyristor_scope_UST_${an_("acU")}V.png`,bl),"image/png")};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)};
 acSchem();
 
+/* ===== latching current: function generator on the gate ===== */
+function fgU(t){const f=Math.max(10,num("fgF")*1000),vpp=num("fgV"),off=num("fgO"),sym=Math.min(99,Math.max(1,num("fgS")))/100;const ph=((t*f)%1+1)%1;return ON.o2?(ph<sym?vpp/2:-vpp/2)+off:0}
+function thyPar(){const n=Math.max(0.5,num("pn")),Is=Math.max(1e-15,num("pis")*1e-9),r=Math.max(0,num("pr"))/1000;
+ return{vT:i=>n*UT*Math.log(1+i/Is)+r*i,VGT:num("pvgt"),IL:Math.max(0,num("pil"))/1000,IH:Math.max(0,num("pih"))/1000,Rm:Math.max(0,num("prl")),
+  U1:ON.o1?Math.max(0,num("u1")):0,I1:Math.max(0,num("i1")),Iset:Math.max(0,num("iset")),Pset:Math.max(0,num("pset"))}}
+// step the circuit through time; latch is the state carried in and out
+function fgRun(ck,t0,T,Ns,latch,rec){
+ const p=thyPar(),dt=T/Ns,sg=ck.gflip?-1:1;let I=0,V=0,G=0,anyT=false,cond=0;
+ let Ion=0;if(p.U1>p.vT(0)){let lo=0,hi=Math.max(1,p.U1/(p.Rm||1e-3));for(let k=0;k<60;k++){const m=(lo+hi)/2;if(p.vT(m)+m*p.Rm>p.U1)hi=m;else lo=m}Ion=lo}
+ let Ion2=Math.min(p.Iset,p.I1,Ion);
+ if(Ion2>0&&(p.U1-p.vT(Ion2))*Ion2>p.Pset){let lo=0,hi=Ion2;for(let k=0;k<60;k++){const m=(lo+hi)/2;if(m*(p.U1-p.vT(m))>p.Pset)hi=m;else lo=m}Ion2=lo}
+ for(let k=0;k<Ns;k++){const t=t0+k*dt,ug=sg*fgU(t),trig=ug>=p.VGT&&p.VGT>=0;anyT=anyT||trig;
+  let i=0;
+  if(ON.o3&&p.U1>0&&(trig||latch)){i=Ion2;if(trig&&i>=p.IL)latch=true;if(!trig&&latch&&i<p.IH){latch=false;i=0}}
+  else if(!ON.o3||p.U1<=0)latch=false;
+  const v=i>0?p.vT(i):(ON.o3?p.U1:(trig||latch?0:p.U1));
+  if(i>0)cond++;I+=i;V+=v;G+=ug;if(rec)rec(i,v,ug)}
+ return{I:I/Ns,V:V/Ns,G:G/Ns,latch,anyT,duty:cond/Ns,p};
+}
+function solveFG(ck){
+ const p0=thyPar();if(!ck.ok)return{I:0,VT:0,VL:0,Vout:p0.U1,UGK:0,trig:false,mode:"circuit open"};
+ const f=Math.max(10,num("fgF")*1000),T=1/f;
+ let r=fgRun(ck,0,2*T,400,LATCH);r=fgRun(ck,0,T,200,r.latch);LATCH=r.latch;
+ const mode=!ON.o3?"load input off":r.duty>0.999?"latched: conducts continuously, the gate pulses no longer matter":r.duty>0?`pulsed: conducts only while the gate pulse is positive (${(r.duty*100).toFixed(0)} % of the time), the current is below I<sub>L</sub>`:"blocking";
+ return{I:r.I,VT:r.V,VL:Math.max(0,p0.U1-r.V),Vout:p0.U1,UGK:r.G,trig:r.anyT,mode,duty:r.duty};
+}
+/* ---- oscilloscope for the latching experiment ---- */
+for(const[id,def]of[["lsV1",0.02],["lsV4",1]])$(id).innerHTML=VDIV.map(v=>`<option value="${v}"${v===def?" selected":""}>${vfmt(v)}</option>`).join("");
+const LS={before:null,after:null,cur:null};
+function lsScreen(pal,ck){
+ const tdiv=+$("lsTB").value,win=10*tdiv,f=Math.max(10,num("fgF")*1000),Ns=Math.min(20000,Math.max(2000,Math.round(win*f*80)));
+ const pre=0.1*win,span=win+pre+2/f,N=Math.round(Ns*span/win),it=new Float32Array(N),ug=new Float32Array(N);let k=0;
+ fgRun(ck,0,span,N,LATCH,(i,v,g)=>{it[k]=i;ug[k]=g;k++});
+ const k1=num("lsK1"),k4=+$("lsK4").value||1,v1=+$("lsV1").value,v4=+$("lsV4").value,o1=num("lsO1"),o4=num("lsO4"),lvl=num("lsTL");
+ const c1=j=>it[j]*k1,c4=j=>ug[j]/k4,dt=span/N,w=Math.round(win/dt),pr=Math.round(pre/dt);let t0=null;
+ for(let j=pr+1;j<N-w;j++)if(c4(j-1)<lvl&&c4(j)>=lvl){t0=j-pr;break}
+ const trig=t0!==null;if(!trig)t0=0;
+ const W=520,H=470,L=10,T=10,dv=50,pw=500,ph=400,cy=v=>Math.max(-6,Math.min(6,v));let g=`<rect width="${W}" height="${H}" fill="${pal.page}"/><rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="${pal.scr}"/>`;
+ for(let q=0;q<=10;q++)g+=`<line x1="${L+q*dv}" y1="${T}" x2="${L+q*dv}" y2="${T+ph}" stroke="${pal.grid}" stroke-dasharray="${q===5?"":"1 4"}"/>`;
+ for(let q=0;q<=8;q++)g+=`<line x1="${L}" y1="${T+q*dv}" x2="${L+pw}" y2="${T+q*dv}" stroke="${pal.grid}" stroke-dasharray="${q===4?"":"1 4"}"/>`;
+ g+=`<clipPath id="clls"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath><g clip-path="url(#clls)" fill="none" stroke-width="1.8">`;
+ const st=Math.max(1,Math.floor(w/2500));
+ for(const[fn,vd,o,col]of[[c4,v4,o4,pal.c4],[c1,v1,o1,pal.c1]]){let d="";for(let j=0;j<=w;j+=st){const x=L+j/w*pw,y=T+ph/2-cy(fn(t0+j)/vd+o)*dv;d+=(d?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}g+=`<path d="${d}" stroke="${col}"/>`}
+ g+=`</g>`;
+ for(const[o,col,lab]of[[o1,pal.c1,"1"],[o4,pal.c4,"4"]])g+=`<path d="M${L} ${T+ph/2-o*dv-6} L${L+9} ${T+ph/2-o*dv} L${L} ${T+ph/2-o*dv+6}Z" fill="${col}"/><text x="${L+12}" y="${T+ph/2-o*dv-8}" font-size="12" font-weight="700" fill="${col}">${lab}</text>`;
+ const box=(x,c,t)=>`<rect x="${x}" y="${T+ph+8}" width="150" height="24" rx="3" fill="${c}"/><text x="${x+75}" y="${T+ph+25}" text-anchor="middle" font-size="13" font-weight="700" fill="#111">${t}</text>`;
+ g+=box(L,pal.c1,"C1 "+vfmt(v1)+"/div")+box(L+156,pal.c4,"C4 "+vfmt(v4)+"/div")+`<text x="${L+pw}" y="${T+ph+25}" text-anchor="end" font-size="13" fill="${pal.txt}">${tdiv*1000} ms/div · ${trig?"Trig C4 ↑ "+lvl+" V":"Auto"}</text>`;
+ g+=`<text x="${L}" y="${T+ph+52}" font-size="13" fill="${pal.txt}">I_T: ${nfmt(v1/(k1||1)*1000)} mA/DIV · U_GK: ${nfmt(v4*k4)} V/DIV · I = ${(num("iset")*1000).toFixed(0)} mA set</text>`;
+ // measurements
+ let mx=0,mn=1e9,edges=0;for(let j=0;j<=w;j++){const v=it[t0+j];mx=Math.max(mx,v);mn=Math.min(mn,v)}
+ const half=(mx+mn)/2;for(let j=1;j<=w;j++)if(mx-mn>1e-4&&it[t0+j-1]<half&&it[t0+j]>=half)edges++;
+ const meas={f:edges>1&&mx-mn>1e-4?edges/win:null,max:mx,min:mn};
+ return{svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif">${g}</svg>`,meas};
+}
+function lsDraw(ck){
+ if($("lscope").hidden)return;
+ const r=lsScreen(SCRPAL(),ck);LS.cur={ck};
+ $("lsYT").innerHTML=r.svg.replace(/^<svg[^>]*>|<\/svg>$/g,"");
+ $("lsM").innerHTML=[["freq(C1)",r.meas.f?nfmt(r.meas.f)+" Hz":"– (no pulses)"],["max I_T",(r.meas.max*1000).toFixed(1)+" mA"],["min I_T",(r.meas.min*1000).toFixed(1)+" mA"]].map(([k,v])=>`<div><span>${k.replace("I_T","I<sub>T</sub>")}</span><b>${v}</b></div>`).join("");
+ const v1=+$("lsV1").value,k1=num("lsK1")||1,v4=+$("lsV4").value,k4=+$("lsK4").value||1;
+ const st=k=>LS[k]?`<div><p class="small" style="margin:6px 0 2px"><b>${k==="before"?"1) before latching":"2) after latching"}</b> · I = ${(LS[k].i*1000).toFixed(0)} mA · freq(C1) ${LS[k].f?nfmt(LS[k].f)+" Hz":"–"}</p>${LS[k].svg.replace(/<svg /,'<svg style="width:100%;height:auto" ').replace(/id="clls"/g,'id="cl'+k+'"').replace(/url\(#clls\)/g,"url(#cl"+k+")")}</div>`:"";
+ $("lsStore").innerHTML=st("before")+st("after");
+ $("lsAnsT").innerHTML=`<b>d) Scales and zero lines.</b> Ch1 (yellow) = thyristor current I<sub>T</sub>: ${vfmt(v1)}/div ÷ ${nfmt(k1)} V/A = <b>${nfmt(v1/k1*1000)} mA/DIV</b>; Ch4 (green) = gate voltage U<sub>GK</sub>: ${vfmt(v4)}/div × ${k4} = <b>${nfmt(v4*k4)} V/DIV</b>. The zero line of each channel is at its marker on the left edge (Ch1 ${num("lsO1")} div, Ch4 ${num("lsO4")} div from the centre). Time base ${+$("lsTB").value*1000} ms/DIV.<br><br><b>e) Before latching</b> (I below I<sub>L</sub>): the thyristor conducts only while the gate pulse is positive. When the gate goes negative the current has not reached the latching current, so the thyristor switches off again. I<sub>T</sub> is therefore a train of rectangular pulses with the frequency of the gate signal (freq(C1) ≈ ${nfmt(num("fgF")*1000)} Hz). <b>After latching</b> (I ≥ I<sub>L</sub>): the first gate pulse fires the thyristor and the current is large enough to keep it on. I<sub>T</sub> becomes a continuous DC current and the following gate pulses have no effect any more: the frequency measurement on Ch1 finds no pulses.`;
+}
+function lsStore(k){const r=lsScreen(PRINTPAL,check());LS[k]={svg:r.svg,f:r.meas.f,i:num("iset")};lsDraw(check())}
+$("lsS1").onclick=()=>{$("lsV1").value=0.02;lab()};$("lsS2").onclick=()=>{$("lsV1").value=0.05;lab()};
+$("lsB").onclick=()=>lsStore("before");$("lsA").onclick=()=>lsStore("after");
+$("lsPng").onclick=()=>{const parts=["before","after"].filter(k=>LS[k]);if(!parts.length)return;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${540*parts.length}" height="510" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>${parts.map((k,n)=>`<text x="${n*540+10}" y="22" font-size="16" font-weight="700">${k==="before"?"1) Before latching":"2) After latching"}, I = ${(LS[k].i*1000).toFixed(0)} mA</text><g transform="translate(${n*540},34)">${LS[k].svg.replace(/^<svg[^>]*>/,"<g>").replace(/<\/svg>$/,"</g>").replace(/clls/g,"cl"+k)}</g>`).join("")}</svg>`;
+ const img=new Image(),z=2;img.onload=()=>{const cv=document.createElement("canvas");cv.width=540*parts.length*z;cv.height=510*z;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>dl("thyristor_latching_scope.png",b),"image/png")};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)};
+for(const id of["lsV1","lsK1","lsO1","lsV4","lsK4","lsO4","lsTB","lsTL","fgF","fgV","fgO","fgS"])$(id).addEventListener("input",()=>lab());
+
 /* ===== experiments: each one sets up the bench for one characteristic curve ===== */
 const EXPS=[
  {id:"forward",tab:"Forward characteristic I<sub>T</sub> = f(U<sub>T</sub>)",
@@ -760,6 +884,13 @@ const EXPS=[
   proc:"Typical procedure: U<sub>GK</sub> = 30 V and U<sub>DC</sub> = 10 V; load in CC mode with P = 206 W and I = 0 A; switch the load input on; set I = 200 mA (the thyristor fires); then set U<sub>GK</sub> = 0 V (it stays on, latched); record while the current setpoint is turned down from 360 mA until the thyristor blocks (100 values in about 30 s). Afterwards set the current to zero and the load to standby.",
   mode:"holding",isr:{max:0.5,step:0.001},plot:{gx:100,gxu:"0.001",gy:10,gyu:"0.001"},zoom:"Zoom to I<sub>H</sub>",
   start:()=>{const s=lab().s;return s.I>0.0005?(s.trig?"<b>Note:</b> the gate voltage is still on, so the thyristor will not switch off. Set U<sub>GK</sub> = 0 V first, as in the procedure.":""):"<b>The thyristor is not conducting.</b> Switch the load input on, set I = 200 mA with the gate voltage on so that it fires, then set U<sub>GK</sub> = 0 V and start again."}},
+ {id:"latching",tab:"Latching current I<sub>L</sub>",
+  desc:"Latching current: a function generator drives the gate with short pulses while the load current is raised step by step. Below I<sub>L</sub> the thyristor only conducts during each pulse; from I<sub>L</sub> on it stays on.",
+  set:{u1:30,i1:10,iset:0.01,pset:206,pil:100,pih:50,fgF:0.5,fgV:10,fgO:0,fgS:50},rec:{rf:0.01,rt:0.15,rn:100,rd:30},
+  title:"Characteristic I_T = f(U_T) of the thyristor for determining the latching current I_L",
+  proc:"Typical procedure: function generator square wave 0.5 kHz, AC<sub>PP</sub> = 10 V, DC = 0 V, symmetry 50 %; U<sub>DC</sub> = 30 V; load in CC mode with P = 206 W and I = 0 A; switch the load input on and set I = 10 mA (store the scope image “before latching”); then record while the current setpoint is turned up from 10 mA until the thyristor latches and further to about 150 mA (100 values in about 30 s; store the image “after latching”). Afterwards set the current to zero and the load to standby. Latching current data in this tab: I<sub>L</sub> = 100 mA, I<sub>H</sub> = 50 mA (BSt D16 as recorded in task a).",
+  mode:"latching",isr:{max:0.3,step:0.001},plot:{gx:1,gxu:"1",gy:5,gyu:"0.001"},zoom:"Zoom to I<sub>L</sub>",
+  start:()=>{const s=lab().s;return!ON.o3?"<b>The load input is off.</b> Switch it on first.":!ON.o2?"<b>The function generator output is off.</b> Switch it on first.":""}},
  {id:"ac",view:"ac",tab:"AC operation on the oscilloscope",
   desc:"Forward blocking, reverse blocking and conducting on AC: a control unit fires the thyristor at the firing angle α set by the control voltage U<sub>ST</sub>, and the oscilloscope shows U<sub>T</sub>, I<sub>T</sub> and the gate pulses in yt and xy mode. No wiring and no data input needed: turn the knobs or use the task buttons."}
 ];
@@ -771,7 +902,8 @@ function selectExp(id,keep){
  if(isAC){try{history.replaceState(null,"","#exp="+x.id)}catch(e){};acRun();return}
  if(!keep){for(const[k,v]of Object.entries(x.set))$(k).value=v;$("u2r").value=$("u2").value;$("isr").value=$("iset").value;
   for(const[k,v]of Object.entries(x.rec))$(k).value=v;$("ttl").value=x.title}
- MODE=x.mode;$("isr").max=x.isr.max;$("isr").step=x.isr.step;$("iset").step=x.isr.step;$("zoom").innerHTML=x.zoom;
+ MODE=x.mode;{const L_=MODE==="latching";$("fgset").hidden=!L_;$("dcgate").hidden=L_;$("lscope").hidden=!L_;$("g2t").textContent=L_?"Function generator PM 5138A":"DC supply (gate)";$("g2s").innerHTML=L_?"square-wave gate pulses":"0 … 30 V, 0 … 3 A · sets U<sub>GK</sub>"}
+ $("isr").max=x.isr.max;$("isr").step=x.isr.step;$("iset").step=x.isr.step;$("zoom").innerHTML=x.zoom;
  if(!keep){for(const[k,v]of Object.entries(x.plot))$(k).value=v;for(const i of["x0","x1","y0","y1"])$(i).value=""}
  $("rmsg").innerHTML=x.proc;
  try{history.replaceState(null,"","#exp="+x.id)}catch(e){}
