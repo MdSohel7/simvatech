@@ -28,6 +28,7 @@
 .ilab .chcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ilab .chcard h3{margin:0;font-size:15px}
 .ilab #acview .ans{margin-top:10px}.ilab #acsch{width:100%;height:auto;display:block;max-width:900px}
 .ilab .at{border-collapse:collapse;margin:6px 0;font-size:15px}.ilab .at td{border:1px solid var(--line);padding:5px 12px}.ilab .ans>div p{margin:6px 0}
+.ilab .q{font-weight:700;margin:6px 0 4px;font-size:15px}.ilab .ans .q+p,.ilab .ans .q+div{margin-top:2px}
 .ilab .exps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.ilab .exps button{border-radius:999px;padding:8px 16px}.ilab .exps button[aria-selected=true]{background:#b3561f;border-color:#b3561f;color:#fff}
 .ilab .card{display:block}
 
@@ -113,7 +114,7 @@
 <div id="lscope" hidden>
 <h2 class="sec">Oscilloscope: thyristor current and gate pulses</h2>
 <section class="card">
-<p class="small" style="margin-top:0">The isolation amplifier sits in the current path (Ch1: I<sub>T</sub>, 1 V/A) and on the gate (Ch4: U<sub>GK</sub>, 1:10). The screen always shows the present current setpoint; store one image before and one after latching, as in tasks b and e.</p>
+<p class="small" style="margin-top:0">The isolation amplifier sits in the current path (Ch1: I<sub>T</sub>, 1 V/A) and on the gate (Ch4: U<sub>GK</sub>, 1:10). The screen always shows the present current setpoint; store one image before and one after latching to compare them.</p>
 <div class="scopes"><div><svg id="lsYT" viewBox="0 0 520 470" role="img" aria-label="Oscilloscope: thyristor current and gate voltage"></svg><div class="meas" id="lsM"></div></div>
 <div class="lab" style="margin:0;align-content:start">
 <div class="chcard"><h3 style="color:#b08f00">Ch1 · I<sub>T</sub></h3><div class="row"><div><label for="lsV1">Volts/div</label><select id="lsV1"></select></div><div><label for="lsK1">TrV (V/A)</label><input id="lsK1" type="number" step="any" min="0" value="1"></div></div><label for="lsO1">Position (div)</label><input id="lsO1" type="number" step="0.2" value="1"></div>
@@ -123,7 +124,7 @@
 <div class="btns"><button id="lsS1">Ch1 20 mV/div (before latching)</button><button id="lsS2">Ch1 50 mV/div (after latching)</button></div>
 <div class="btns"><button class="pri" id="lsB">Store as “before latching”</button><button class="pri" id="lsA">Store as “after latching”</button><button id="lsPng">Download both images (PNG)</button></div>
 <div class="scopes" id="lsStore"></div>
-<div class="ans" id="lsAns"><span class="lbl">Answers d and e</span><p id="lsAnsT"></p></div>
+<div class="ans" id="lsAns"><span class="lbl">Answer</span><p id="lsAnsT"></p></div>
 </section>
 </div>
 
@@ -184,7 +185,7 @@
 
 <section class="card">
 <svg id="plot" viewBox="0 0 1000 720" role="img" aria-label="Thyristor forward characteristic plot"></svg>
-<div class="ans" id="ans" hidden><span class="lbl">Answer</span><p id="anst"></p><button id="ansc">Copy answer</button></div>
+<div class="ans" id="ans" hidden><span class="lbl">Answer</span><div id="anst"></div><button id="ansc">Copy answer</button></div>
 <div class="btns">
 <button class="pri" id="png">Download PNG (for report)</button>
 <button id="svg">Download SVG</button>
@@ -235,10 +236,10 @@
 <h2 class="sec">3 · Oscilloscope</h2>
 <section class="card">
 <div class="btns" style="margin-top:0">
-<button class="pri" data-task="d1">Task d: U<sub>ST</sub> = 0.4 V</button><button class="pri" data-task="d2">U<sub>ST</sub> = 5 V</button><button class="pri" data-task="d3">U<sub>ST</sub> = 10 V</button>
-<button class="pri" data-task="i">Task i: xy, 1 A</button><button class="pri" data-task="j">Task j: xy, 2 A</button>
+<button class="pri" data-task="d1">U<sub>ST</sub> = 0.4 V</button><button class="pri" data-task="d2">U<sub>ST</sub> = 5 V</button><button class="pri" data-task="d3">U<sub>ST</sub> = 10 V</button>
+<button class="pri" data-task="i">xy, U<sub>T</sub> at 1 V/DIV, 1 A</button><button class="pri" data-task="j">xy, U<sub>T</sub> at 1 V/DIV, 2 A</button>
 </div>
-<p class="small">The task buttons set every knob as written in the lab instructions (channels, time base, trigger, U<sub>ST</sub>, current). You can change any setting afterwards.</p>
+<p class="small">The buttons set every knob as in the typical lab instructions (channels, time base, trigger, U<sub>ST</sub>, current). You can change any setting afterwards.</p>
 <div class="scopes"><div><p class="small" style="margin:6px 0 2px"><b>a) yt mode</b></p><svg id="acYT" viewBox="0 0 520 470" role="img" aria-label="Oscilloscope yt display"></svg></div>
 <div><p class="small" style="margin:6px 0 2px"><b>b) xy mode</b> (x = Ch1, y = Ch2)</p><svg id="acXY" viewBox="0 0 520 470" role="img" aria-label="Oscilloscope xy display"></svg></div></div>
 <div class="meas" id="acM"></div>
@@ -265,14 +266,14 @@
 
 <h2 class="sec">4 · Answers</h2>
 <section class="card">
-<div class="ans" id="acAns1"><span class="lbl">Operating modes at this setting (task e, h)</span><p id="acM1"></p></div>
-<div class="ans" id="acAns2"><span class="lbl">Recorded variables and scales per DIV (task f)</span><p id="acM2"></p></div>
-<div class="ans" id="acAns3"><span class="lbl">Characteristic in xy mode (task g)</span><p id="acM3"></p></div>
-<div class="ans" id="acAns4"><span class="lbl">Conducting voltage U<sub>T0</sub> (tasks i, j, k, l)</span><p id="acM4"></p></div>
+<div class="ans" id="acAns1"><span class="lbl">Answer</span><p class="q">Question: In which operating modes is the thyristor during the positive and the negative half-wave at this control voltage, and how can this be explained from the yt curves and the timing of the gate pulses?</p><p id="acM1"></p></div>
+<div class="ans" id="acAns2"><span class="lbl">Answer</span><p class="q">Question: Which variable does each trace show, in which colour, and what is its scale per division?</p><p id="acM2"></p></div>
+<div class="ans" id="acAns3"><span class="lbl">Answer</span><p class="q">Question: Which parts of the thyristor characteristic does the xy display show, and what do they mean?</p><p id="acM3"></p></div>
+<div class="ans" id="acAns4"><span class="lbl">Answer</span><p class="q">Question: Record the forward characteristic in xy mode at 1 A and at 2 A. How large is the conducting voltage U<sub>T0</sub>, and how do the two curves compare in origin and slope?</p><p id="acM4"></p></div>
 </section>
 
 <details class="card" id="acp"><summary>Thyristor, control unit and transformer data (customise the model)</summary>
-<p class="small">Default thyristor data are the values recorded in task a (type BSt D16: I<sub>H</sub> = 50 mA, I<sub>L</sub> = 100 mA). The on-state voltage uses the same diode-law model as the other tabs.</p>
+<p class="small">Default thyristor data are those of the thyristor used in the lab (type BSt D16: I<sub>H</sub> = 50 mA, I<sub>L</sub> = 100 mA). The on-state voltage uses the same diode-law model as the other tabs.</p>
 <div class="lab" style="margin:8px 0 0">
 <div><label for="acUs">Transformer phase voltage (V RMS)</label><input id="acUs" type="number" step="1" min="1" value="45"></div>
 <div><label for="acF">Frequency (Hz)</label><input id="acF" type="number" step="1" min="1" value="50"></div>
@@ -336,7 +337,7 @@
 
 <h2 class="sec">3 · Oscilloscope</h2>
 <section class="card">
-<div class="btns" style="margin-top:0"><button class="pri" data-sw="c">Task c: switching on and off (500 µs/div)</button><button class="pri" data-sw="d">Task d: turn-on (10 µs/div, rising edge)</button><button class="pri" data-sw="e">Task e: turn-off (10 µs/div, falling edge)</button></div>
+<div class="btns" style="margin-top:0"><button class="pri" data-sw="c">Switching on and off (500 µs/div)</button><button class="pri" data-sw="d">Turn-on (10 µs/div, rising edge)</button><button class="pri" data-sw="e">Turn-off (10 µs/div, falling edge)</button></div>
 <div class="scopes"><div><svg id="swScr" viewBox="0 0 520 470" role="img" aria-label="Oscilloscope: thyristor current, voltage and gate voltage"></svg></div>
 <div class="lab" style="margin:0;align-content:start">
 <div class="chcard"><h3 style="color:#c0392b">Ch1 · I<sub>T</sub> (clamp 10 mV = 1 A)</h3><div class="row"><div><label for="swV1">Volts/div</label><select id="swV1"></select></div><div><label for="swO1">Position (div)</label><input id="swO1" type="number" step="0.2" value="1"></div></div></div>
@@ -351,9 +352,9 @@
 
 <h2 class="sec">4 · Answers</h2>
 <section class="card">
-<div class="ans"><span class="lbl">Turn-on (task g)</span><div id="swAon"></div></div>
-<div class="ans"><span class="lbl">Turn-off (task h)</span><div id="swAoff"></div></div>
-<div class="ans"><span class="lbl">Scales per DIV (task f)</span><p id="swAsc"></p></div>
+<div class="ans"><span class="lbl">Answer</span><p class="q">Question: Determine the ignition delay time t<sub>gd</sub>, the switch-on time t<sub>gr</sub> and the total ignition time t<sub>gt</sub> from the turn-on process, using the 10 % and 90 % values of U<sub>T</sub>.</p><div id="swAon"></div></div>
+<div class="ans"><span class="lbl">Answer</span><p class="q">Question: Determine the reverse current peak I<sub>RM</sub>, the reverse recovery time t<sub>rr</sub> and the turn-off (hold-off) time t<sub>c</sub> from the turn-off process.</p><div id="swAoff"></div></div>
+<div class="ans"><span class="lbl">Answer</span><p class="q">Question: Which variables do the oscilloscope traces show, and what are their scales per division?</p><p id="swAsc"></p></div>
 </section>
 </div>
 
@@ -515,7 +516,7 @@ function update(){
    <div><span>Mean U<sub>T</sub> while pulsed (not latched)</span><b>${an.upul==null?"–":fmt(an.upul,1)+" V"}</b></div>
    <div><span>Points continuous / pulsed</span><b>${an.nc} / ${an.nb}</b></div>`:"";
    $("note").textContent=!an?"":an.ih==null?"No continuously conducting point found: the current never reached the latching current. Turn the current setpoint up further.":an.nb===0?"No pulsed point found: the thyristor was already latched at the first value. Start the recording at a lower current (10 mA).":"The meters show mean values. While the thyristor only conducts during the positive gate pulses, the mean current is about half the setpoint and the mean voltage about half the supply voltage. The jump to a low voltage marks latching; I_L lies between this current and the previous setpoint.";
-   setAns(an&&an.ih!=null&&an.nb>0?`The latching current of the thyristor is <b>I<sub>L</sub> ≈ ${fmt(an.ih*1000,1)} mA</b>${an.step>0?` (it lies between ${fmt(Math.max(0,an.ih-an.step)*1000,1)} mA and ${fmt(an.ih*1000,1)} mA, the last two current steps)`:""}. Below it the thyristor conducted only during the positive gate pulses (pulsed current, mean U<sub>T</sub> ≈ ${fmt(an.upul,1)} V); from this current on it stays on between the pulses, the voltage falls to the on-state value U<sub>T</sub> = ${fmt(an.uh,3)} V and the current becomes a continuous DC current.`:null);
+   setAns(an&&an.ih!=null&&an.nb>0?`<p class="q">Question: How large is the latching current I<sub>L</sub> of the thyristor, read from the characteristic I<sub>T</sub> = f(U<sub>T</sub>)?</p>The latching current of the thyristor is <b>I<sub>L</sub> ≈ ${fmt(an.ih*1000,1)} mA</b>${an.step>0?` (it lies between ${fmt(Math.max(0,an.ih-an.step)*1000,1)} mA and ${fmt(an.ih*1000,1)} mA, the last two current steps)`:""}. Below it the thyristor conducted only during the positive gate pulses (pulsed current, mean U<sub>T</sub> ≈ ${fmt(an.upul,1)} V); from this current on it stays on between the pulses, the voltage falls to the on-state value U<sub>T</sub> = ${fmt(an.uh,3)} V and the current becomes a continuous DC current.`:null);
    return}
   if(MODE==="holding"){
    $("res").innerHTML=an?`
@@ -524,9 +525,9 @@ function update(){
    <div><span>Voltage after turn-off (blocking)</span><b>${an.ublock==null?"–":fmt(an.ublock,2)+" V"}</b></div>
    <div><span>Points conducting / blocking</span><b>${an.nc} / ${an.nb}</b></div>`:"";
    $("note").textContent=!an?"":an.nb===0?"No blocking point found: the thyristor never switched off. Was the gate voltage set back to 0 V before reducing the current?":an.ih==null?"No conducting point found: the thyristor was already blocking. Trigger it first (gate on, current about 200 mA), then set the gate voltage to 0 V.":"The holding current lies between this value and the next lower current setpoint; a finer current step gives a more exact value.";
-   setAns(an&&an.ih!=null&&an.nb>0?`The holding current of the thyristor is <b>I<sub>H</sub> ≈ ${fmt(an.ih*1000,1)} mA</b>${an.step>0?` (it lies between ${fmt(Math.max(0,an.ih-an.step)*1000,1)} mA and ${fmt(an.ih*1000,1)} mA, the last two current steps)`:""}. At this current the on-state voltage was U<sub>T</sub> = ${fmt(an.uh,3)} V; below it the thyristor blocked and the full supply voltage of ${fmt(an.ublock,1)} V appeared across it.`:null);
+   setAns(an&&an.ih!=null&&an.nb>0?`<p class="q">Question: How large is the holding current I<sub>H</sub> of the thyristor, read from the characteristic I<sub>T</sub> = f(U<sub>T</sub>)?</p>The holding current of the thyristor is <b>I<sub>H</sub> ≈ ${fmt(an.ih*1000,1)} mA</b>${an.step>0?` (it lies between ${fmt(Math.max(0,an.ih-an.step)*1000,1)} mA and ${fmt(an.ih*1000,1)} mA, the last two current steps)`:""}. At this current the on-state voltage was U<sub>T</sub> = ${fmt(an.uh,3)} V; below it the thyristor blocked and the full supply voltage of ${fmt(an.ublock,1)} V appeared across it.`:null);
    return}
-  setAns(an&&an.vt0!=null?`Forward characteristic of the thyristor: threshold voltage <b>U<sub>T0</sub> ≈ ${fmt(an.vt0,3)} V</b> and slope resistance <b>r<sub>T</sub> ≈ ${fmt(an.rt*1000,1)} mΩ</b> (straight line fitted from ${fmt(an.fa,1)} A to ${fmt(an.fb,1)} A)${an.uref!=null?`; at I<sub>T</sub> = ${fmt(an.iref,2)} A the on-state voltage is U<sub>T</sub> = ${fmt(an.uref,3)} V`:""}.`:null);
+  setAns(an&&an.vt0!=null?`<p class="q">Question: What are the threshold voltage U<sub>T0</sub> and the slope resistance r<sub>T</sub> of the thyristor's forward characteristic?</p>Forward characteristic of the thyristor: threshold voltage <b>U<sub>T0</sub> ≈ ${fmt(an.vt0,3)} V</b> and slope resistance <b>r<sub>T</sub> ≈ ${fmt(an.rt*1000,1)} mΩ</b> (straight line fitted from ${fmt(an.fa,1)} A to ${fmt(an.fb,1)} A)${an.uref!=null?`; at I<sub>T</sub> = ${fmt(an.iref,2)} A the on-state voltage is U<sub>T</sub> = ${fmt(an.uref,3)} V`:""}.`:null);
   $("res").innerHTML=an?`
    <div><span>Threshold voltage U<sub>T0</sub> (straight line, ${an.nfit} points, ${fmt(an.fa,1)}–${fmt(an.fb,1)} A)</span><b>${fmt(an.vt0,3)} V</b></div>
    <div><span>Slope resistance r<sub>T</sub></span><b>${fmt(an.rt==null?null:an.rt*1000,1)} mΩ</b></div>
@@ -535,7 +536,7 @@ function update(){
   $("note").textContent=an&&an.blocked?"Some points show a high voltage at almost zero current: the thyristor was blocking at that moment (no gate signal, or the current had fallen below the holding current).":"";
 }
 function setAns(h){$("ans").hidden=!h;if(h)$("anst").innerHTML=h}
-$("ansc").onclick=()=>{const t=$("anst").innerHTML.replace(/<sub>(.*?)<\/sub>/g,"_$1").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");try{navigator.clipboard.writeText(t).then(()=>{$("ansc").textContent="Copied";setTimeout(()=>$("ansc").textContent="Copy answer",1500)})}catch(e){}};
+$("ansc").onclick=()=>{const t=$("anst").innerHTML.replace(/<sub>(.*?)<\/sub>/g,"_$1").replace(/<\/p>/g,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");try{navigator.clipboard.writeText(t).then(()=>{$("ansc").textContent="Copied";setTimeout(()=>$("ansc").textContent="Copy answer",1500)})}catch(e){}};
 let DLP=null;try{if(window.claude&&claude.use)DLP=claude.use("downloads")}catch(e){}
 async function dl(name,blob){const d=DLP?await DLP.catch(()=>null):null;
  if(d){try{await d.save({filename:name,data:blob});return}catch(e){try{await d.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())});return}catch(e2){if(e2&&/declin|cancel|abort/i.test(String(e2.code||e2.message)))return}}}
@@ -835,7 +836,7 @@ function acDo(){
  let m4=S.ut0!=null?`At this setting (peak I<sub>T</sub> = ${S.ipk.toFixed(2)} A): the conducting branch extrapolated to I<sub>T</sub> = 0 gives <b>U<sub>T0</sub> ≈ ${S.ut0.toFixed(2)} V</b> (slope r<sub>T</sub> ≈ ${(S.rt*1000).toFixed(0)} mΩ). For reading it on the screen use Ch1 at 100 mV/div with the 1:10 amplifier (= 1 V/DIV): the line meets the x-axis about ${(S.ut0/(vd1*(+$("acK1").value))).toFixed(1)} div right of the centre.`:"Fire the thyristor with a current of at least 0.2 A (for example U<sub>ST</sub> = 10 V) to read U<sub>T0</sub>.";
  const a1=AC.u0["1 A"],a2=AC.u0["2 A"];
  if(a1&&a2)m4+=`<br><br><b>Comparison (k, l):</b> 1 A → U<sub>T0</sub> ≈ ${a1.u.toFixed(2)} V, 2 A → U<sub>T0</sub> ≈ ${a2.u.toFixed(2)} V. Both lines start at about the same point on the U<sub>T</sub> axis and have nearly the same slope; with 2 A the line simply continues twice as high. U<sub>T0</sub> is a property of the thyristor (its p-n junction threshold), not of the load current; the small difference comes from the curved knee of the real characteristic, which the straight line only approximates.`;
- else m4+=`<br><br>Run task i (1 A) and task j (2 A) to get the comparison for k and l.${a1?" Stored: 1 A → "+a1.u.toFixed(2)+" V.":""}${a2?" Stored: 2 A → "+a2.u.toFixed(2)+" V.":""}`;
+ else m4+=`<br><br>Use the two xy buttons (1 A and 2 A) to get the comparison.${a1?" Stored: 1 A → "+a1.u.toFixed(2)+" V.":""}${a2?" Stored: 2 A → "+a2.u.toFixed(2)+" V.":""}`;
  $("acM4").innerHTML=m4;
 }
 function acSet(o){for(const[k,v]of Object.entries(o))$(k).value=v;$("acUr").value=$("acU").value;$("acRr").value=$("acR").value;acRun()}
@@ -926,7 +927,7 @@ function lsDraw(ck){
  const v1=+$("lsV1").value,k1=num("lsK1")||1,v4=+$("lsV4").value,k4=+$("lsK4").value||1;
  const st=k=>LS[k]?`<div><p class="small" style="margin:6px 0 2px"><b>${k==="before"?"1) before latching":"2) after latching"}</b> · I = ${(LS[k].i*1000).toFixed(0)} mA · freq(C1) ${LS[k].f?nfmt(LS[k].f)+" Hz":"–"}</p>${LS[k].svg.replace(/<svg /,'<svg style="width:100%;height:auto" ').replace(/id="clls"/g,'id="cl'+k+'"').replace(/url\(#clls\)/g,"url(#cl"+k+")")}</div>`:"";
  $("lsStore").innerHTML=st("before")+st("after");
- $("lsAnsT").innerHTML=`<b>d) Scales and zero lines.</b> Ch1 (yellow) = thyristor current I<sub>T</sub>: ${vfmt(v1)}/div ÷ ${nfmt(k1)} V/A = <b>${nfmt(v1/k1*1000)} mA/DIV</b>; Ch4 (green) = gate voltage U<sub>GK</sub>: ${vfmt(v4)}/div × ${k4} = <b>${nfmt(v4*k4)} V/DIV</b>. The zero line of each channel is at its marker on the left edge (Ch1 ${num("lsO1")} div, Ch4 ${num("lsO4")} div from the centre). Time base ${+$("lsTB").value*1000} ms/DIV.<br><br><b>e) Before latching</b> (I below I<sub>L</sub>): the thyristor conducts only while the gate pulse is positive. When the gate goes negative the current has not reached the latching current, so the thyristor switches off again. I<sub>T</sub> is therefore a train of rectangular pulses with the frequency of the gate signal (freq(C1) ≈ ${nfmt(num("fgF")*1000)} Hz). <b>After latching</b> (I ≥ I<sub>L</sub>): the first gate pulse fires the thyristor and the current is large enough to keep it on. I<sub>T</sub> becomes a continuous DC current and the following gate pulses have no effect any more: the frequency measurement on Ch1 finds no pulses.`;
+ $("lsAnsT").innerHTML=`<span class="q" style="display:block">Question: Which variables are shown, where are their zero lines and what are the scales per division?</span> Ch1 (yellow) = thyristor current I<sub>T</sub>: ${vfmt(v1)}/div ÷ ${nfmt(k1)} V/A = <b>${nfmt(v1/k1*1000)} mA/DIV</b>; Ch4 (green) = gate voltage U<sub>GK</sub>: ${vfmt(v4)}/div × ${k4} = <b>${nfmt(v4*k4)} V/DIV</b>. The zero line of each channel is at its marker on the left edge (Ch1 ${num("lsO1")} div, Ch4 ${num("lsO4")} div from the centre). Time base ${+$("lsTB").value*1000} ms/DIV.<br><br><span class="q" style="display:block">Question: Compare the two oscilloscope images, before and after latching, and explain the difference.</span><b>Before latching</b> (I below I<sub>L</sub>): the thyristor conducts only while the gate pulse is positive. When the gate goes negative the current has not reached the latching current, so the thyristor switches off again. I<sub>T</sub> is therefore a train of rectangular pulses with the frequency of the gate signal (freq(C1) ≈ ${nfmt(num("fgF")*1000)} Hz). <b>After latching</b> (I ≥ I<sub>L</sub>): the first gate pulse fires the thyristor and the current is large enough to keep it on. I<sub>T</sub> becomes a continuous DC current and the following gate pulses have no effect any more: the frequency measurement on Ch1 finds no pulses.`;
 }
 function lsStore(k){const r=lsScreen(PRINTPAL,check());LS[k]={svg:r.svg,f:r.meas.f,i:num("iset")};lsDraw(check())}
 $("lsS1").onclick=()=>{$("lsV1").value=0.02;lab()};$("lsS2").onclick=()=>{$("lsV1").value=0.05;lab()};
@@ -1028,8 +1029,8 @@ function swDo(){
  if(!M.ctrl||M.Ion<=0){$("swAon").innerHTML=$("swAoff").innerHTML="<p>No switching: "+(!SW.tr?"transformer off.":"firing pulses are not released.")+"</p>"}
  else{
   const tgd=M.t90-M.tg10,tgr=M.t10-M.t90;
-  $("swAon").innerHTML=`<table class="at"><tr><td>Ignition delay time t<sub>gd</sub></td><td><b>${us(tgd)}</b></td></tr><tr><td>Switch-on time t<sub>gr</sub></td><td><b>${us(tgr)}</b></td></tr><tr><td>Total ignition time t<sub>gt</sub></td><td><b>${us(tgd+tgr)}</b></td></tr><tr><td>10 % U<sub>T</sub></td><td><b>${(0.1*M.Udc).toFixed(1)} V</b></td></tr><tr><td>90 % U<sub>T</sub></td><td><b>${(0.9*M.Udc).toFixed(1)} V</b></td></tr></table><p class="small">t<sub>gd</sub> runs from the start of the gate pulse until U<sub>T</sub> has fallen to 90 % of the blocking voltage U<sub>DC</sub> = ${M.Udc.toFixed(1)} V; t<sub>gr</sub> from 90 % to 10 %; t<sub>gt</sub> = t<sub>gd</sub> + t<sub>gr</sub>. Use task d (turn-on, 10 µs/div) and the orange marks.</p>`;
-  $("swAoff").innerHTML=`<table class="at"><tr><td>Reverse current peak I<sub>RM</sub></td><td><b>${M.IRM.toFixed(2)} A</b></td></tr><tr><td>Reverse recovery time t<sub>rr</sub></td><td><b>${us(M.trr)}</b></td></tr><tr><td>Turn-off (hold-off) time t<sub>c</sub></td><td><b>${us(M.tc)}</b></td></tr></table><p class="small">When T<sub>L</sub> fires, the capacitor voltage drives the current of T<sub>H</sub> down with di/dt ≈ ${(M.s/1e6).toFixed(1)} A/µs. It passes zero, overshoots to −I<sub>RM</sub> while the stored charge is removed (reverse recovery, t<sub>rr</sub> counted from the current zero), and then U<sub>T</sub> stays negative until the capacitor has been recharged by the load current: the thyristor gets t<sub>c</sub> = C·U<sub>C</sub>/I<sub>T</sub> ≈ ${us(M.tc)} to recover. ${M.fail?`<b style="color:#c0392b">Commutation failure:</b> t<sub>c</sub> is shorter than the turn-off time t<sub>q</sub> = ${us(M.tq)}, so T<sub>H</sub> fires again by itself as soon as its voltage turns positive. Increase C or reduce the current.`:`Because t<sub>c</sub> is longer than the thyristor's turn-off time t<sub>q</sub> = ${us(M.tq)}, it blocks safely afterwards.`} Use task e (turn-off, 10 µs/div) and the blue marks.</p>`}
+  $("swAon").innerHTML=`<table class="at"><tr><td>Ignition delay time t<sub>gd</sub></td><td><b>${us(tgd)}</b></td></tr><tr><td>Switch-on time t<sub>gr</sub></td><td><b>${us(tgr)}</b></td></tr><tr><td>Total ignition time t<sub>gt</sub></td><td><b>${us(tgd+tgr)}</b></td></tr><tr><td>10 % U<sub>T</sub></td><td><b>${(0.1*M.Udc).toFixed(1)} V</b></td></tr><tr><td>90 % U<sub>T</sub></td><td><b>${(0.9*M.Udc).toFixed(1)} V</b></td></tr></table><p class="small">t<sub>gd</sub> runs from the start of the gate pulse until U<sub>T</sub> has fallen to 90 % of the blocking voltage U<sub>DC</sub> = ${M.Udc.toFixed(1)} V; t<sub>gr</sub> from 90 % to 10 %; t<sub>gt</sub> = t<sub>gd</sub> + t<sub>gr</sub>. Read them in the turn-on view (10 µs/div) with the orange marks.</p>`;
+  $("swAoff").innerHTML=`<table class="at"><tr><td>Reverse current peak I<sub>RM</sub></td><td><b>${M.IRM.toFixed(2)} A</b></td></tr><tr><td>Reverse recovery time t<sub>rr</sub></td><td><b>${us(M.trr)}</b></td></tr><tr><td>Turn-off (hold-off) time t<sub>c</sub></td><td><b>${us(M.tc)}</b></td></tr></table><p class="small">When T<sub>L</sub> fires, the capacitor voltage drives the current of T<sub>H</sub> down with di/dt ≈ ${(M.s/1e6).toFixed(1)} A/µs. It passes zero, overshoots to −I<sub>RM</sub> while the stored charge is removed (reverse recovery, t<sub>rr</sub> counted from the current zero), and then U<sub>T</sub> stays negative until the capacitor has been recharged by the load current: the thyristor gets t<sub>c</sub> = C·U<sub>C</sub>/I<sub>T</sub> ≈ ${us(M.tc)} to recover. ${M.fail?`<b style="color:#c0392b">Commutation failure:</b> t<sub>c</sub> is shorter than the turn-off time t<sub>q</sub> = ${us(M.tq)}, so T<sub>H</sub> fires again by itself as soon as its voltage turns positive. Increase C or reduce the current.`:`Because t<sub>c</sub> is longer than the thyristor's turn-off time t<sub>q</sub> = ${us(M.tq)}, it blocks safely afterwards.`} Read them in the turn-off view (10 µs/div) with the blue marks.</p>`}
  const v1=+$("swV1").value,v2=+$("swV2").value,v4=+$("swV4").value;
  $("swAsc").innerHTML=`<span style="color:#e74c3c">■</span> Ch1 (red): thyristor current I<sub>T</sub>, ${vfmt(v1)}/div with 10 mV = 1 A → <b>${nfmt(v1/0.01)} A/DIV</b><br><span style="color:#1d9a3c">■</span> Ch2 (green): thyristor voltage U<sub>T</sub> → <b>${nfmt(v2)} V/DIV</b><br><span style="color:#888">■</span> Ch4 (grey): gate voltage U<sub>G</sub> → <b>${nfmt(v4)} V/DIV</b><br>Time base: <b>${tsT(+$("swTB").value)}/DIV</b>.`;
  $("swStore").innerHTML=SW.store.map((x,k)=>`<div><p class="small" style="margin:6px 0 2px"><b>${k+1}) ${x.lab}</b></p>${x.svg.replace(/<svg /,'<svg style="width:100%;height:auto" ')}</div>`).join("");

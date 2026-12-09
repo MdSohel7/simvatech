@@ -14,6 +14,7 @@ nav: labs
 .ilab .scopes{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.ilab .scopes{grid-template-columns:1fr}}.ilab .scopes svg{width:100%;height:auto;display:block}.ilab .chcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ilab .chcard h3{margin:0;font-size:15px}
 .ilab .ans{margin-top:12px;border:2px solid var(--grn);border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--grn) 8%,transparent)}.ilab .ans .lbl{font-weight:700;color:var(--grn);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.ilab .ans p{margin:4px 0 8px;font-size:16px}
 .ilab .at{border-collapse:collapse;margin:6px 0;font-size:15px}.ilab .at td{border:1px solid var(--line);padding:5px 12px;vertical-align:top}.ilab .cmpt td:first-child{font-weight:600}.ilab #cmpPlot{width:100%;height:auto;display:block}
+.ilab .q{font-weight:700;margin:6px 0 4px;font-size:15px}.ilab .ans .q+p,.ilab .ans .q+div{margin-top:2px}
 .ilab .exps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.ilab .exps button{border-radius:999px;padding:8px 16px}.ilab .exps button[aria-selected=true]{background:#b3561f;border-color:#b3561f;color:#fff}
 .ilab .card{display:block}
 
@@ -195,7 +196,7 @@ nav: labs
 </details>
 <h2 class="sec">3 · Oscilloscope</h2>
 <section class="card">
-<div class="btns" style="margin-top:0"><button class="pri" data-iw="b">Task b: on and off (5 µs/div)</button><button class="pri" data-iw="c">Task c: switch-on (500 ns/div, rising edge)</button><button class="pri" data-iw="d">Task d: switch-off (500 ns/div, falling edge)</button></div>
+<div class="btns" style="margin-top:0"><button class="pri" data-iw="b">Switching on and off (5 µs/div)</button><button class="pri" data-iw="c">Switch-on (500 ns/div, rising edge)</button><button class="pri" data-iw="d">Switch-off (500 ns/div, falling edge)</button></div>
 <div class="scopes"><div><svg id="iwScr" viewBox="0 0 520 470" role="img" aria-label="Oscilloscope: collector current, collector-emitter voltage and gate voltage"></svg></div>
 <div class="lab" style="margin:0;align-content:start">
 <div class="chcard"><h3 style="color:#b08f00">Ch1 · I<sub>C</sub> (clamp 10 mV = 1 A)</h3><div class="row"><div><label for="iwV1">Volts/div</label><select id="iwV1"></select></div><div><label for="iwO1">Position (div)</label><input id="iwO1" type="number" step="0.2" value="-1"></div></div></div>
@@ -209,22 +210,22 @@ nav: labs
 </section>
 <h2 class="sec">4 · Answers</h2>
 <section class="card">
-<div class="ans"><span class="lbl">Switching times (tasks f, g, h, k)</span><div id="iwAt"></div></div>
-<div class="ans"><span class="lbl">Tail current (tasks i, j)</span><p id="iwAtail"></p></div>
-<div class="ans"><span class="lbl">Comparison of the gate resistors (task l)</span><p id="iwAl"></p></div>
-<div class="ans"><span class="lbl">Scales per DIV (task e)</span><p id="iwAsc"></p></div>
+<div class="ans"><span class="lbl">Answer</span><p class="q">Question: Determine the switch-on delay time t<sub>d(on)</sub>, the rise time t<sub>r</sub>, the switch-on time t<sub>on</sub>, the switch-off delay time t<sub>d(off)</sub>, the fall time t<sub>f</sub> and the switch-off time t<sub>off</sub> for both gate resistors (using 10 % and 90 % of I<sub>C</sub>), and compare them with the data sheet.</p><div id="iwAt"></div></div>
+<div class="ans"><span class="lbl">Answer</span><p class="q">Question: How long does the tail current last, and how does its duration compare with the switch-off time t<sub>off</sub>?</p><p id="iwAtail"></p></div>
+<div class="ans"><span class="lbl">Answer</span><p class="q">Question: Compare the switching times for the two gate resistors and explain the result. What is the role of the gate resistance?</p><p id="iwAl"></p></div>
+<div class="ans"><span class="lbl">Answer</span><p class="q">Question: Which variables do the oscilloscope traces show, and what are their scales per division?</p><p id="iwAsc"></p></div>
 </section>
 </div>
 
 <div id="cmpview" hidden>
 <h2 class="sec">Thyristor and IGBT compared</h2>
 <section class="card">
-<p class="small" style="margin-top:0">a) Conducting characteristic of the thyristor and output characteristic of the IGBT (U<sub>GE</sub> = 15 V) in one diagram, from the models of both labs with their default data. Replace them with your measurements: load your two files into the forward-characteristic tab of the thyristor lab and the output-curve tab here.</p>
+<p class="small" style="margin-top:0">Conducting characteristic of the thyristor and output characteristic of the IGBT (U<sub>GE</sub> = 15 V) in one diagram, from the models of both labs with their default data. Replace them with your measurements: load your two files into the forward-characteristic tab of the thyristor lab and the output-curve tab here.</p>
 <svg id="cmpPlot" viewBox="0 0 1000 620" role="img" aria-label="Thyristor forward characteristic and IGBT output characteristic in one diagram"></svg>
 <div class="btns"><button class="pri" id="cmpPng">Download diagram (PNG)</button></div>
 </section>
 <section class="card" style="margin-top:14px">
-<h2>b) Comparison table</h2>
+<h2>Comparison table</h2>
 <p class="small">Values from the virtual labs; every cell can be edited, so you can enter your own measured values.</p>
 <div style="overflow-x:auto"><table class="at cmpt" id="cmpT"></table></div>
 </section>
@@ -367,12 +368,12 @@ function update(){
   if(MODE==="output"){
    $("res").innerHTML=an?`<div><span>U<sub>CE</sub> at I<sub>C</sub> = ${fmt(an.ia,2)} A</span><b>${fmt(an.ua,3)} V</b></div><div><span>U<sub>CE</sub> at I<sub>C</sub> = ${fmt(an.ib,2)} A</span><b>${fmt(an.ub,3)} V</b></div><div><span>Current starts to flow at</span><b>${fmt(an.onset,2)} V</b></div><div><span>Highest I<sub>C</sub></span><b>${fmt(an.imax)} A</b></div>`:"";
    $("note").textContent="";
-   setAns(an&&an.ua!=null&&an.ub!=null?`<p>The conduction (output) characteristic at U<sub>GE</sub> = 15 V: no collector current flows below about ${fmt(an.onset,2)} V, because the p-n junction at the collector must first be forward biased (unlike a MOSFET, whose curve starts at the origin). Above it the current rises steeply. Forward voltage drop: <b>U<sub>CE</sub> ≈ ${fmt(an.ua,3)} V at I<sub>C</sub> = ${fmt(an.ia,2)} A</b> and <b>U<sub>CE</sub> ≈ ${fmt(an.ub,3)} V at I<sub>C</sub> = ${fmt(an.ib,2)} A</b>; between them the curve is almost straight, its slope is the on-state resistance of the channel and drift region (≈ ${fmt((an.ub-an.ua)/(an.ib-an.ia)*1000,0)} mΩ).</p>`:null);return}
+   setAns(an&&an.ua!=null&&an.ub!=null?`<p class="q">Question: What does the conduction characteristic of the IGBT look like between 100 mA and 7 A, and how large is the forward voltage drop U<sub>CE</sub> at these two currents?</p><p>The conduction (output) characteristic at U<sub>GE</sub> = 15 V: no collector current flows below about ${fmt(an.onset,2)} V, because the p-n junction at the collector must first be forward biased (unlike a MOSFET, whose curve starts at the origin). Above it the current rises steeply. Forward voltage drop: <b>U<sub>CE</sub> ≈ ${fmt(an.ua,3)} V at I<sub>C</sub> = ${fmt(an.ia,2)} A</b> and <b>U<sub>CE</sub> ≈ ${fmt(an.ub,3)} V at I<sub>C</sub> = ${fmt(an.ib,2)} A</b>; between them the curve is almost straight, its slope is the on-state resistance of the channel and drift region (≈ ${fmt((an.ub-an.ua)/(an.ib-an.ia)*1000,0)} mΩ).</p>`:null);return}
   if(MODE==="field"){
    $("res").innerHTML=an?an.C.map(c=>`<div><span>U<sub>GE</sub> = ${c.u} V</span><b>${fmt(c.im,2)} A</b><span>max. I<sub>C</sub>; current from ${fmt(c.on,2)} V</span></div>`).join(""):"";
    $("note").textContent=an&&an.C.length<2?"Record several U_GE values (or load a file with a third column for U_GE) to see the curve family.":"";
    if(an&&an.C.length>=2){const sat=an.C.filter(c=>c.im<7.1),ons=an.C.map(c=>c.on).filter(x=>x!=null),onm=ons.length?Math.min(...ons):null,onM=ons.length?Math.max(...ons):null;
-    setAns(`<p><b>c) Does the maximum collector current depend on U<sub>CE</sub>?</b> Hardly. For small U<sub>CE</sub> (on-state, left part) I<sub>C</sub> rises steeply with U<sub>CE</sub>; once the knee is passed the IGBT is in the active region and each curve becomes almost flat: the maximum current is set by the gate-emitter voltage (${sat.map(c=>`${fmt(c.im,2)} A at ${c.u} V`).join(", ")||"see the curves"}), not by U<sub>CE</sub>. It rises only slightly with U<sub>CE</sub> (channel-length modulation${sat.length&&sat[0].sl!=null?`, about ${fmt(sat[0].sl*1000,0)} mA/V here`:""}). At U<sub>GE</sub> = 15 V the IGBT could carry far more; there the electronic load limits the current to 7.2 A.</p><p><b>d) At which U<sub>CE</sub> does I<sub>C</sub> begin to flow?</b> At about <b>${Math.abs(onM-onm)<0.005?fmt(onm,2)+" V":fmt(onm,2)+"–"+fmt(onM,2)+" V"}</b> for all U<sub>GE</sub> (the first measured point with current; the true onset lies between it and the previous voltage step). The collector of the IGBT is a p+ layer, so a forward-biased p-n junction lies in series with the MOSFET channel; current flows only once its threshold of roughly 0.6–0.8 V is exceeded, whatever the gate voltage.</p>`)}else setAns(null);
+    setAns(`<p class="q">Question: Does the maximum collector current I<sub>C</sub> depend on the collector-emitter voltage U<sub>CE</sub>?</p><p>Hardly. For small U<sub>CE</sub> (on-state, left part) I<sub>C</sub> rises steeply with U<sub>CE</sub>; once the knee is passed the IGBT is in the active region and each curve becomes almost flat: the maximum current is set by the gate-emitter voltage (${sat.map(c=>`${fmt(c.im,2)} A at ${c.u} V`).join(", ")||"see the curves"}), not by U<sub>CE</sub>. It rises only slightly with U<sub>CE</sub> (channel-length modulation${sat.length&&sat[0].sl!=null?`, about ${fmt(sat[0].sl*1000,0)} mA/V here`:""}). At U<sub>GE</sub> = 15 V the IGBT could carry far more; there the electronic load limits the current to 7.2 A.</p><p class="q">Question: At which collector-emitter voltage U<sub>CE</sub> does the collector current begin to flow, for all gate-emitter voltages, and why?</p><p>At about <b>${Math.abs(onM-onm)<0.005?fmt(onm,2)+" V":fmt(onm,2)+"–"+fmt(onM,2)+" V"}</b> for all U<sub>GE</sub> (the first measured point with current; the true onset lies between it and the previous voltage step). The collector of the IGBT is a p+ layer, so a forward-biased p-n junction lies in series with the MOSFET channel; current flows only once its threshold of roughly 0.6–0.8 V is exceeded, whatever the gate voltage.</p>`)}else setAns(null);
    return}
   $("res").innerHTML=an?`
    <div><span>Threshold U<sub>GE(th)</sub> at ${fmt(an.ith,3)} A</span><b>${fmt(an.uth)} V</b></div>
@@ -381,7 +382,7 @@ function update(){
    <div><span>Highest measured I<sub>C</sub></span><b>${fmt(an.imax)} A</b></div>`:"";
   $("note").textContent=an&&an.sat?`The curve flattens at about ${fmt(an.imax)} A because the electronic load limits the current to ${$("ilim").value} A, not because of the IGBT.`:"";
   if(an){const u1=interpX(pts,1),u7=interpX(pts,7),um=interpX(pts,0.99*an.imax);
-   setAns(u1!=null&&u7!=null?`<p><b>d) Control range for 1.0 A ≤ I<sub>C</sub> ≤ 7.0 A:</b> U<sub>GE</sub> from <b>${fmt(u1,2)} V</b> to <b>${fmt(u7,2)} V</b>, a range of only ${fmt(u7-u1,2)} V. In this range the gate voltage controls the collector current continuously (active region).</p><p><b>e) U<sub>GE</sub> at which I<sub>C</sub> reaches its maximum of ${fmt(an.imax,1)} A:</b> from about <b>${fmt(um,2)} V</b> up to 15 V. Above this voltage the IGBT is fully on and the electronic load, not the gate, sets the current.</p>`:null)}else setAns(null);
+   setAns(u1!=null&&u7!=null?`<p class="q">Question: What is the control range of the IGBT, i.e. which gate-emitter voltages give a collector current between 1.0 A and 7.0 A?</p><p>U<sub>GE</sub> from <b>${fmt(u1,2)} V</b> to <b>${fmt(u7,2)} V</b>, a range of only ${fmt(u7-u1,2)} V. In this range the gate voltage controls the collector current continuously (active region).</p><p class="q">Question: In which range of the gate-emitter voltage does the collector current reach its maximum value of ${fmt(an.imax,1)} A?</p><p>From about <b>${fmt(um,2)} V</b> up to 15 V. Above this voltage the IGBT is fully on and the electronic load, not the gate, sets the current.</p>`:null)}else setAns(null);
 }
 function setAns(h){$("ans").hidden=!h;if(h)$("anst").innerHTML=h}
 $("ansc").onclick=()=>{const t=$("anst").innerHTML.replace(/<sub>(.*?)<\/sub>/g,"_$1").replace(/<\/p>/g,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");try{navigator.clipboard.writeText(t).then(()=>{$("ansc").textContent="Copied";setTimeout(()=>$("ansc").textContent="Copy answer",1500)})}catch(e){}};
