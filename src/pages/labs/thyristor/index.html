@@ -12,18 +12,23 @@ nav: labs
 
 .ilab h2{font-size:17px;margin:0 0 10px;letter-spacing:0}.ilab h2.sec{font-size:21px;margin:28px 0 10px}
 .ilab .ans{margin-top:12px;border:2px solid var(--grn);border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--grn) 8%,transparent)}.ilab .ans .lbl{font-weight:700;color:var(--grn);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.ilab .ans p{margin:4px 0 8px;font-size:17px}
+.ilab .scopes{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.ilab .scopes{grid-template-columns:1fr}}.ilab .scopes svg{width:100%;height:auto;display:block}
+.ilab .meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}.ilab .meas div{border:1px solid var(--line);border-radius:8px;padding:6px 10px}.ilab .meas span{display:block;font-size:12px;color:var(--mut)}.ilab .meas b{font-family:ui-monospace,Consolas,monospace}
+.ilab .chcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ilab .chcard h3{margin:0;font-size:15px}
+.ilab #acview .ans{margin-top:10px}.ilab #acsch{width:100%;height:auto;display:block;max-width:900px}
 .ilab .exps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.ilab .exps button{border-radius:999px;padding:8px 16px}.ilab .exps button[aria-selected=true]{background:#b3561f;border-color:#b3561f;color:#fff}
 .ilab .card{display:block}
 
 </style>
 <div class="wrap">
 <div class="page-head" style="padding-bottom:0"><div class="crumbs"><a href="{{ROOT}}labs/index.html">Labs</a> / Thyristor</div>
-<h1>Thyristor lab: record the characteristic curves</h1>
+<h1>Thyristor lab: characteristic curves and AC operation</h1>
 <p class="lead">A virtual lab bench for the thyristor (SCR): wire the circuit yourself, set the supplies and the electronic load, record the measurement and plot the curve. You can also load your own real measurement into the plotter. Everything runs in your browser.</p></div>
 <div class="ilab">
 <h2 class="sec" style="margin-top:8px">Experiments with this circuit</h2>
 <div class="exps" role="tablist" id="exps"></div>
 <p class="small" id="expd"></p>
+<div id="dcview">
 
 
 
@@ -153,6 +158,92 @@ nav: labs
 <p><b>U<sub>T</sub> at a chosen current.</b> Linear interpolation between the two measurements on either side of that current.</p>
 <p class="small">Background: IEC 60747-6:2016, Semiconductor devices – Part 6: Discrete devices – Thyristors; S. M. Sze and K. K. Ng, <i>Physics of Semiconductor Devices</i>, 3rd ed., Wiley, 2007; N. Mohan, T. M. Undeland and W. P. Robbins, <i>Power Electronics: Converters, Applications and Design</i>, 3rd ed., Wiley, 2003.</p>
 </details>
+</div>
+<div id="acview" hidden>
+<h2 class="sec">1 · Circuit (already wired)</h2>
+<section class="card">
+<p class="small" style="margin-top:0">Thyristor in series with a sliding resistor on one phase of a 45 V (phase-to-neutral) transformer, 50 Hz. A digital six-pulse control unit fires the thyristor with one gate pulse per period; its firing angle α is set by the control voltage U<sub>ST</sub> from the master controller. The oscilloscope shows U<sub>T</sub> and I<sub>T</sub> through isolation amplifiers, and U<sub>G</sub> directly between gate and cathode. Nothing has to be wired: just turn the knobs.</p>
+<svg id="acsch" viewBox="0 0 1000 300" role="img" aria-label="Circuit: transformer, fuse, current measurement, thyristor and sliding resistor in series; control unit with control voltage drives the gate; oscilloscope channels for thyristor voltage, current and gate voltage"></svg>
+</section>
+
+<h2 class="sec">2 · Turn the knobs</h2>
+<div class="lab">
+<section class="card"><h3>Power</h3><p class="sub">Switch on ±15 V before the transformer</p>
+<button class="tog on" id="acP15">±15 V supply ON</button>
+<button class="tog on" id="acTr">Transformer 45 V ON</button>
+<p class="small" id="acPw"></p></section>
+
+<section class="card"><h3>Master controller</h3><p class="sub">Control voltage U<sub>ST</sub> 0 … 10 V → firing angle α</p>
+<label for="acU">U<sub>ST</sub> (V)</label><input id="acU" type="number" min="0" max="10" step="0.1" value="0.4">
+<input id="acUr" type="range" min="0" max="10" step="0.05" value="0.4" aria-label="Control voltage U_ST">
+<div class="btns"><button data-ust="0.4">0.4 V</button><button data-ust="5">5 V</button><button data-ust="10">10 V</button></div>
+<div class="lcd" id="acA"></div></section>
+
+<section class="card"><h3>Sliding resistor</h3><p class="sub">0 … 110 Ω · sets the current</p>
+<label for="acR">R (Ω)</label><input id="acR" type="number" min="1" max="110" step="0.5" value="55">
+<input id="acRr" type="range" min="1" max="110" step="0.5" value="55" aria-label="Sliding resistor">
+<div class="btns"><button id="acRc">Centre (55 Ω)</button><button data-ipk="1">I<sub>T</sub> peak 1 A</button><button data-ipk="2">2 A</button></div>
+<div class="lcd" id="acI"></div></section>
+</div>
+
+<h2 class="sec">3 · Oscilloscope</h2>
+<section class="card">
+<div class="btns" style="margin-top:0">
+<button class="pri" data-task="d1">Task d: U<sub>ST</sub> = 0.4 V</button><button class="pri" data-task="d2">U<sub>ST</sub> = 5 V</button><button class="pri" data-task="d3">U<sub>ST</sub> = 10 V</button>
+<button class="pri" data-task="i">Task i: xy, 1 A</button><button class="pri" data-task="j">Task j: xy, 2 A</button>
+</div>
+<p class="small">The task buttons set every knob as written in the lab instructions (channels, time base, trigger, U<sub>ST</sub>, current). You can change any setting afterwards.</p>
+<div class="scopes"><div><p class="small" style="margin:6px 0 2px"><b>a) yt mode</b></p><svg id="acYT" viewBox="0 0 520 470" role="img" aria-label="Oscilloscope yt display"></svg></div>
+<div><p class="small" style="margin:6px 0 2px"><b>b) xy mode</b> (x = Ch1, y = Ch2)</p><svg id="acXY" viewBox="0 0 520 470" role="img" aria-label="Oscilloscope xy display"></svg></div></div>
+<div class="meas" id="acM"></div>
+<div class="lab" style="margin-top:12px">
+<div class="chcard"><h3 style="color:#c9a400">Ch1 · U<sub>T</sub></h3>
+<label for="acV1">Volts/div</label><select id="acV1"></select>
+<div class="row"><div><label for="acK1">Isolation amp.</label><select id="acK1"><option value="10" selected>1:10</option><option value="1">1:1</option><option value="100">1:100</option></select></div><div><label for="acO1">Position (div)</label><input id="acO1" type="number" step="0.2" value="0"></div></div>
+<label class="chk"><input type="checkbox" id="acE1" checked>Channel on</label></div>
+<div class="chcard"><h3 style="color:#c0308a">Ch2 · I<sub>T</sub></h3>
+<label for="acV2">Volts/div</label><select id="acV2"></select>
+<div class="row"><div><label for="acK2">Isolation amp. (V/A)</label><input id="acK2" type="number" step="any" min="0" value="0.3333"></div><div><label for="acO2">Position (div)</label><input id="acO2" type="number" step="0.2" value="0"></div></div>
+<label class="chk"><input type="checkbox" id="acE2" checked>Channel on</label></div>
+<div class="chcard"><h3 style="color:#1d9a3c">Ch4 · U<sub>G</sub></h3>
+<label for="acV4">Volts/div</label><select id="acV4"></select>
+<div class="row"><div><label for="acK4">Probe</label><select id="acK4"><option value="1" selected>1:1</option><option value="10">1:10</option></select></div><div><label for="acO4">Position (div)</label><input id="acO4" type="number" step="0.2" value="-3"></div></div>
+<label class="chk"><input type="checkbox" id="acE4" checked>Channel on</label></div>
+<div class="chcard"><h3>Time base and trigger</h3>
+<div class="row"><div><label for="acTB">Time/div</label><select id="acTB"><option value="0.001">1 ms</option><option value="0.002">2 ms</option><option value="0.005" selected>5 ms</option><option value="0.01">10 ms</option><option value="0.02">20 ms</option></select></div><div><label for="acHP">Trigger at (% of screen)</label><input id="acHP" type="number" min="0" max="100" step="5" value="10"></div></div>
+<div class="row"><div><label for="acTS">Trigger source</label><select id="acTS"><option value="4" selected>Ch4</option><option value="1">Ch1</option><option value="2">Ch2</option></select></div><div><label for="acTE">Edge</label><select id="acTE"><option value="1" selected>positive</option><option value="-1">negative</option></select></div></div>
+<label for="acTL">Trigger level (V)</label><input id="acTL" type="number" step="0.1" value="2.6"></div>
+</div>
+<div class="btns"><button class="pri" id="acPng">Download screenshot (PNG)</button></div>
+</section>
+
+<h2 class="sec">4 · Answers</h2>
+<section class="card">
+<div class="ans" id="acAns1"><span class="lbl">Operating modes at this setting (task e, h)</span><p id="acM1"></p></div>
+<div class="ans" id="acAns2"><span class="lbl">Recorded variables and scales per DIV (task f)</span><p id="acM2"></p></div>
+<div class="ans" id="acAns3"><span class="lbl">Characteristic in xy mode (task g)</span><p id="acM3"></p></div>
+<div class="ans" id="acAns4"><span class="lbl">Conducting voltage U<sub>T0</sub> (tasks i, j, k, l)</span><p id="acM4"></p></div>
+</section>
+
+<details class="card" id="acp"><summary>Thyristor, control unit and transformer data (customise the model)</summary>
+<p class="small">Default thyristor data are the values recorded in task a (type BSt D16: I<sub>H</sub> = 50 mA, I<sub>L</sub> = 100 mA). The on-state voltage uses the same diode-law model as the other tabs.</p>
+<div class="lab" style="margin:8px 0 0">
+<div><label for="acUs">Transformer phase voltage (V RMS)</label><input id="acUs" type="number" step="1" min="1" value="45"></div>
+<div><label for="acF">Frequency (Hz)</label><input id="acF" type="number" step="1" min="1" value="50"></div>
+<div><label for="acA0">α at U<sub>ST</sub> = 0 V (°)</label><input id="acA0" type="number" step="1" value="180"></div>
+<div><label for="acA10">α at U<sub>ST</sub> = 10 V (°)</label><input id="acA10" type="number" step="1" value="0"></div>
+<div><label for="acPW">Gate pulse width (ms)</label><input id="acPW" type="number" step="0.1" min="0.05" value="1"></div>
+<div><label for="acPA">Gate pulse amplitude U<sub>G</sub> (V)</label><input id="acPA" type="number" step="0.5" min="0" value="8"></div>
+<div><label for="acIH">Holding current I<sub>H</sub> (mA)</label><input id="acIH" type="number" step="1" min="0" value="50"></div>
+<div><label for="acIL">Latching current I<sub>L</sub> (mA)</label><input id="acIL" type="number" step="1" min="0" value="100"></div>
+<div><label for="acN">Emission coefficient n</label><input id="acN" type="number" step="0.1" min="0.5" value="2"></div>
+<div><label for="acIS">Saturation current I<sub>S</sub> (nA)</label><input id="acIS" type="number" step="any" min="0" value="10"></div>
+<div><label for="acRT">Ohmic resistance r (mΩ)</label><input id="acRT" type="number" step="1" min="0" value="40"></div>
+</div>
+<p class="small"><b>Model.</b> u<sub>s</sub> = √2·45 V·sin(ωt). Blocking: I<sub>T</sub> = 0 and U<sub>T</sub> = u<sub>s</sub> (forward blocking for u<sub>s</sub> &gt; 0, reverse blocking for u<sub>s</sub> &lt; 0). Firing: one gate pulse per period at α = α(0 V) + (α(10 V) − α(0 V))·U<sub>ST</sub>/10 V, a linear control characteristic assumed for the control unit. During the pulse the thyristor conducts; it stays on after the pulse only if the current has reached I<sub>L</sub>, and it switches off when the current falls below I<sub>H</sub> near the end of the half-wave (natural commutation). While conducting, I<sub>T</sub> = (u<sub>s</sub> − U<sub>T</sub>)/R with U<sub>T</sub> = n·U<sub>t</sub>·ln(1 + I<sub>T</sub>/I<sub>S</sub>) + r·I<sub>T</sub>. Gate delay (t<sub>gd</sub> = 1 µs) and recovery effects (t<sub>q</sub>) are far below the 20 µs time step and are not modelled.</p>
+<div class="btns"><button id="acRst">Back to default values</button></div>
+</details>
+</div>
 
 </div>
 </div>
@@ -494,6 +585,137 @@ $("rec").onclick=()=>{
  $("rmsg").innerHTML=(auto?"Recording … the current setpoint is turned from "+i0+" A to "+i1+" A.":"Recording … turn the current setpoint slider of the load now.")+(REC_W?" "+REC_W:"");
 };
 
+/* ================= AC phase-control lab with oscilloscope ================= */
+const VDIV=[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,50];
+const vfmt=v=>v<1?(v*1000)+" mV":v+" V";
+for(const[id,def]of[["acV1",2],["acV2",0.5],["acV4",5]])$(id).innerHTML=VDIV.map(v=>`<option value="${v}"${v===def?" selected":""}>${vfmt(v)}</option>`).join("");
+const AC={p15:true,tr:true,res:null,u0:{}};
+const ACDEF={acUs:45,acF:50,acA0:180,acA10:0,acPW:1,acPA:8,acIH:50,acIL:100,acN:2,acIS:10,acRT:40};
+const an_=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
+function acAlpha(){const u=Math.min(10,Math.max(0,an_("acU")));return Math.min(180,Math.max(0,an_("acA0")+(an_("acA10")-an_("acA0"))*u/10))}
+function acSim(){
+ const Urms=Math.max(1,an_("acUs")),f=Math.max(1,an_("acF")),T=1/f,Uh=Math.SQRT2*Urms,R=Math.max(0.5,an_("acR"));
+ const IH=an_("acIH")/1000,IL=an_("acIL")/1000,n=Math.max(0.5,an_("acN")),Is=Math.max(1e-15,an_("acIS")*1e-9),r=Math.max(0,an_("acRT"))/1000;
+ const vT=i=>n*0.025852*Math.log(1+i/Is)+r*i;
+ const alpha=acAlpha(),pw=Math.max(0.05,an_("acPW"))/1000*f*360,UG=an_("acPA"),ctrl=AC.p15,on=AC.tr;
+ const tdiv=+$("acTB").value,Np=1000,dt=T/Np,np=Math.ceil(20*tdiv/T)+3,N=np*Np;
+ const uT=new Float32Array(N),iT=new Float32Array(N),uG=new Float32Array(N);let latch=false;
+ for(let k=0;k<N;k++){const th=(k%Np)*360/Np,us=on?Uh*Math.sin(th*Math.PI/180):0;
+  const gate=ctrl&&on&&th>=alpha&&th<alpha+pw;uG[k]=gate?UG:0;
+  let i=0;
+  if(us<=0){latch=false}
+  else if(gate||latch){let lo=0,hi=us/R;for(let q=0;q<40;q++){const m=(lo+hi)/2;if(R*m+vT(m)>us)hi=m;else lo=m}i=lo;
+   if(gate&&i>=IL)latch=true;
+   if(!gate&&latch&&i<IH){latch=false;i=0}}
+  iT[k]=i;uT[k]=i>0?vT(i):us}
+ // one steady period (the second one) for the answers
+ let fire=null,off=null,ipk=0;const P=[];
+ for(let k=Np;k<2*Np;k++){const th=(k-Np)*360/Np;if(iT[k]>0){if(fire===null)fire=th;off=th;ipk=Math.max(ipk,iT[k]);P.push([iT[k],uT[k]])}}
+ let ut0=null,rt=null;const F=P.filter(p=>p[0]>=0.3*ipk);
+ if(ipk>=0.2&&F.length>5){let s=0,sx=0,sy=0,sxx=0,sxy=0;for(const[i,u]of F){s++;sx+=i;sy+=u;sxx+=i*i;sxy+=i*u}const d=s*sxx-sx*sx;if(d>0){rt=(s*sxy-sx*sy)/d;ut0=(sy-rt*sx)/s}}
+ return{uT,iT,uG,dt,N,Np,T,f,Uh,R,alpha,pw,fire,off,ipk,ut0,rt,IH,IL,ctrl,on};
+}
+function acScope(S){
+ const tdiv=+$("acTB").value,k1=+$("acK1").value||1,k2=an_("acK2"),k4=+$("acK4").value||1;
+ const ch={1:i=>S.uT[i]/k1,2:i=>S.iT[i]*k2,4:i=>S.uG[i]/k4};
+ const src=+$("acTS").value,edge=+$("acTE").value,lvl=an_("acTL"),hp=Math.min(100,Math.max(0,an_("acHP")))/100;
+ const win=Math.round(10*tdiv/S.dt),pre=Math.round(hp*win);let t0=null;
+ for(let i=Math.max(pre+1,S.Np);i<S.N-win;i++){const a=ch[src](i-1),b=ch[src](i);if(edge>0?(a<lvl&&b>=lvl):(a>lvl&&b<=lvl)){t0=i-pre;break}}
+ const trig=t0!==null;if(!trig)t0=S.Np;
+ return{ch,t0,win,trig,tdiv,k1,k2,k4};
+}
+function screen(mode,S,O,pal){
+ const W=520,H=470,L=10,T=10,dv=50,pw=500,ph=400;let g=`<rect width="${W}" height="${H}" fill="${pal.page}"/><rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="${pal.scr}"/>`;
+ for(let k=0;k<=10;k++)g+=`<line x1="${L+k*dv}" y1="${T}" x2="${L+k*dv}" y2="${T+ph}" stroke="${pal.grid}" stroke-dasharray="${k===5?"":"1 4"}"/>`;
+ for(let k=0;k<=8;k++)g+=`<line x1="${L}" y1="${T+k*dv}" x2="${L+pw}" y2="${T+k*dv}" stroke="${pal.grid}" stroke-dasharray="${k===4?"":"1 4"}"/>`;
+ for(let k=0;k<50;k++){g+=`<line x1="${L+k*10}" y1="${T+ph/2-3}" x2="${L+k*10}" y2="${T+ph/2+3}" stroke="${pal.grid}"/>`}
+ for(let k=0;k<40;k++){g+=`<line x1="${L+pw/2-3}" y1="${T+k*10}" x2="${L+pw/2+3}" y2="${T+k*10}" stroke="${pal.grid}"/>`}
+ g+=`<clipPath id="cl${mode}"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath><g clip-path="url(#cl${mode})" fill="none" stroke-width="1.8" stroke-linejoin="round">`;
+ const vd={1:+$("acV1").value,2:+$("acV2").value,4:+$("acV4").value},po={1:an_("acO1"),2:an_("acO2"),4:an_("acO4")},en={1:$("acE1").checked,2:$("acE2").checked,4:$("acE4").checked};
+ const col={1:pal.c1,2:pal.c2,4:pal.c4},cy=v=>Math.max(-6,Math.min(6,v));
+ const step=Math.max(1,Math.floor(O.win/1500));
+ if(mode==="yt"){for(const c of[1,2,4]){if(!en[c])continue;let p="";for(let i=0;i<=O.win;i+=step){const x=L+i/O.win*pw,y=T+ph/2-cy(O.ch[c](O.t0+i)/vd[c]+po[c])*dv;p+=(p?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}g+=`<path d="${p}" stroke="${col[c]}"/>`;
+   g+=`<text x="${L-2}" y="${T+ph/2-po[c]*dv+4}" fill="${col[c]}" font-size="12" font-weight="700" text-anchor="end" stroke="none">${c}</text>`}
+  const tx=L+an_("acHP")/100*pw;g+=`<path d="M${tx-6} ${T} L${tx+6} ${T} L${tx} ${T+9}Z" fill="${pal.c4}" stroke="none"/>`}
+ else{let p="",px=null,py=null;for(let i=0;i<=O.win;i+=step){const x=L+pw/2+cy(O.ch[1](O.t0+i)/vd[1]+po[1])*dv,y=T+ph/2-cy(O.ch[2](O.t0+i)/vd[2]+po[2])*dv;p+=(px===null||Math.hypot(x-px,y-py)>dv*0.8?"M":"L")+x.toFixed(1)+" "+y.toFixed(1);px=x;py=y}g+=`<path d="${p}" stroke="${pal.xy}" stroke-width="2.4"/>`}
+ g+=`</g>`;
+ // readouts like the scope
+ const box=(x,c,t)=>`<rect x="${x}" y="${T+ph+8}" width="122" height="24" rx="3" fill="${c}"/><text x="${x+61}" y="${T+ph+25}" text-anchor="middle" font-size="13" font-weight="700" fill="#111">${t}</text>`;
+ if(mode==="yt")g+=box(L,pal.c1,"C1 "+vfmt(vd[1])+"/div")+box(L+128,pal.c2,"C2 "+vfmt(vd[2])+"/div")+box(L+256,pal.c4,"C4 "+vfmt(vd[4])+"/div")+`<text x="${L+pw}" y="${T+ph+52}" text-anchor="end" font-size="13" fill="${pal.txt}">${O.tdiv*1000} ms/div · ${O.trig?"Trig C"+$("acTS").value+($("acTE").value>0?" ↑ ":" ↓ ")+an_("acTL")+" V":"Auto (no trigger)"}</text>`;
+ else g+=box(L,pal.c1,"x: C1 "+vfmt(vd[1])+"/div")+box(L+128,pal.c2,"y: C2 "+vfmt(vd[2])+"/div");
+ g+=`<text x="${L}" y="${T+ph+52}" font-size="13" fill="${pal.txt}">${physScale(1,vd[1])} · ${physScale(2,vd[2])}${mode==="yt"?" · "+physScale(4,vd[4]):""}</text>`;
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif">${g}</svg>`;
+}
+function physScale(c,vd){const k1=+$("acK1").value||1,k2=an_("acK2")||1,k4=+$("acK4").value||1;
+ if(c===1)return"U_T: "+nfmt(vd*k1)+" V/DIV";if(c===2)return"I_T: "+nfmt(vd/k2)+" A/DIV";return"U_G: "+nfmt(vd*k4)+" V/DIV"}
+const nfmt=v=>+v.toPrecision(3)+"";
+function acSchem(){const ink="var(--ink)",mut="var(--mut)",cu="var(--cu)";let s=`<g stroke="${ink}" stroke-width="2" fill="none">`;
+ s+=`<circle cx="70" cy="110" r="26"/><circle cx="100" cy="110" r="26"/><path d="M126 110H190"/><rect x="190" y="100" width="50" height="20"/><path d="M240 110H300"/><circle cx="320" cy="110" r="18"/><path d="M338 110H430"/><polygon points="430,90 430,130 470,110" fill="${ink}"/><path d="M470 90V130" stroke-width="3"/><path d="M470 110H600"/><path d="M462 126L490 160H560"/><rect x="600" y="98" width="90" height="24"/><path d="M620 140L670 82" stroke="${cu}"/><path d="M690 110H760V280H100V136"/>`;
+ s+=`<rect x="300" y="190" width="180" height="64" rx="8"/><path d="M560 160V222H480"/></g>`;
+ s+=`<g font-size="13" fill="${ink}"><text x="85" y="70" text-anchor="middle">45 V, 50 Hz</text><text x="215" y="92" text-anchor="middle">10 A</text><text x="320" y="115" text-anchor="middle" font-weight="700" fill="${cu}">I</text><text x="500" y="150">Thyristor</text><text x="645" y="92" text-anchor="middle">R = 0…110 Ω</text>
+ <text x="390" y="217" text-anchor="middle" font-weight="700">control unit</text><text x="390" y="237" text-anchor="middle" fill="${mut}">six-pulse digital</text><text x="490" y="214" fill="${mut}">gate pulse</text>
+ <text x="450" y="70" text-anchor="middle" fill="#b08f00" font-weight="700">Ch1: U_T (1:10)</text><text x="320" y="152" text-anchor="middle" fill="#c0308a" font-weight="700">Ch2: I_T (1/3 V/A)</text><text x="580" y="180" fill="#1d9a3c" font-weight="700">Ch4: U_G</text><text x="390" y="270" text-anchor="middle" fill="${mut}" font-size="12">U_ST 0…10 V from the master controller</text></g>`;
+ $("acsch").innerHTML=s.replace(/U_T/g,"U<tspan baseline-shift='sub' font-size='10'>T</tspan>").replace(/I_T/g,"I<tspan baseline-shift='sub' font-size='10'>T</tspan>").replace(/U_G/g,"U<tspan baseline-shift='sub' font-size='10'>G</tspan>").replace(/U_ST/g,"U<tspan baseline-shift='sub' font-size='10'>ST</tspan>")}
+const SCRPAL=()=>({page:"transparent",scr:"#0d1117",grid:"#4b5563",c1:"#e6c200",c2:"#e0479e",c4:"#34c759",xy:"#4f8ff7",txt:rcol("--mut")});
+const PRINTPAL={page:"#ffffff",scr:"#0d1117",grid:"#4b5563",c1:"#e6c200",c2:"#e0479e",c4:"#34c759",xy:"#4f8ff7",txt:"#333"};
+let acPend=false;
+function acRun(){if(acPend)return;acPend=true;requestAnimationFrame(()=>{acPend=false;acDo()})}
+function acDo(){
+ const S=acSim(),O=acScope(S);AC.res={S,O};
+ $("acYT").innerHTML=screen("yt",S,O,SCRPAL()).replace(/^<svg[^>]*>|<\/svg>$/g,"");
+ $("acXY").innerHTML=screen("xy",S,O,SCRPAL()).replace(/^<svg[^>]*>|<\/svg>$/g,"");
+ $("acA").innerHTML=`<small>firing angle</small>α = ${S.alpha.toFixed(1)}°`;
+ $("acI").innerHTML=`<small>thyristor current, peak</small>${S.ipk.toFixed(3)} A`;
+ $("acPw").innerHTML=!AC.p15&&AC.tr?"<b>The control unit has no ±15 V supply:</b> no gate pulses. Switch on ±15 V first.":!AC.tr?"Transformer off: no voltage in the circuit.":"";
+ // measurements over whole periods in the window
+ const per=Math.round(S.T/S.dt),nper=Math.max(1,Math.floor(O.win/per)),a=O.t0,b=O.t0+nper*per;
+ let mx2=-1e9,s1=0,m2=0;for(let i=a;i<b;i++){const c1=O.ch[1](i),c2=O.ch[2](i);mx2=Math.max(mx2,c2);s1+=c1*c1;m2+=c2}
+ const rms1=Math.sqrt(s1/(b-a)),mean2=m2/(b-a);
+ $("acM").innerHTML=[["freq(C1)",S.on?S.f.toFixed(3)+" Hz":"–"],["max(C2)",nfmt(mx2*1000)+" mV"],["rms(C1)",nfmt(rms1)+" V"],["mean(C2)",nfmt(mean2*1000)+" mV"],["period(C1)",S.on?nfmt(S.T*1000)+" ms":"–"]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("");
+ // answers
+ const A=S.alpha.toFixed(0),u=an_("acU"),ca=S.fire===null?0:S.off-S.fire+360/S.Np;let m1;
+ if(!S.on)m1="Transformer off: no voltage, nothing to observe.";
+ else if(!S.ctrl)m1="No gate pulses (control unit without ±15 V). <b>Positive half-wave: forward blocking</b>, <b>negative half-wave: reverse blocking</b>. U<sub>T</sub> follows the full supply voltage and I<sub>T</sub> = 0.";
+ else if(S.fire===null)m1=`U<sub>ST</sub> = ${u} V, α ≈ ${A}°. <b>Positive half-wave: forward blocking</b> — the thyristor does not fire. <b>Negative half-wave: reverse blocking.</b> U<sub>T</sub> follows the full sine wave of the supply and I<sub>T</sub> = 0.`;
+ else if(ca<20)m1=`U<sub>ST</sub> = ${u} V, α ≈ ${A}°. <b>Positive half-wave: practically forward blocking.</b> The gate pulse comes only ${(180-S.alpha).toFixed(0)}° before the end of the half-wave, when the supply voltage is almost zero: the thyristor fires, but only a tiny current spike (≈ ${(S.ipk*1000).toFixed(0)} mA for ${ca.toFixed(0)}°) flows before the current falls below I<sub>H</sub> = ${(S.IH*1000).toFixed(0)} mA and it switches off again. <b>Negative half-wave: reverse blocking.</b> U<sub>T</sub> follows almost the full sine wave of the supply and I<sub>T</sub> ≈ 0.`;
+ else m1=`U<sub>ST</sub> = ${u} V, α ≈ ${A}°. <b>Positive half-wave:</b> ${S.fire<3?`the gate pulse comes at the start of the half-wave; the thyristor stays on as soon as its current reaches I<sub>L</sub> = ${(S.IL*1000).toFixed(0)} mA and <b>conducts</b> almost the whole half-wave`:`<b>forward blocking</b> from 0° to ${S.fire.toFixed(0)}° (U<sub>T</sub> follows the supply), then the gate pulse fires the thyristor and it <b>conducts</b>`} until ${S.off.toFixed(0)}° (U<sub>T</sub> ≈ 1 V, I<sub>T</sub> follows the sine, peak ${S.ipk.toFixed(2)} A); just before 180° the current falls below I<sub>H</sub> = ${(S.IH*1000).toFixed(0)} mA and the thyristor <b>switches off</b> (natural commutation). <b>Negative half-wave: reverse blocking</b> (I<sub>T</sub> = 0, U<sub>T</sub> = supply voltage). The gate pulse (Ch4) marks the firing instant; a larger U<sub>ST</sub> moves it earlier and the conduction angle (${ca.toFixed(0)}°) grows.`;
+ $("acM1").innerHTML=m1;
+ const vd1=+$("acV1").value,vd2=+$("acV2").value,vd4=+$("acV4").value;
+ $("acM2").innerHTML=`<span style="color:#b08f00">■</span> Ch1 (yellow): thyristor voltage U<sub>T</sub>, ${vfmt(vd1)}/div × isolation amplifier ${$("acK1").value} = <b>${nfmt(vd1*(+$("acK1").value))} V/DIV</b><br><span style="color:#c0308a">■</span> Ch2 (magenta): thyristor current I<sub>T</sub>, ${vfmt(vd2)}/div ÷ ${nfmt(an_("acK2"))} V/A = <b>${nfmt(vd2/(an_("acK2")||1))} A/DIV</b><br><span style="color:#1d9a3c">■</span> Ch4 (green): gate voltage U<sub>G</sub>, ${vfmt(vd4)}/div, probe ${$("acK4").value==="1"?"1:1":"1:10"} = <b>${nfmt(vd4*(+$("acK4").value))} V/DIV</b><br><span style="color:#3b6fd6">■</span> xy (blue): x = U<sub>T</sub>, y = I<sub>T</sub>, with the same scales. Time base ${O.tdiv*1000} ms/DIV.`;
+ $("acM3").innerHTML=ca<20?"Practically only a <b>horizontal line</b> along the U<sub>T</sub> axis: I<sub>T</sub> ≈ 0 while U<sub>T</sub> swings between −"+S.Uh.toFixed(0)+" V and +"+S.Uh.toFixed(0)+" V. Right of the origin = forward blocking, left = reverse blocking.":`Two branches: the <b>horizontal line</b> along the U<sub>T</sub> axis is blocking (I<sub>T</sub> = 0; ${S.fire<3?"practically no forward blocking, because it fires at once; ":"right of the origin forward blocking up to "+(S.Uh*Math.sin(Math.min(90,S.fire)*Math.PI/180)).toFixed(0)+" V, "}left reverse blocking down to −${S.Uh.toFixed(0)} V), the <b>almost vertical line</b> at U<sub>T</sub> ≈ 1 V is the conducting state up to ${S.ipk.toFixed(2)} A. The jump between them is the firing at α ≈ ${A}°. ${S.fire<3?"":S.fire<90?"Because the thyristor fires before the voltage peak, forward blocking only reaches "+(S.Uh*Math.sin(S.fire*Math.PI/180)).toFixed(0)+" V.":"Because it fires after the voltage peak, forward blocking reaches the full peak voltage."}`;
+ if(S.ut0!=null){const key=Math.abs(S.ipk-1)<0.15?"1 A":Math.abs(S.ipk-2)<0.2?"2 A":null;if(key)AC.u0[key]={u:S.ut0,r:S.rt,i:S.ipk}}
+ let m4=S.ut0!=null?`At this setting (peak I<sub>T</sub> = ${S.ipk.toFixed(2)} A): the conducting branch extrapolated to I<sub>T</sub> = 0 gives <b>U<sub>T0</sub> ≈ ${S.ut0.toFixed(2)} V</b> (slope r<sub>T</sub> ≈ ${(S.rt*1000).toFixed(0)} mΩ). For reading it on the screen use Ch1 at 100 mV/div with the 1:10 amplifier (= 1 V/DIV): the line meets the x-axis about ${(S.ut0/(vd1*(+$("acK1").value))).toFixed(1)} div right of the centre.`:"Fire the thyristor with a current of at least 0.2 A (for example U<sub>ST</sub> = 10 V) to read U<sub>T0</sub>.";
+ const a1=AC.u0["1 A"],a2=AC.u0["2 A"];
+ if(a1&&a2)m4+=`<br><br><b>Comparison (k, l):</b> 1 A → U<sub>T0</sub> ≈ ${a1.u.toFixed(2)} V, 2 A → U<sub>T0</sub> ≈ ${a2.u.toFixed(2)} V. Both lines start at about the same point on the U<sub>T</sub> axis and have nearly the same slope; with 2 A the line simply continues twice as high. U<sub>T0</sub> is a property of the thyristor (its p-n junction threshold), not of the load current; the small difference comes from the curved knee of the real characteristic, which the straight line only approximates.`;
+ else m4+=`<br><br>Run task i (1 A) and task j (2 A) to get the comparison for k and l.${a1?" Stored: 1 A → "+a1.u.toFixed(2)+" V.":""}${a2?" Stored: 2 A → "+a2.u.toFixed(2)+" V.":""}`;
+ $("acM4").innerHTML=m4;
+}
+function acSet(o){for(const[k,v]of Object.entries(o))$(k).value=v;$("acUr").value=$("acU").value;$("acRr").value=$("acR").value;acRun()}
+function rFor(ipk){const Uh=Math.SQRT2*Math.max(1,an_("acUs"));return Math.max(1,Math.min(110,Math.round((Uh-1)/ipk*2)/2))}
+const SCOPE_STD={acV1:2,acK1:10,acO1:0,acV2:0.5,acK2:0.3333,acO2:0,acV4:5,acK4:1,acO4:-3,acTB:0.005,acTS:4,acTE:1,acTL:2.6};
+document.querySelector("#acview").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.ust){acSet({acU:b.dataset.ust})}
+ else if(b.dataset.ipk){acSet({acR:rFor(+b.dataset.ipk)})}
+ else if(b.dataset.task){const t=b.dataset.task;
+  if(t[0]==="d")acSet({...SCOPE_STD,acU:{d1:0.4,d2:5,d3:10}[t],acR:rFor(1)});
+  else acSet({...SCOPE_STD,acU:10,acR:rFor(t==="i"?1:2),acV1:0.1});
+  $("acE1").checked=$("acE2").checked=$("acE4").checked=true;acRun()}
+});
+$("acRc").onclick=()=>acSet({acR:55});
+$("acP15").onclick=()=>{AC.p15=!AC.p15;$("acP15").classList.toggle("on",AC.p15);$("acP15").textContent="±15 V supply "+(AC.p15?"ON":"OFF");acRun()};
+$("acTr").onclick=()=>{AC.tr=!AC.tr;$("acTr").classList.toggle("on",AC.tr);$("acTr").textContent="Transformer 45 V "+(AC.tr?"ON":"OFF");acRun()};
+$("acU").addEventListener("input",()=>{$("acUr").value=$("acU").value;acRun()});
+$("acUr").addEventListener("input",()=>{$("acU").value=$("acUr").value;acRun()});
+$("acR").addEventListener("input",()=>{$("acRr").value=$("acR").value;acRun()});
+$("acRr").addEventListener("input",()=>{$("acR").value=$("acRr").value;acRun()});
+for(const el of document.querySelectorAll("#acview input,#acview select"))if(!["acU","acUr","acR","acRr"].includes(el.id))el.addEventListener("input",acRun);
+$("acRst").onclick=()=>acSet(ACDEF);
+$("acPng").onclick=()=>{const r=AC.res;if(!r)return;const a=screen("yt",r.S,r.O,PRINTPAL),b=screen("xy",r.S,r.O,PRINTPAL);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="510" viewBox="0 0 1060 510" font-family="Arial, Helvetica, sans-serif"><rect width="1060" height="510" fill="#fff"/><text x="10" y="24" font-family="Arial" font-size="16" font-weight="700">Thyristor, U_ST = ${an_("acU")} V, α ≈ ${r.S.alpha.toFixed(0)}°, R = ${an_("acR")} Ω — a) yt, b) xy</text><g transform="translate(0,34)">${a.replace(/^<svg[^>]*>/,"<g>").replace(/<\/svg>$/,"</g>")}</g><g transform="translate(540,34)">${b.replace(/^<svg[^>]*>/,"<g>").replace(/<\/svg>$/,"</g>")}</g></svg>`;
+ const img=new Image(),k=2;img.onload=()=>{const cv=document.createElement("canvas");cv.width=1060*k;cv.height=510*k;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);cv.toBlob(bl=>dl(`thyristor_scope_UST_${an_("acU")}V.png`,bl),"image/png")};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)};
+acSchem();
+
 /* ===== experiments: each one sets up the bench for one characteristic curve ===== */
 const EXPS=[
  {id:"forward",tab:"Forward characteristic I<sub>T</sub> = f(U<sub>T</sub>)",
@@ -508,12 +730,16 @@ const EXPS=[
   title:"Characteristic I_T = f(U_T) of the thyristor for determining the holding current",
   proc:"Typical procedure: U<sub>GK</sub> = 30 V and U<sub>DC</sub> = 10 V; load in CC mode with P = 206 W and I = 0 A; switch the load input on; set I = 200 mA (the thyristor fires); then set U<sub>GK</sub> = 0 V (it stays on, latched); record while the current setpoint is turned down from 360 mA until the thyristor blocks (100 values in about 30 s). Afterwards set the current to zero and the load to standby.",
   mode:"holding",isr:{max:0.5,step:0.001},plot:{gx:100,gxu:"0.001",gy:10,gyu:"0.001"},zoom:"Zoom to I<sub>H</sub>",
-  start:()=>{const s=lab().s;return s.I>0.0005?(s.trig?"<b>Note:</b> the gate voltage is still on, so the thyristor will not switch off. Set U<sub>GK</sub> = 0 V first, as in the procedure.":""):"<b>The thyristor is not conducting.</b> Switch the load input on, set I = 200 mA with the gate voltage on so that it fires, then set U<sub>GK</sub> = 0 V and start again."}}
+  start:()=>{const s=lab().s;return s.I>0.0005?(s.trig?"<b>Note:</b> the gate voltage is still on, so the thyristor will not switch off. Set U<sub>GK</sub> = 0 V first, as in the procedure.":""):"<b>The thyristor is not conducting.</b> Switch the load input on, set I = 200 mA with the gate voltage on so that it fires, then set U<sub>GK</sub> = 0 V and start again."}},
+ {id:"ac",view:"ac",tab:"AC operation on the oscilloscope",
+  desc:"Forward blocking, reverse blocking and conducting on AC: a control unit fires the thyristor at the firing angle α set by the control voltage U<sub>ST</sub>, and the oscilloscope shows U<sub>T</sub>, I<sub>T</sub> and the gate pulses in yt and xy mode. No wiring and no data input needed: turn the knobs or use the task buttons."}
 ];
 function selectExp(id,keep){
  const x=EXPS.find(e=>e.id===id)||EXPS[0];
  $("exps").innerHTML=EXPS.map(e=>`<button role="tab" aria-selected="${e.id===x.id}" data-exp="${e.id}">${e.tab}</button>`).join("");
- $("expd").innerHTML=x.desc+(EXPS.length<2?" More experiments with this circuit will appear here as tabs.":"");
+ $("expd").innerHTML=x.desc;
+ const isAC=x.view==="ac";$("dcview").hidden=isAC;$("acview").hidden=!isAC;
+ if(isAC){try{history.replaceState(null,"","#exp="+x.id)}catch(e){};acRun();return}
  if(!keep){for(const[k,v]of Object.entries(x.set))$(k).value=v;$("u2r").value=$("u2").value;$("isr").value=$("iset").value;
   for(const[k,v]of Object.entries(x.rec))$(k).value=v;$("ttl").value=x.title}
  MODE=x.mode;$("isr").max=x.isr.max;$("isr").step=x.isr.step;$("iset").step=x.isr.step;$("zoom").innerHTML=x.zoom;
