@@ -16,6 +16,7 @@ nav: labs
 .ilab .meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}.ilab .meas div{border:1px solid var(--line);border-radius:8px;padding:6px 10px}.ilab .meas span{display:block;font-size:12px;color:var(--mut)}.ilab .meas b{font-family:ui-monospace,Consolas,monospace}
 .ilab .chcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ilab .chcard h3{margin:0;font-size:15px}
 .ilab #acview .ans{margin-top:10px}.ilab #acsch{width:100%;height:auto;display:block;max-width:900px}
+.ilab .at{border-collapse:collapse;margin:6px 0;font-size:15px}.ilab .at td{border:1px solid var(--line);padding:5px 12px}.ilab .ans>div p{margin:6px 0}
 .ilab .exps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.ilab .exps button{border-radius:999px;padding:8px 16px}.ilab .exps button[aria-selected=true]{background:#b3561f;border-color:#b3561f;color:#fff}
 .ilab .card{display:block}
 
@@ -267,6 +268,72 @@ nav: labs
 <p class="small"><b>Model.</b> u<sub>s</sub> = √2·45 V·sin(ωt). Blocking: I<sub>T</sub> = 0 and U<sub>T</sub> = u<sub>s</sub> (forward blocking for u<sub>s</sub> &gt; 0, reverse blocking for u<sub>s</sub> &lt; 0). Firing: one gate pulse per period at α = α(0 V) + (α(10 V) − α(0 V))·U<sub>ST</sub>/10 V, a linear control characteristic assumed for the control unit. During the pulse the thyristor conducts; it stays on after the pulse only if the current has reached I<sub>L</sub>, and it switches off when the current falls below I<sub>H</sub> near the end of the half-wave (natural commutation). While conducting, I<sub>T</sub> = (u<sub>s</sub> − U<sub>T</sub>)/R with U<sub>T</sub> = n·U<sub>t</sub>·ln(1 + I<sub>T</sub>/I<sub>S</sub>) + r·I<sub>T</sub>. Gate delay (t<sub>gd</sub> = 1 µs) and recovery effects (t<sub>q</sub>) are far below the 20 µs time step and are not modelled.</p>
 <div class="btns"><button id="acRst">Back to default values</button></div>
 </details>
+</div>
+
+<div id="swview" hidden>
+<h2 class="sec">1 · Circuit (already wired)</h2>
+<section class="card">
+<p class="small" style="margin-top:0">The main thyristor T<sub>H</sub> feeds the load R from a B6 bridge rectifier on the 45 V (line) transformer, U<sub>DC</sub> ≈ 1.35 · 45 V ≈ 61 V. To switch it off by force, a commutation circuit is used: the extinguishing thyristor T<sub>L</sub> connects the charged commutation capacitor C across T<sub>H</sub>, which drives the current of T<sub>H</sub> to zero and reverses its voltage. A PWM control unit (200 Hz) fires T<sub>H</sub> (pulse S1) and T<sub>L</sub> (pulse R1). Ch1 is a current clamp on T<sub>H</sub> (10 mV = 1 A), Ch2 the thyristor voltage U<sub>T</sub>, Ch4 the gate voltage U<sub>G</sub>. Nothing has to be wired: just turn the knobs.</p>
+</section>
+
+<h2 class="sec">2 · Turn the knobs</h2>
+<div class="lab">
+<section class="card"><h3>Power and control unit</h3><p class="sub">±15 V first, then the transformer</p>
+<button class="tog on" id="swP15">±15 V supply ON</button>
+<button class="tog on" id="swTr">Transformer 45 V ON</button>
+<button class="tog on" id="swInh">INHIBIT bridge removed: pulses released</button>
+<label for="swRef">Reference value from the master encoder (V)</label><input id="swRef" type="number" step="0.1" min="0" max="10" value="5">
+<div class="row"><div><label for="swF">PWM frequency (Hz)</label><input id="swF" type="number" step="10" min="10" value="200"></div><div><label for="swD">On-time (% of period)</label><input id="swD" type="number" step="5" min="5" max="95" value="50"></div></div>
+<p class="small" id="swPw"></p></section>
+
+<section class="card"><h3>Load resistor</h3><p class="sub">0 … 110 Ω · set I<sub>T</sub> ≈ 1 A</p>
+<label for="swR">R (Ω)</label><input id="swR" type="number" min="1" max="110" step="0.5" value="60">
+<input id="swRr" type="range" min="1" max="110" step="0.5" value="60" aria-label="Load resistor">
+<div class="btns"><button id="sw1A">Set I<sub>T</sub> = 1 A</button></div>
+<div class="lcd" id="swI"></div></section>
+
+<section class="card"><h3>Commutation circuit</h3><p class="sub">forced turn-off of T<sub>H</sub></p>
+<div class="row"><div><label for="swC">Capacitor C (µF)</label><input id="swC" type="number" step="0.1" min="0.05" value="1"></div><div><label for="swLK">Commutation inductance (µH)</label><input id="swLK" type="number" step="1" min="1" value="20"></div></div>
+<div class="lcd" id="swTc"></div></section>
+</div>
+
+<details class="card"><summary>Thyristor switching data (customise the model)</summary>
+<p class="small">Defaults: t<sub>gd</sub> = 1 µs and t<sub>q</sub> = 50 µs from the data recorded in task 4.1.1 a (BSt D16); the other values are typical and adjustable.</p>
+<div class="lab" style="margin:8px 0 0">
+<div><label for="swUL">Transformer line voltage (V)</label><input id="swUL" type="number" step="1" min="1" value="45"></div>
+<div><label for="swTgd">Gate delay time t<sub>gd</sub> (µs)</label><input id="swTgd" type="number" step="0.1" min="0.05" value="1"></div>
+<div><label for="swTgr">Voltage fall time t<sub>gr</sub> (µs)</label><input id="swTgr" type="number" step="0.1" min="0.05" value="2"></div>
+<div><label for="swL">Load circuit inductance (µH)</label><input id="swL" type="number" step="1" min="0" value="50"></div>
+<div><label for="swIrm">Reverse current peak I<sub>RM</sub> (A)</label><input id="swIrm" type="number" step="0.05" min="0" value="0.5"></div>
+<div><label for="swTrr">Reverse recovery time t<sub>rr</sub> (µs)</label><input id="swTrr" type="number" step="0.1" min="0.1" value="3"></div>
+<div><label for="swTq">Turn-off time t<sub>q</sub> (µs)</label><input id="swTq" type="number" step="1" min="1" value="50"></div>
+<div><label for="swUg">Gate pulse amplitude (V)</label><input id="swUg" type="number" step="0.5" min="0" value="3"></div>
+</div>
+<p class="small"><b>Model.</b> Turn-on: after the gate pulse the voltage stays at U<sub>DC</sub> for the delay time, then falls to the on-state voltage (90 % → 10 % in t<sub>gr</sub>); the current rises through R and the circuit inductance. Turn-off: T<sub>L</sub> puts the capacitor voltage (−U<sub>DC</sub>) across T<sub>H</sub>; the current falls with di/dt = U<sub>C</sub>/L<sub>K</sub>, overshoots to −I<sub>RM</sub> (reverse recovery) and decays; then the capacitor is recharged by the load current, so U<sub>T</sub> rises linearly and crosses zero after t<sub>c</sub> = C·U<sub>C</sub>/I<sub>T</sub>. If t<sub>c</sub> is shorter than t<sub>q</sub>, T<sub>H</sub> fires again by itself (commutation failure). Definitions as in IEC 60747-6.</p>
+<div class="btns"><button id="swRst">Back to default values</button></div>
+</details>
+
+<h2 class="sec">3 · Oscilloscope</h2>
+<section class="card">
+<div class="btns" style="margin-top:0"><button class="pri" data-sw="c">Task c: switching on and off (500 µs/div)</button><button class="pri" data-sw="d">Task d: turn-on (10 µs/div, rising edge)</button><button class="pri" data-sw="e">Task e: turn-off (10 µs/div, falling edge)</button></div>
+<div class="scopes"><div><svg id="swScr" viewBox="0 0 520 470" role="img" aria-label="Oscilloscope: thyristor current, voltage and gate voltage"></svg></div>
+<div class="lab" style="margin:0;align-content:start">
+<div class="chcard"><h3 style="color:#c0392b">Ch1 · I<sub>T</sub> (clamp 10 mV = 1 A)</h3><div class="row"><div><label for="swV1">Volts/div</label><select id="swV1"></select></div><div><label for="swO1">Position (div)</label><input id="swO1" type="number" step="0.2" value="1"></div></div></div>
+<div class="chcard"><h3 style="color:#1d9a3c">Ch2 · U<sub>T</sub> (probe 1:10)</h3><div class="row"><div><label for="swV2">Volts/div</label><select id="swV2"></select></div><div><label for="swO2">Position (div)</label><input id="swO2" type="number" step="0.2" value="0"></div></div></div>
+<div class="chcard"><h3 style="color:#888">Ch4 · U<sub>G</sub> (probe 1:10)</h3><div class="row"><div><label for="swV4">Volts/div</label><select id="swV4"></select></div><div><label for="swO4">Position (div)</label><input id="swO4" type="number" step="0.2" value="-3"></div></div></div>
+<div class="chcard"><h3>Time base and trigger</h3><div class="row"><div><label for="swTB">Time/div</label><select id="swTB"></select></div><div><label for="swTE">Trigger Ch4</label><select id="swTE"><option value="1">rising edge</option><option value="-1">falling edge</option></select></div></div>
+<div class="row"><div><label for="swHP">Trigger at (% of screen)</label><input id="swHP" type="number" step="5" min="0" max="100" value="20"></div><div><label class="chk" style="margin-top:28px"><input type="checkbox" id="swMk" checked>Mark times</label></div></div></div>
+</div></div>
+<div class="btns"><button id="swSt">Store this image</button><button id="swPng">Download stored images (PNG)</button><button id="swClr">Clear stored</button></div>
+<div class="scopes" id="swStore"></div>
+</section>
+
+<h2 class="sec">4 · Answers</h2>
+<section class="card">
+<div class="ans"><span class="lbl">Turn-on (task g)</span><div id="swAon"></div></div>
+<div class="ans"><span class="lbl">Turn-off (task h)</span><div id="swAoff"></div></div>
+<div class="ans"><span class="lbl">Scales per DIV (task f)</span><p id="swAsc"></p></div>
+</section>
 </div>
 
 </div>
@@ -840,6 +907,117 @@ $("lsPng").onclick=()=>{const parts=["before","after"].filter(k=>LS[k]);if(!part
  const img=new Image(),z=2;img.onload=()=>{const cv=document.createElement("canvas");cv.width=540*parts.length*z;cv.height=510*z;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>dl("thyristor_latching_scope.png",b),"image/png")};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)};
 for(const id of["lsV1","lsK1","lsO1","lsV4","lsK4","lsO4","lsTB","lsTL","fgF","fgV","fgO","fgS"])$(id).addEventListener("input",()=>lab());
 
+/* ===== generic transient oscilloscope (used by the switching experiments) ===== */
+function tsCross(fn,a,b,level,dir){const N=4000,h=(b-a)/N;let p=fn(a);
+ for(let k=1;k<=N;k++){const t=a+k*h,v=fn(t);if(dir>0?(p<level&&v>=level):(p>level&&v<=level)){let lo=t-h,hi=t;for(let q=0;q<40;q++){const m=(lo+hi)/2,vm=fn(m);if(dir>0?vm>=level:vm<=level)hi=m;else lo=m}return(lo+hi)/2}p=v}
+ return null}
+const tsT=s=>{const a=Math.abs(s);return a>=1e-3?+(s*1e3).toPrecision(3)+" ms":a>=1e-6?+(s*1e6).toPrecision(3)+" µs":+(s*1e9).toPrecision(3)+" ns"};
+// o = {ch:[{n,fn,ud,pos,col,on,box}], t0, tdiv, trig:{t,ch,dir,lvl}, marks:[{t,col,lab}], hls:[{y,ch,col,lab}], foot}
+function tsSVG(o,pal){
+ const W=520,H=470,L=10,T=10,dv=50,pw=500,ph=400,cy=v=>Math.max(-6,Math.min(6,v));let g=`<rect width="${W}" height="${H}" fill="${pal.page}"/><rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="${pal.scr}"/>`;
+ for(let q=0;q<=10;q++)g+=`<line x1="${L+q*dv}" y1="${T}" x2="${L+q*dv}" y2="${T+ph}" stroke="${pal.grid}" stroke-dasharray="${q===5?"":"1 4"}"/>`;
+ for(let q=0;q<=8;q++)g+=`<line x1="${L}" y1="${T+q*dv}" x2="${L+pw}" y2="${T+q*dv}" stroke="${pal.grid}" stroke-dasharray="${q===4?"":"1 4"}"/>`;
+ for(let q=0;q<50;q++)g+=`<line x1="${L+q*10}" y1="${T+ph/2-3}" x2="${L+q*10}" y2="${T+ph/2+3}" stroke="${pal.grid}"/>`;
+ const id="c"+Math.random().toString(36).slice(2,7);
+ g+=`<clipPath id="${id}"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath><g clip-path="url(#${id})" fill="none" stroke-width="1.8" stroke-linejoin="round">`;
+ const N=1500,X=t=>L+(t-o.t0)/(10*o.tdiv)*pw;
+ for(const c of o.ch){if(!c.on)continue;let d="";for(let k=0;k<=N;k++){const t=o.t0+k/N*10*o.tdiv,y=T+ph/2-cy(c.fn(t)/c.ud+c.pos)*dv;d+=(d?"L":"M")+(L+k/N*pw).toFixed(1)+" "+y.toFixed(1)}g+=`<path d="${d}" stroke="${pal["c"+c.n]||c.col}"/>`}
+ for(const h of o.hls||[]){const c=o.ch.find(x=>x.n===h.ch);if(!c||!c.on)continue;const y=T+ph/2-cy(h.y/c.ud+c.pos)*dv;g+=`<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="${h.col}" stroke-dasharray="5 4" stroke-width="1.2"/><text x="${L+pw-4}" y="${y-4}" text-anchor="end" font-size="11" fill="${h.col}" stroke="none">${h.lab}</text>`}
+ let mi=0;for(const m of o.marks||[]){const x=X(m.t);if(x<L||x>L+pw)continue;g+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+ph}" stroke="${m.col}" stroke-width="1.2"/><text x="${x+3}" y="${T+14+14*(mi++%4)}" font-size="11.5" font-weight="700" fill="${m.col}" stroke="none">${m.lab}</text>`}
+ g+=`</g>`;
+ for(const c of o.ch){if(!c.on)continue;const y=T+ph/2-c.pos*dv;g+=`<path d="M${L} ${y-6} L${L+9} ${y} L${L} ${y+6}Z" fill="${pal["c"+c.n]||c.col}"/><text x="${L+12}" y="${y-7}" font-size="12" font-weight="700" fill="${pal["c"+c.n]||c.col}">${c.n}</text>`}
+ if(o.trig){const tx=X(o.trig.t);if(tx>=L&&tx<=L+pw)g+=`<path d="M${tx-6} ${T} L${tx+6} ${T} L${tx} ${T+9}Z" fill="${pal.c4}"/>`}
+ let bx=L;for(const c of o.ch){if(!c.on)continue;g+=`<rect x="${bx}" y="${T+ph+8}" width="118" height="24" rx="3" fill="${pal["c"+c.n]||c.col}"/><text x="${bx+59}" y="${T+ph+25}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111">${c.box}</text>`;bx+=124}
+ g+=`<text x="${L+pw}" y="${T+ph+25}" text-anchor="end" font-size="12.5" fill="${pal.txt}">${tsT(o.tdiv)}/div</text>`;
+ g+=`<text x="${L}" y="${T+ph+52}" font-size="12.5" fill="${pal.txt}">${o.foot||""}</text>`;
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif">${g}</svg>`;
+}
+function tsPng(svgs,title,name){const n=svgs.length;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${540*n}" height="510" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><text x="10" y="22" font-size="16" font-weight="700">${title}</text>${svgs.map((s,k)=>`<g transform="translate(${k*540},34)">${s.replace(/^<svg[^>]*>/,"<g>").replace(/<\/svg>$/,"</g>")}</g>`).join("")}</svg>`;
+ const img=new Image(),z=2;img.onload=()=>{const cv=document.createElement("canvas");cv.width=540*n*z;cv.height=510*z;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>dl(name,b),"image/png")};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
+// piecewise waveform built from sampled segments: segs=[{t0,dt,arr}] with constant values between
+function tsPW(segs,before,after){return t=>{for(const s of segs){const k=(t-s.t0)/s.dt;if(k<0)return s.pre;if(k<s.arr.length-1){const i=Math.floor(k),f=k-i;return s.arr[i]*(1-f)+s.arr[i+1]*f}}return after}}
+
+/* ===== thyristor switching with forced commutation ===== */
+const TBS=[1e-6,2e-6,5e-6,1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3];
+$("swTB").innerHTML=TBS.map(v=>`<option value="${v}"${v===1e-5?" selected":""}>${tsT(v)}</option>`).join("");
+$("swV1").innerHTML=VDIV.map(v=>`<option value="${v}"${v===0.02?" selected":""}>${vfmt(v)} (= ${nfmt(v/0.01)} A/div)</option>`).join("");
+for(const[id,d]of[["swV2",50],["swV4",2]])$(id).innerHTML=VDIV.map(v=>`<option value="${v}"${v===d?" selected":""}>${vfmt(v)}</option>`).join("");
+const SW={p15:true,tr:true,inh:true,store:[]};
+const SWDEF={swUL:45,swTgd:1,swTgr:2,swL:50,swIrm:0.5,swTrr:3,swTq:50,swUg:3,swC:1,swLK:20,swF:200,swD:50,swRef:5};
+function swModel(){
+ const vT=thyPar().vT,on=SW.tr,ctrl=SW.p15&&SW.tr&&SW.inh;
+ const Udc=on?1.35*Math.max(1,an_("swUL")):0,R=Math.max(1,an_("swR")),L=Math.max(0,an_("swL"))*1e-6,tau=L/R;
+ let Ion=0;if(Udc>0){let lo=0,hi=Udc/R;for(let k=0;k<60;k++){const m=(lo+hi)/2;if(R*m+vT(m)>Udc)hi=m;else lo=m}Ion=lo}
+ const Uon=vT(Ion),f=Math.max(1,an_("swF")),Pd=1/f,toff=Math.min(0.95,Math.max(0.05,an_("swD")/100))*Pd;
+ const tgd=Math.max(5e-8,an_("swTgd")*1e-6),tgr=Math.max(5e-8,an_("swTgr")*1e-6),Ug=an_("swUg"),trise=2e-7;
+ const C=Math.max(5e-8,an_("swC")*1e-6),LK=Math.max(1e-7,an_("swLK")*1e-6),IRM=Math.max(0,an_("swIrm")),trr=Math.max(1e-7,an_("swTrr")*1e-6),tq=an_("swTq")*1e-6;
+ // turn-on segment
+ const Dd=tgr/0.5903,t0=Math.max(0,tgd-0.2048*Dd),Ton=t0+Dd+6*tau+3e-6,nOn=4000,dOn=Ton/nOn;
+ const uOn=new Float32Array(nOn+1),iOn=new Float32Array(nOn+1);let i=0;
+ for(let k=0;k<=nOn;k++){const t=k*dOn;const u=t<t0?Udc:t<t0+Dd?Uon+(Udc-Uon)*0.5*(1+Math.cos(Math.PI*(t-t0)/Dd)):Uon;
+  if(L>0){i+=dOn*(Udc-u-R*i)/L;i=Math.max(0,i)}else i=Math.max(0,(Udc-u)/R);uOn[k]=u;iOn[k]=i}
+ // turn-off segment
+ const Uc0=Udc,s=Uc0/LK,tz=Ion/s,ta=tz+IRM/s,tb=Math.max(5e-8,(trr-IRM/s)/Math.LN2/2),tzv=Ion>0?C*Uc0/Ion:1e9,tc=tzv-tz,fail=ctrl&&Ion>0&&tc<tq;
+ const Toff=Math.min(Pd-toff,Math.max(ta+8*tb,(Ion>0?C*(Uc0+Udc)/Ion:0)+2e-5)),nOff=6000,dOff=Toff/nOff;
+ const uOf=new Float32Array(nOff+1),iOf=new Float32Array(nOff+1);
+ for(let k=0;k<=nOff;k++){const t=k*dOff,uC=Math.min(Udc,-Uc0+Ion*t/C);let u,ii;
+  if(t<tz){ii=Ion-s*t;u=vT(Math.max(ii,0))}
+  else if(t<ta){ii=-s*(t-tz);u=-0.5}
+  else{const e=Math.exp(-(t-ta)/tb);ii=-IRM*e;u=uC+(-0.5-uC)*e}
+  if(fail&&t>=tzv){const e=tau>0?1-Math.exp(-(t-tzv)/tau):1;ii=Ion*e;u=vT(Math.max(ii,0))}
+  uOf[k]=u;iOf[k]=ii}
+ const offU=fail?Uon:Udc,offI=fail?Ion:0;
+ const uP=tsPW([{t0:0,dt:dOn,arr:uOn,pre:Udc},{t0:toff,dt:dOff,arr:uOf,pre:Uon}],0,offU),iP=tsPW([{t0:0,dt:dOn,arr:iOn,pre:0},{t0:toff,dt:dOff,arr:iOf,pre:iOn[nOn]}],0,offI);
+ const wrap=fn=>t=>{const tm=((t%Pd)+Pd)%Pd;return fn(tm)};
+ const uT=ctrl?wrap(uP):()=>Udc,iT=ctrl?wrap(iP):()=>0;
+ const uG=t=>{if(!ctrl)return 0;const tm=((t%Pd)+Pd)%Pd;return tm<toff?Ug*Math.min(1,tm/trise):Ug*Math.max(0,1-(tm-toff)/trise)};
+ // measured quantities
+ const tg10=0.1*trise,t90=tsCross(uP,0,Ton,0.9*Udc,-1),t10=tsCross(uP,0,Ton,0.1*Udc,-1);
+ return{Udc,R,Ion,Uon,Pd,toff,ctrl,uT,iT,uG,tg10,t90,t10,tz,ta,tb,IRM,trr,tzv,tc,tq,fail,s,Ug,trise};
+}
+let swPend=false;
+function swRun(){if(swPend)return;swPend=true;requestAnimationFrame(()=>{swPend=false;swDo()})}
+function swOpts(M,pal){
+ const v1=+$("swV1").value,v2=+$("swV2").value,v4=+$("swV4").value,tdiv=+$("swTB").value,dir=+$("swTE").value,hp=Math.min(100,Math.max(0,an_("swHP")))/100;
+ const lvl=0.35*M.Ug,tt=M.ctrl?(dir>0?lvl/M.Ug*M.trise:M.toff+(1-lvl/M.Ug)*M.trise):0;
+ const marks=[];if($("swMk").checked&&M.ctrl){
+  if(M.t90!=null)marks.push({t:M.t90,col:"#e67e22",lab:"90 % U_T"});if(M.t10!=null)marks.push({t:M.t10,col:"#e67e22",lab:"10 % U_T"});marks.push({t:M.tg10,col:"#aaa",lab:"gate"});
+  marks.push({t:M.toff+M.tz,col:"#4f8ff7",lab:"I_T = 0"});if(M.IRM>0)marks.push({t:M.toff+M.ta,col:"#4f8ff7",lab:"I_RM"});marks.push({t:M.toff+M.tz+M.trr,col:"#4f8ff7",lab:"end of t_rr"});if(M.tzv<M.Pd)marks.push({t:M.toff+M.tzv,col:"#9b59b6",lab:"U_T = 0: end of t_c"})}
+ const hls=$("swMk").checked&&M.ctrl?[{ch:"2",y:0.9*M.Udc,col:"#e67e22",lab:"90 %"},{ch:"2",y:0.1*M.Udc,col:"#e67e22",lab:"10 %"}]:[];
+ return{ch:[{n:"1",fn:t=>M.iT(t)*0.01,ud:v1,pos:an_("swO1"),on:true,box:"C1 "+vfmt(v1)+"/div"},{n:"2",fn:M.uT,ud:v2,pos:an_("swO2"),on:true,box:"C2 "+vfmt(v2)+"/div"},{n:"4",fn:M.uG,ud:v4,pos:an_("swO4"),on:true,box:"C4 "+vfmt(v4)+"/div"}],
+  t0:tt-hp*10*tdiv,tdiv,trig:{t:tt},marks,hls,foot:`I_T: ${nfmt(v1/0.01)} A/DIV · U_T: ${nfmt(v2)} V/DIV · U_G: ${nfmt(v4)} V/DIV · trigger C4 ${dir>0?"↑":"↓"}`};
+}
+const SWPAL=()=>({...SCRPAL(),c1:"#e74c3c",c2:"#34c759",c4:"#b0b0b0"}),SWPRINT={...PRINTPAL,c1:"#e74c3c",c2:"#34c759",c4:"#b0b0b0"};
+function swDo(){
+ const M=swModel();SW.M=M;
+ $("swScr").innerHTML=tsSVG(swOpts(M,SWPAL()),SWPAL()).replace(/^<svg[^>]*>|<\/svg>$/g,"").replace(/U_T/g,"U<tspan baseline-shift='sub' font-size='9'>T</tspan>").replace(/I_T/g,"I<tspan baseline-shift='sub' font-size='9'>T</tspan>").replace(/I_RM/g,"I<tspan baseline-shift='sub' font-size='9'>RM</tspan>").replace(/t_rr/g,"t<tspan baseline-shift='sub' font-size='9'>rr</tspan>").replace(/t_c/g,"t<tspan baseline-shift='sub' font-size='9'>c</tspan>").replace(/U_G/g,"U<tspan baseline-shift='sub' font-size='9'>G</tspan>");
+ $("swI").innerHTML=`<small>thyristor current (on)</small>${M.Ion.toFixed(3)} A`;
+ $("swTc").innerHTML=`<small>circuit turn-off time t<sub>c</sub></small>${M.Ion>0?(M.tc*1e6).toFixed(1)+" µs":"–"}`;
+ $("swPw").innerHTML=!SW.p15&&SW.tr?"<b>No ±15 V for the control unit:</b> no firing pulses. Switch on ±15 V first, then the transformer.":!SW.inh?"INHIBIT bridge inserted: the firing pulses are blocked while the capacitor charges.":"";
+ const us=x=>x==null?"–":(x*1e6).toFixed(2)+" µs";
+ if(!M.ctrl||M.Ion<=0){$("swAon").innerHTML=$("swAoff").innerHTML="<p>No switching: "+(!SW.tr?"transformer off.":"firing pulses are not released.")+"</p>"}
+ else{
+  const tgd=M.t90-M.tg10,tgr=M.t10-M.t90;
+  $("swAon").innerHTML=`<table class="at"><tr><td>Ignition delay time t<sub>gd</sub></td><td><b>${us(tgd)}</b></td></tr><tr><td>Switch-on time t<sub>gr</sub></td><td><b>${us(tgr)}</b></td></tr><tr><td>Total ignition time t<sub>gt</sub></td><td><b>${us(tgd+tgr)}</b></td></tr><tr><td>10 % U<sub>T</sub></td><td><b>${(0.1*M.Udc).toFixed(1)} V</b></td></tr><tr><td>90 % U<sub>T</sub></td><td><b>${(0.9*M.Udc).toFixed(1)} V</b></td></tr></table><p class="small">t<sub>gd</sub> runs from the start of the gate pulse until U<sub>T</sub> has fallen to 90 % of the blocking voltage U<sub>DC</sub> = ${M.Udc.toFixed(1)} V; t<sub>gr</sub> from 90 % to 10 %; t<sub>gt</sub> = t<sub>gd</sub> + t<sub>gr</sub>. Use task d (turn-on, 10 µs/div) and the orange marks.</p>`;
+  $("swAoff").innerHTML=`<table class="at"><tr><td>Reverse current peak I<sub>RM</sub></td><td><b>${M.IRM.toFixed(2)} A</b></td></tr><tr><td>Reverse recovery time t<sub>rr</sub></td><td><b>${us(M.trr)}</b></td></tr><tr><td>Turn-off (hold-off) time t<sub>c</sub></td><td><b>${us(M.tc)}</b></td></tr></table><p class="small">When T<sub>L</sub> fires, the capacitor voltage drives the current of T<sub>H</sub> down with di/dt ≈ ${(M.s/1e6).toFixed(1)} A/µs. It passes zero, overshoots to −I<sub>RM</sub> while the stored charge is removed (reverse recovery, t<sub>rr</sub> counted from the current zero), and then U<sub>T</sub> stays negative until the capacitor has been recharged by the load current: the thyristor gets t<sub>c</sub> = C·U<sub>C</sub>/I<sub>T</sub> ≈ ${us(M.tc)} to recover. ${M.fail?`<b style="color:#c0392b">Commutation failure:</b> t<sub>c</sub> is shorter than the turn-off time t<sub>q</sub> = ${us(M.tq)}, so T<sub>H</sub> fires again by itself as soon as its voltage turns positive. Increase C or reduce the current.`:`Because t<sub>c</sub> is longer than the thyristor's turn-off time t<sub>q</sub> = ${us(M.tq)}, it blocks safely afterwards.`} Use task e (turn-off, 10 µs/div) and the blue marks.</p>`}
+ const v1=+$("swV1").value,v2=+$("swV2").value,v4=+$("swV4").value;
+ $("swAsc").innerHTML=`<span style="color:#e74c3c">■</span> Ch1 (red): thyristor current I<sub>T</sub>, ${vfmt(v1)}/div with 10 mV = 1 A → <b>${nfmt(v1/0.01)} A/DIV</b><br><span style="color:#1d9a3c">■</span> Ch2 (green): thyristor voltage U<sub>T</sub> → <b>${nfmt(v2)} V/DIV</b><br><span style="color:#888">■</span> Ch4 (grey): gate voltage U<sub>G</sub> → <b>${nfmt(v4)} V/DIV</b><br>Time base: <b>${tsT(+$("swTB").value)}/DIV</b>.`;
+ $("swStore").innerHTML=SW.store.map((x,k)=>`<div><p class="small" style="margin:6px 0 2px"><b>${k+1}) ${x.lab}</b></p>${x.svg.replace(/<svg /,'<svg style="width:100%;height:auto" ')}</div>`).join("");
+}
+const SWT={c:{swTB:5e-4,swTE:1,swHP:10,swV1:0.02,swV2:50,swV4:2,swO1:1,swO2:0,swO4:-3},d:{swTB:1e-5,swTE:1,swHP:20,swV1:0.02,swV2:50,swV4:2,swO1:1,swO2:0,swO4:-3},e:{swTB:1e-5,swTE:-1,swHP:20,swV1:0.01,swV2:20,swV4:2,swO1:1,swO2:0,swO4:-3}};
+function swSet(o){for(const[k,v]of Object.entries(o))$(k).value=v;$("swRr").value=$("swR").value;swRun()}
+document.querySelector("#swview").addEventListener("click",e=>{const b=e.target.closest("[data-sw]");if(b){swSet(SWT[b.dataset.sw]);SW.lastTask=b.dataset.sw}});
+$("swR").addEventListener("input",()=>{$("swRr").value=$("swR").value;swRun()});$("swRr").addEventListener("input",()=>{$("swR").value=$("swRr").value;swRun()});
+$("sw1A").onclick=()=>{const vT=thyPar().vT,U=1.35*Math.max(1,an_("swUL"));swSet({swR:Math.round((U-vT(1))*2)/2})};
+for(const el of document.querySelectorAll("#swview input,#swview select"))if(!["swR","swRr"].includes(el.id))el.addEventListener("input",swRun);
+for(const[k,l]of[["swP15","±15 V supply"],["swTr","Transformer 45 V"]])$(k).onclick=()=>{const key=k==="swP15"?"p15":"tr";SW[key]=!SW[key];$(k).classList.toggle("on",SW[key]);$(k).textContent=l+(SW[key]?" ON":" OFF");swRun()};
+$("swInh").onclick=()=>{SW.inh=!SW.inh;$("swInh").classList.toggle("on",SW.inh);$("swInh").textContent=SW.inh?"INHIBIT bridge removed: pulses released":"INHIBIT bridge inserted: pulses blocked";swRun()};
+$("swRst").onclick=()=>swSet(SWDEF);
+$("swSt").onclick=()=>{const M=SW.M||swModel();const lab={c:"switching on and off",d:"turn-on",e:"turn-off"}[SW.lastTask]||"image";SW.store.push({lab:lab+", "+tsT(+$("swTB").value)+"/div",svg:tsSVG(swOpts(M,SWPRINT),SWPRINT)});if(SW.store.length>3)SW.store.shift();swDo()};
+$("swClr").onclick=()=>{SW.store=[];swDo()};
+$("swPng").onclick=()=>{if(SW.store.length)tsPng(SW.store.map(x=>x.svg),"Thyristor switching, I_T ≈ "+(SW.M?SW.M.Ion.toFixed(2):"")+" A","thyristor_switching.png")};
+
 /* ===== experiments: each one sets up the bench for one characteristic curve ===== */
 const EXPS=[
  {id:"forward",tab:"Forward characteristic I<sub>T</sub> = f(U<sub>T</sub>)",
@@ -862,6 +1040,8 @@ const EXPS=[
   proc:"Typical procedure: function generator square wave 0.5 kHz, AC<sub>PP</sub> = 10 V, DC = 0 V, symmetry 50 %; U<sub>DC</sub> = 30 V; load in CC mode with P = 206 W and I = 0 A; switch the load input on and set I = 10 mA (store the scope image “before latching”); then record while the current setpoint is turned up from 10 mA until the thyristor latches and further to about 150 mA (100 values in about 30 s; store the image “after latching”). Afterwards set the current to zero and the load to standby. Latching current data in this tab: I<sub>L</sub> = 100 mA, I<sub>H</sub> = 50 mA (BSt D16 as recorded in task a).",
   mode:"latching",isr:{max:0.3,step:0.001},plot:{gx:1,gxu:"1",gy:5,gyu:"0.001"},zoom:"Zoom to I<sub>L</sub>",
   start:()=>{const s=lab().s;return!ON.o3?"<b>The load input is off.</b> Switch it on first.":!ON.o2?"<b>The function generator output is off.</b> Switch it on first.":""}},
+ {id:"switching",view:"sw",tab:"Switching characteristics",
+  desc:"Switching behaviour with forced commutation: a PWM control unit fires the main thyristor at 200 Hz and switches it off with a commutation circuit. The oscilloscope shows turn-on (t<sub>gd</sub>, t<sub>gr</sub>) and turn-off (I<sub>RM</sub>, t<sub>rr</sub>, t<sub>c</sub>). No wiring and no data input needed."},
  {id:"ac",view:"ac",tab:"AC operation on the oscilloscope",
   desc:"Forward blocking, reverse blocking and conducting on AC: a control unit fires the thyristor at the firing angle α set by the control voltage U<sub>ST</sub>, and the oscilloscope shows U<sub>T</sub>, I<sub>T</sub> and the gate pulses in yt and xy mode. No wiring and no data input needed: turn the knobs or use the task buttons."}
 ];
@@ -869,8 +1049,8 @@ function selectExp(id,keep){
  const x=EXPS.find(e=>e.id===id)||EXPS[0];
  $("exps").innerHTML=EXPS.map(e=>`<button role="tab" aria-selected="${e.id===x.id}" data-exp="${e.id}">${e.tab}</button>`).join("");
  $("expd").innerHTML=x.desc;
- const isAC=x.view==="ac";$("dcview").hidden=isAC;$("acview").hidden=!isAC;
- if(isAC){try{history.replaceState(null,"","#exp="+x.id)}catch(e){};acRun();return}
+ const V=x.view||"dc";$("dcview").hidden=V!=="dc";$("acview").hidden=V!=="ac";$("swview").hidden=V!=="sw";
+ if(V!=="dc"){try{history.replaceState(null,"","#exp="+x.id)}catch(e){};if(V==="ac")acRun();else{if(!SW.lastTask){swSet(SWT.d);SW.lastTask="d"}else swRun()}return}
  if(!keep){for(const[k,v]of Object.entries(x.set))$(k).value=v;$("u2r").value=$("u2").value;$("isr").value=$("iset").value;
   for(const[k,v]of Object.entries(x.rec))$(k).value=v;$("ttl").value=x.title}
  MODE=x.mode;{const L_=MODE==="latching";$("fgset").hidden=!L_;$("dcgate").hidden=L_;$("lscope").hidden=!L_;$("g2t").textContent=L_?"Function generator PM 5138A":"DC supply (gate)";$("g2s").innerHTML=L_?"square-wave gate pulses":"0 … 30 V, 0 … 3 A · sets U<sub>GK</sub>"}
